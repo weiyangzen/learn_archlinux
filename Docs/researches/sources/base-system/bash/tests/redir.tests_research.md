@@ -1,0 +1,22 @@
+# Research: sources/base-system/bash/tests/redir.tests
+
+- Purpose: Primary test driver script defining and sequencing assertions for this suite.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: testf
+  - Variable assignments: fd, z, l2
+  - Shell option lines: set +o posix, set -o noclobber, set +o noclobber, set -o posix
+  - Key builtins seen: export, set, echo, exec, unset, wait, exit, read, cd, test
+- Dependencies:
+  - Referenced local test artifacts: redir1.sub, redir3.sub, redir3.in1, redir4.sub, redir4.in1, redir5.sub, redir6.sub, redir7.sub, redir8.sub, redir9.sub
+  - External command usage hints: cat, echo, rm, wait, test
+- Integration role:
+  - Owns suite orchestration and calls subordinate `.sub` scripts plus `.right` expectations.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Timing/job-control behavior may be flaky across kernels/CI scheduling.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+  - Redirection tests depend on clean filesystem state and predictable file descriptors.
+- Study notes:
+  - Read top-to-bottom to map scenario order, then open each referenced `.sub` file.
+  - File stats: 4426 bytes, 224 lines.

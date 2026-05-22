@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/procsub.tests
+
+- Purpose: Primary test driver script defining and sequencing assertions for this suite.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: fn, f1, f2, bug, count_lines, moo
+  - Variable assignments: FN, c
+  - Shell option lines: None obvious
+  - Key builtins seen: eval, echo, unset, test, source, set, ulimit, let, read, return
+- Dependencies:
+  - Referenced local test artifacts: procsub1.sub, procsub2.sub
+  - External command usage hints: cat, echo, test, wc, rm, sleep, date, true
+- Integration role:
+  - Owns suite orchestration and calls subordinate `.sub` scripts plus `.right` expectations.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Timing/job-control behavior may be flaky across kernels/CI scheduling.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Read top-to-bottom to map scenario order, then open each referenced `.sub` file.
+  - File stats: 2368 bytes, 121 lines.

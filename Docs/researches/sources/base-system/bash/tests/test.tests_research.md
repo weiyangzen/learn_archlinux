@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/test.tests
+
+- Purpose: Primary test driver script defining and sequencing assertions for this suite.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: b, t
+  - Variable assignments: set, z, zero, A, B
+  - Shell option lines: set +o allexport
+  - Key builtins seen: echo, test, exec, read, set, unset, let, return
+- Dependencies:
+  - Referenced local test artifacts: test1.sub
+  - External command usage hints: echo, test, touch, rm, false, sleep, true
+- Integration role:
+  - Owns suite orchestration and calls subordinate `.sub` scripts plus `.right` expectations.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Timing/job-control behavior may be flaky across kernels/CI scheduling.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Read top-to-bottom to map scenario order, then open each referenced `.sub` file.
+  - File stats: 8493 bytes, 508 lines.

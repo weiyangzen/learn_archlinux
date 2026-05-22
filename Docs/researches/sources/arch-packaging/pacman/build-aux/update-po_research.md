@@ -1,0 +1,22 @@
+# Research: sources/arch-packaging/pacman/build-aux/update-po
+
+- Purpose: Finds the Meson build directory, discovers translation update targets, and runs Ninja to refresh `.po`-related artifacts.
+- Important symbols/config:
+  - `find_build_directory()`:
+    - Expects exactly one `*/build.ninja` match from repo root.
+    - Emits explicit errors for zero or multiple build dirs.
+  - `filter_targets_by_name()`:
+    - Preferred path: `jq` to select target names matching regex.
+    - Fallback path: `json_pp | awk` extraction when `jq` unavailable.
+  - Root guard: exits if `.git` directory absent in current working dir.
+  - Target discovery: `meson introspect "$build_dir" --targets | ... "-update-po$"`.
+  - Execution: `ninja -C "$build_dir" "${targets[@]}"`.
+- Dependencies: Bash, Meson (`meson introspect`), Ninja, optional `jq` (or `json_pp` + `awk` fallback), repository root execution context.
+- Integration role: Developer convenience script for localization maintenance in the pacman Meson build pipeline.
+- Risks:
+  - Hard requirement of single build dir can block multi-config workflows.
+  - Regex-based target selection may miss renamed targets or include unexpected matches.
+  - If no targets match, Ninja invocation semantics depend on empty-array behavior in current shell.
+- Study notes:
+  - Size/type: 1084 bytes, Bash executable script, ASCII text.
+  - Error messaging is clear and early, reducing accidental execution from wrong directory.

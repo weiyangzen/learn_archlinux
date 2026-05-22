@@ -66,5 +66,18 @@ __pycache__/
 /.cache/
 /coverage/
 
+# Local research cron runtime artifacts
+/.cron/
+/.ops/
+/.tmp/
+
+# Keep generated research docs/indexes even when source-path names contain
+# archive or binary-like suffixes such as .tar.xz or .so.conf.
+!Docs/
+!Docs/researches/
+!Docs/researches/**/
+!Docs/researches/**/*.md
+!Docs/researches/**/*.tsv
+
 # Local notes that may contain machine-specific data
 /local/

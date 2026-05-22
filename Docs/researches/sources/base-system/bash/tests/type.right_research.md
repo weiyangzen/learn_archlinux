@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/type.right
+
+- Purpose: Golden expected-output fixture consumed by harness diff/compare checks.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: func, f, foo, bar, bb, mkcoprocs
+  - Variable assignments: v
+  - Shell option lines: None obvious
+  - Key builtins seen: type, command, builtin, echo, alias, read, break
+- Dependencies:
+  - Referenced local test artifacts: type.tests
+  - External command usage hints: echo, cat, rm, grep
+- Integration role:
+  - Acts as the canonical stdout/stderr comparison target for regression detection.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Golden output is brittle to intentional message-format changes and locale differences.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Use with `diff -u` against runtime output to understand expected semantics.
+  - File stats: 1947 bytes, 147 lines.

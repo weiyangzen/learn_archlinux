@@ -1,0 +1,26 @@
+# Research: sources/base-system/bash/lib/readline/doc/rltech.texi
+
+- Purpose: Comprehensive programmer reference for embedding and extending GNU Readline.
+- Important symbols/config:
+  - Core API entrypoint: `readline()` behavior, memory ownership, and history integration expectations.
+  - Customization foundation:
+    - Function-pointer typedef suite (`rl_command_func_t`, completion hook types, hook/callback signatures).
+    - State globals (`rl_line_buffer`, `rl_point`, `rl_end`, `rl_mark`, `rl_readline_state`, stream and hook pointers).
+  - Keymap and binding APIs: `rl_add_defun`, `rl_make_*keymap`, `rl_bind_key*`, `rl_bind_keyseq*`, lookup/dump helpers.
+  - Undo/redisplay/text APIs: `rl_begin_undo_group`, `rl_modifying`, `rl_redisplay`, prompt/message helpers, insert/delete/replace operations.
+  - Terminal/input/signal APIs: `rl_read_key`, timeout functions, terminal prep/deprep, signal handlers/cleanup, screen sizing.
+  - Completion subsystem:
+    - Control flow (`rl_complete_internal`, `rl_completion_matches`, generator contract).
+    - Hooks/variables for quoting, word breaks, filesystem rewriting, display, duplicate/sorting behavior, and inhibit/override knobs.
+  - Alternate callback interface (`rl_callback_handler_install`, `rl_callback_read_char`, removal/sigcleanup).
+  - Includes full working examples (`invert_case_line`, callback event-loop program, and `fileman.c` completion demo).
+- Dependencies: Public headers `readline/readline.h`, `readline/history.h`, and runtime terminal capability stack; included by `rlman.texi`.
+- Integration role: Primary API contract between Readline internals and embedding applications/shells.
+- Risks:
+  - Heavy use of global mutable state and hooks can lead to ordering bugs and weak reentrancy/thread-safety.
+  - Complex completion hook chain (directory/stat/rewrite/dequote/quote) is error-prone if partial hooks are installed inconsistently.
+  - Signal/terminal lifecycle is subtle; incorrect cleanup around callback mode can leave terminal in broken state.
+  - Documentation includes deprecated/low-level helpers; consumers may pick unstable/internal-adjacent interfaces.
+- Study notes:
+  - Best entry path for maintainers: `Basic Behavior` -> `Readline Variables` -> `Readline Convenience Functions` -> `Custom Completers`.
+  - The embedded `fileman.c` example is a practical map for implementing command-first completion with fallback filename completion.

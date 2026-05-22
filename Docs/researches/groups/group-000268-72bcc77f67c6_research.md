@@ -1,0 +1,37 @@
+# Group Research: group-000268-72bcc77f67c6 (worker slot 26)
+
+- Scope summary: Reviewed 31 files under `sources/arch-packaging/mkinitcpio/install`, covering classic mkinitcpio hooks, systemd-specific hooks, and the Meson install manifest.
+- Architectural pattern: Most files expose `build()` + `help()` and rely on mkinitcpio helper primitives (`add_binary`, `add_module`, `add_udev_rule`, `add_runscript`, `add_systemd_unit`). Hooks split into classic runtime (`base`, `udev`, `encrypt`, `usr`, etc.) vs systemd runtime (`systemd`, `sd-*`).
+- Cross-cutting risks: Hook ordering and autodetect state are critical; host-specific config embedding (`/etc/*`, firmware, crypt/md/lvm metadata) can produce non-portable images; token/plugin heavy paths (`sd-encrypt*`) increase dependency fragility.
+- Output inventory (per-file docs written):
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/acpi_override_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/autodetect_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/base_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/block_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/consolefont_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/encrypt_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/filesystems_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/fsck_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/hostdata_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/keyboard_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/keymap_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/kms_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/lvm2_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/mdadm_udev_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/memdisk_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/meson.build_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/microcode_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/modconf_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/resume_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-encrypt_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-encrypt-opensc_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-shutdown_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-vconsole_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-verity_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sd-volatile_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/shutdown_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/sleep_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/strip_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/systemd_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/udev_research.md`
+  - `Docs/researches/sources/arch-packaging/mkinitcpio/install/usr_research.md`

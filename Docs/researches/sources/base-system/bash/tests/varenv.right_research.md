@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/varenv.right
+
+- Purpose: Golden expected-output fixture consumed by harness diff/compare checks.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: None obvious
+  - Variable assignments: foo, a
+  - Shell option lines: None obvious
+  - Key builtins seen: unset, local, declare, readonly, help, source, set, trap, echo
+- Dependencies:
+  - Referenced local test artifacts: varenv11.sub, varenv13.sub, varenv14.sub, varenv15.in
+  - External command usage hints: echo
+- Integration role:
+  - Acts as the canonical stdout/stderr comparison target for regression detection.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Golden output is brittle to intentional message-format changes and locale differences.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Use with `diff -u` against runtime output to understand expected semantics.
+  - File stats: 8860 bytes, 363 lines.

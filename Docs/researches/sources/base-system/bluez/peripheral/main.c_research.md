@@ -1,0 +1,21 @@
+# sources/base-system/bluez/peripheral/main.c
+
+- Purpose: Process entrypoint coordinating init-specific filesystem prep, persistent BLE address handling, shell supervision, Bluetooth management startup, and clean shutdown.
+- Important symbols/config:
+  - Init detection: `is_init = (getpid() == 1 && getppid() == 0)`.
+  - Static mount and symlink tables (`mount_table`, `dev_table`) for minimal early-userspace bring-up.
+  - Signal-driven supervision in `signal_callback()`; restarts shell when running as init.
+  - Bluetooth boot flow: `efivars_read/write` for `BluetoothStaticAddress`, `gap_set_static_address`, `gap_start`, optional `attach_start`.
+  - Main event loop: `mainloop_run_with_signal(...)`.
+- Dependencies:
+  - BlueZ shared `mainloop` and utility random generator (`util_getrandom`).
+  - Local modules: `efivars`, `gap`, `attach`, `log`.
+  - Linux syscalls for mount/process/signal control.
+- Integration role:
+  - Top-level composition root for all peripheral modules; handles both standalone init deployment and non-init execution mode.
+- Risks:
+  - Boot-critical operations (mount/symlink) continue after failures, which may leave partial environment.
+  - Persistent static address generation writes efivars without validating write success.
+  - Spelling/observability issue in startup banner (`"Bluetooth periperhal"`) can hinder log searching.
+- Study notes:
+  - In non-init mode it still runs GAP, but skips filesystem prep side effects and shell supervision loops.

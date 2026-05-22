@@ -1,0 +1,22 @@
+# Research: sources/base-system/bash/tests/redir.right
+
+- Purpose: Golden expected-output fixture consumed by harness diff/compare checks.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: f, logfunc, bix
+  - Variable assignments: None obvious
+  - Shell option lines: None obvious
+  - Key builtins seen: exec, command, read, cd, echo, typeset, declare, trap
+- Dependencies:
+  - Referenced local test artifacts: redir.tests, redir1.sub, redir2.sub, redir4.sub, redir11.sub, redir12.sub
+  - External command usage hints: echo, grep, cat
+- Integration role:
+  - Acts as the canonical stdout/stderr comparison target for regression detection.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Golden output is brittle to intentional message-format changes and locale differences.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+  - Redirection tests depend on clean filesystem state and predictable file descriptors.
+- Study notes:
+  - Use with `diff -u` against runtime output to understand expected semantics.
+  - File stats: 3278 bytes, 184 lines.

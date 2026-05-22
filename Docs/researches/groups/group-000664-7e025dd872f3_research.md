@@ -1,0 +1,37 @@
+# Group Research Trace: group-000664-7e025dd872f3
+- Worker slot: 23
+- Scope: GNU gettext/libintl core files under `sources/base-system/bash/lib/intl` (manifest subset of 31 files).
+- Group summary: This subset covers build plumbing (`Makefile.in`), public/internal API headers, locale parsing/discovery (`explodename`, `l10nflist`, `finddomain`), runtime translation engine (`dcigettext` and wrappers), catalog loading/parsing (`loadmsgcat`), and platform preference/ABI compatibility layers. The design is heavily conditional by platform and libc mode, with locking and cache counters (`_nl_msg_cat_cntr`) coordinating coherence.
+
+## Per-file research docs
+- `Docs/researches/sources/base-system/bash/lib/intl/ChangeLog_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/Makefile.in_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/VERSION_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/arg-nonnull.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/attribute.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/bindtextdom.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/config.charset_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/dcgettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/dcigettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/dcngettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/dgettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/dngettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/eval-plural.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/explodename.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/export.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/filename.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/finddomain.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/flexmember.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/gettext.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/gettextP.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/gmo.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/hash-string.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/hash-string.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/intl-compat.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/intl-exports.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/l10nflist.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/langprefs.c_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/libgnuintl.h.in_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/libgnuintl.in.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/loadinfo.h_research.md`
+- `Docs/researches/sources/base-system/bash/lib/intl/loadmsgcat.c_research.md`

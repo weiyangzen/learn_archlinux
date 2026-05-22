@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/redir12.sub
+
+- Purpose: Sub-test fragment sourced or executed by parent test scripts to isolate scenarios.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: None obvious
+  - Variable assignments: TDIR
+  - Shell option lines: set -o noclobber, set +o noclobber
+  - Key builtins seen: set, trap, cd, exit, echo, test
+- Dependencies:
+  - Referenced local test artifacts: None obvious
+  - External command usage hints: touch, echo, test, rm
+- Integration role:
+  - Implements scenario-level checks reused by parent `.tests` files.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+  - Redirection tests depend on clean filesystem state and predictable file descriptors.
+- Study notes:
+  - Correlate assertions with parent `.tests` and matching `.right` fixture outputs.
+  - File stats: 1777 bytes, 59 lines.

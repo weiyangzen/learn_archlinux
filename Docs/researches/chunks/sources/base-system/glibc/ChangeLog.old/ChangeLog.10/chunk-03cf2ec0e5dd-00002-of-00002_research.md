@@ -1,0 +1,153 @@
+# Chunk Research Report: `sources/base-system/glibc/ChangeLog.old/ChangeLog.10` (chunk-03cf2ec0e5dd-00002-of-00002)
+
+## Scope
+- Source file: `sources/base-system/glibc/ChangeLog.old/ChangeLog.10`
+- Byte range analyzed: `262144-477635`
+- Chunk length: `215,491` bytes
+- This chunk reaches file end (`477635`), so it includes the tail terminator (`See ChangeLog.9 for earlier changes.`).
+- Analysis is strictly limited to content visible in this chunk.
+
+## High-Level Summary
+This chunk is a dense, reverse-chronological glibc ChangeLog section (mostly 1999-07 down to 1999-02), covering broad subsystem work:
+- dynamic loader/ELF and symbol versioning evolution (`ld.so`, `GLIBC_2.1.1`, `GLIBC_2.1.2`, `GLIBC_2.2`)
+- NSS/inet/resolv API and ABI adjustments (including `getipnodebyaddr`/`freehostent` related work)
+- Hurd syscall and stdio I/O path refactors (`__pread`/`__pwrite`, `_hurd_fd_read`/`_hurd_fd_write` offset semantics)
+- libio/stdio correctness and wide-char behavior fixes
+- malloc overflow/error behavior hardening
+- large math/sysdeps file moves and architecture-specific bring-up
+
+The first line in this chunk starts mid-entry (`ne_rel): Likewise.`), confirming a cross-chunk continuation from chunk `...00001`.
+
+## Chunk Structure and Content Model
+- Total lines in chunk-local extraction: `5840`
+- Changelog bullet lines (`* ...`): `3136`
+- Date headers found: `474`
+- First visible date header in this chunk: `1999-07-20 ...`
+- Last visible date header in this chunk: `1999-02-06 ...`
+
+Format remains canonical GNU ChangeLog:
+1. Date + author header
+2. One or more file bullets
+3. Optional symbol/function in parentheses with a brief behavior/config/API note
+
+## Visible APIs / ABI / Config / Data Changes
+
+### 1) Exported interfaces and version sets
+- `Versions.def` updates are frequent and include:
+- addition/extension of `GLIBC_2.1.1`, `GLIBC_2.1.2`, `GLIBC_2.2`
+- version nodes for `ld.so`, `libnsl`, `libnss_hesiod`, and `libdb`
+- `version.h (VERSION)` bumps visible in this chunk (e.g., `2.1.90`, `2.1.1`)
+
+Notable ABI/version mapping notes visible here:
+- reentrant NSS/group/passwd/shadow interfaces explicitly mapped to `GLIBC_2.1.2`
+- `elf/Versions` split between libc and `ld.so` definitions
+- `elf/Makefile (ld-map)` changed to `ld.so.map`
+
+### 2) Name service / networking APIs
+- Added/introduced in this chunk’s log entries:
+- `getipnodebyaddr`/`freehostent` family wiring (`inet/*`, `resolv/netdb.h`, `inet/Versions [GLIBC_2.2]`)
+- `gethostbyaddr*` signature/parameter adjustments across NSS backends
+- export and use of `__ns_name_unpack` and `__ns_name_ntop` (replacing risky `dn_expand` usage in user buffers)
+
+### 3) Dynamic loading interfaces
+- dlfcn split/reorganization:
+- dedicated `dlfcn` directory introduced; libdl pieces moved from `elf`
+- `_dl_sym` / `_dl_vsym` surfaced and versioned for `GLIBC_2.2`
+- internal signatures changed (`_dl_open` return type to `void *`, `_dl_close` argument to `void *`)
+
+### 4) libc/stdlib and type-facing APIs
+- `_Exit` aliasing and declaration propagation
+- `imaxdiv_t`, `imaxdiv`, `imaxabs` declarations and docs
+- wordsize-specific `labs`/`llabs`/`ldiv`/`lldiv` placement updates
+
+### 5) Build/config-distribution metadata
+- multiple `Makefile`/`Dist`/`Makeconfig`/`configure.in` entries modify:
+- distribution file lists (`distribute`, `headers`, `routines`, tests)
+- sysdeps directory selection plumbing (`generic-dirs`, `sysdep_dirs`, `try-sysdeps`)
+- cpp flag handling (`CPPFLAGS`, `-imacros` usage)
+- toolchain gating (gcc version recognition including `2.95`)
+
+## Control-Flow and Behavioral Changes (Visible)
+
+### 1) ELF relocation and loader error paths
+- `elf/do-rel.h (elf_dynamic_do_rel)` now passes map/context into lazy relocation helper paths.
+- `sysdeps/*/dl-machine.*` entries indicate coordinated relocation helper adjustments (`elf_machine_rel`, `elf_machine_rela`, `elf_machine_lazy_rel`).
+- PowerPC path explicitly switches from direct signaling to `_dl_reloc_bad_type`, implying a centralized bad-reloc handling path.
+
+### 2) rtld startup sequencing
+- `elf/rtld.c` notes include splitting `_dl_start` to avoid GOT usage before relocation is complete.
+- `dl_main` list handling in trace mode is hardened for missing-object list/search-list asymmetry.
+
+### 3) Hurd I/O pipeline routing
+- `__libc_read`/`__libc_write` changes to route through `__pread`/`__pwrite` variants.
+- `_hurd_fd_read`/`_hurd_fd_write` gain offset parameter semantics; stdio wrappers pass `-1` offset sentinel.
+- `__mmap` path includes corrected arguments and fast-path logic for specific anonymous mapping conditions.
+
+### 4) stdio/libio state handling
+- underflow behavior fixes on write-only streams now set error indicators.
+- file descriptor sentinel consistency changed (`-2` for cookie streams, `-1` for closed-real-file semantics), with corresponding `is_open` logic corrections.
+- `vfprintf`/`vfscanf` entries include locking, mode init, parsing edge-case fixes, and non-reentrant multibyte conversion avoidance.
+
+### 5) allocator and overflow safeguards
+- `malloc/malloc.c (request2size)` repeatedly updated for overflow checking and errno behavior on failure.
+- this indicates active hardening around size arithmetic and failure signaling.
+
+## Dependencies and Coupling
+
+### Internal subsystem coupling
+- Strong cross-subsystem coupling is visible between:
+- `elf` loader internals and `dlfcn` public/internal interfaces
+- `nss` backends (`dns`, `nis`, `nisplus`) and shared resolver data-path contracts
+- `libio` and `stdio-common` shared stream state invariants
+- Hurd-specific sysdeps and generic libc wrapper expectations
+
+### Build/deployment dependencies
+- Dist/Makefile changes indicate dependency on exact file manifests during source packaging and per-subdir builds.
+- Version-script and map-file generation (`scripts/versions.awk`, `ld.so.map`) are critical to ABI stability.
+
+### Documentation/test dependencies
+- Numerous manual and testsuite updates track behavior changes, showing intent to keep docs and conformance tests aligned with API/ABI adjustments.
+
+## Risks and Potential Regression Areas
+1. Cross-arch relocation logic drift risk.
+- Many architecture-specific `dl-machine` updates are coordinated but distributed; inconsistent adoption could create arch-specific loader regressions.
+
+2. ABI transition risk around versioned symbols.
+- Frequent `Versions.def` and per-library `Versions` edits create risk of symbol-version mismatch if any map node or assignment is incomplete.
+
+3. NSS resolver buffer/error semantics fragility.
+- Transition away from `dn_expand` and pointer/error contract changes (`h_errnop`, alias list handling) are subtle; backend inconsistency can manifest as incorrect errors or memory misuse.
+
+4. Hurd offset-sentinel and wrapper semantics risk.
+- Read/write rerouting via pread/pwrite + `-1` offset conventions requires all call sites and implementations to agree; partial migration could break I/O behavior.
+
+5. stdio/libio sentinel-state correctness risk.
+- Distinguishing closed-stream vs. non-file stream via `_fileno` sentinels affects many code paths; stale assumptions in older code could cause false-open checks or wrong error behavior.
+
+6. Packaging/build reproducibility risk.
+- Many `distribute`/`Dist` list edits and file moves can silently drop files from tarballs or break subdir builds if manifests diverge.
+
+## Unresolved Cross-Chunk References
+1. Leading truncated entry.
+- Chunk starts with continuation text (`ne_rel): Likewise.`), so the owning date/author/file bullet begins in chunk `chunk-03cf2ec0e5dd-00001-of-00002`.
+
+2. "Likewise" chains with missing anchor context.
+- Several entries in this chunk use shorthand (`Likewise.`) whose originating full rationale may be defined immediately before the chunk boundary.
+
+3. Change narrative continuity.
+- Some items refer to prior/last patch context (e.g., "Fix last patch", "Correct last patch") whose initial patch description may reside in earlier bytes/chunk.
+
+4. Per-file comprehensive accounting.
+- This report is chunk-local and does not synthesize whole-file timelines or deduplicate repeated symbol/version updates across chunk `00001`.
+
+## Notable Files with High Change Density in This Chunk
+Based on chunk-local frequency sampling of bullet targets:
+- `elf/dl-load.c`, `elf/Makefile`, `elf/dl-lookup.c`, `elf/rtld.c`, `elf/Versions`
+- `stdio-common/vfprintf.c`, `stdio-common/vfscanf.c`, `stdio-common/Makefile`
+- `malloc/malloc.c`
+- `nscd/cache.c`, `nscd/connections.c`, `nscd/nscd_gethst_r.c`
+- `nss/digits_dots.c`, `nss/getXXbyYY_r.c`, `nss/getXXbyYY.c`, `nss/nsswitch.c`
+- `sysdeps/*/dl-machine.*` (multi-arch relocation work)
+
+## Conclusion
+This final chunk of `ChangeLog.10` captures a high-churn stabilization and ABI-shaping period: dynamic loader modularization, symbol version expansion, NSS/resolver API rework, Hurd I/O path restructuring, and robustification patches in stdio/malloc. The dominant technical risk profile is ABI/version-map correctness and distributed cross-architecture consistency, with explicit unresolved context at the chunk start that must be read from chunk `00001` for full provenance.

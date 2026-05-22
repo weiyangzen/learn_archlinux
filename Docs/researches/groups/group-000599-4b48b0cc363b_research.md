@@ -1,0 +1,64 @@
+# Group Research: group-000599-4b48b0cc363b
+
+## Scope summary
+- Reviewed 56 files under `sources/base-system/acl/libacl` covering build wiring, internal ACL object model, text/binary/xattr conversion, POSIX ACL APIs, and permission-copy utilities.
+- The group forms the core `libacl` implementation path: parse/get/set/validate/serialize ACLs and bridge ACL semantics with mode-bit fallbacks.
+- Highest-risk themes: ring-list integrity assumptions, stack-based `alloca` buffers for variable ACL payloads, legacy compatibility shims, and platform-dependent feature macro behavior.
+
+## Per-file research docs written
+- Docs/researches/sources/base-system/acl/libacl/Makemodule.am_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_extended_file.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_extended_file.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_from_xattr.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_from_xattr.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_reorder_obj_p.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_to_any_text.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_to_xattr.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__acl_to_xattr.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/__apply_mask_to_mode.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/__libobj.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_add_perm.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_calc_mask.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_check.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_clear_perms.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_cmp.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_copy_entry.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_copy_ext.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_copy_int.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_create_entry.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_delete_def_file.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_delete_entry.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_delete_perm.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_dup.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_entries.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_equiv_mode.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_error.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_extended_fd.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_extended_file.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_extended_file_nofollow.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_free.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_from_mode.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_from_text.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_entry.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_fd.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_file.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_perm.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_permset.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_qualifier.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_get_tag_type.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_init.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_set_fd.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_set_file.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_set_permset.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_set_qualifier.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_set_tag_type.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_size.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_to_any_text.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_to_text.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/acl_valid.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/byteorder.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/libacl.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/libobj.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/perm_copy.h_research.md
+- Docs/researches/sources/base-system/acl/libacl/perm_copy_fd.c_research.md
+- Docs/researches/sources/base-system/acl/libacl/perm_copy_file.c_research.md

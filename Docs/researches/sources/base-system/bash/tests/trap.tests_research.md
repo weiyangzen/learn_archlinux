@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/trap.tests
+
+- Purpose: Primary test driver script defining and sequencing assertions for this suite.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: func, func2
+  - Variable assignments: None obvious
+  - Shell option lines: set -e, set -o monitor
+  - Key builtins seen: test, trap, echo, exit, declare, unset, set, eval, return, wait
+- Dependencies:
+  - Referenced local test artifacts: trap1.sub, trap2.sub, trap3.sub, trap4.sub, trap5.sub, trap6.sub, trap7.sub, trap8.sub, trap9.sub
+  - External command usage hints: test, echo, false, sleep, wait
+- Integration role:
+  - Owns suite orchestration and calls subordinate `.sub` scripts plus `.right` expectations.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Timing/job-control behavior may be flaky across kernels/CI scheduling.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Read top-to-bottom to map scenario order, then open each referenced `.sub` file.
+  - File stats: 2412 bytes, 139 lines.

@@ -1,0 +1,22 @@
+# sources/base-system/bluez/peripheral/gap.c
+
+- Purpose: BlueZ management-plane orchestrator for LE peripheral mode: controller selection, settings, naming, security key reset, GATT startup, and advertising enablement.
+- Important symbols/config:
+  - Global mgmt context/index: `mgmt`, `mgmt_index`.
+  - Feature toggles: `adv_features`, `adv_instances`, `require_connectable`.
+  - Identity defaults: `static_addr` and `dev_name` (`"BlueZ Peripheral"`).
+  - Core flows: `read_commands_complete()` -> index enumeration -> `read_info_complete()` -> controller configuration -> `gatt_server_start()` -> advertising.
+  - Event handlers registered for settings, pairing, connection, IRK/CSRK, and advertising lifecycle events.
+- Dependencies:
+  - BlueZ management protocol (`bluetooth/mgmt.h`, `src/shared/mgmt.h`).
+  - GATT module (`gatt_set_static_address`, `gatt_set_device_name`, `gatt_server_start/stop`).
+  - Utility endian helpers from `src/shared/util.h`.
+- Integration role:
+  - Main runtime engine for BLE behavior; started/stopped by `main.c` and drives adapter state transitions end-to-end.
+- Risks:
+  - Potential opcode parsing bug: `read_commands_complete()` reads `get_le16(rp->opcodes + 1)` per loop instead of indexing by `i`.
+  - `dev_name_len` can exceed downstream GATT name buffer capacity (set to up to 26 here, consumer stores 20 bytes).
+  - Limited status checking on many `mgmt_send` calls; failures can silently degrade behavior.
+  - Some event callbacks only print and do not enforce policy/remediation.
+- Study notes:
+  - Logic prefers extended index list when available, and uses advertising instances path when controller reports support.

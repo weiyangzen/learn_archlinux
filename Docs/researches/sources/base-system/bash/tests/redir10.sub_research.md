@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/redir10.sub
+
+- Purpose: Sub-test fragment sourced or executed by parent test scripts to isolate scenarios.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: bug
+  - Variable assignments: c
+  - Shell option lines: None obvious
+  - Key builtins seen: ulimit, let, read, echo, exit
+- Dependencies:
+  - Referenced local test artifacts: None obvious
+  - External command usage hints: echo
+- Integration role:
+  - Implements scenario-level checks reused by parent `.tests` files.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+  - Redirection tests depend on clean filesystem state and predictable file descriptors.
+- Study notes:
+  - Correlate assertions with parent `.tests` and matching `.right` fixture outputs.
+  - File stats: 936 bytes, 37 lines.

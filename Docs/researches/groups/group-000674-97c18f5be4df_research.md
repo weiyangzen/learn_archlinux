@@ -1,0 +1,36 @@
+# Group Research Trace: group-000674-97c18f5be4df
+
+- Worker slot: 77
+- Scope: Readline/History documentation sources and generated Texinfo build artifacts under `sources/base-system/bash/lib/readline/doc`.
+- Summary:
+  - The group mixes authoritative source manuals (`*.texi`, `Makefile`) and generated build products (`*.aux`, `*.cp*`, `*.fn*`, `*.vr*`, `*.toc`, `*.log`).
+  - Source manuals split cleanly between orchestration wrappers (`history.texi`, `rlman.texi`) and chapter-level content (`hsuser.texi`, `hstech.texi`, `rltech.texi`).
+  - Generated artifacts confirm successful historical build runs and expose index/symbol coverage and pagination.
+  - Key technical risk pattern is stale generated documentation metadata versus updated source chapters.
+
+- Per-file research docs written:
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/Makefile_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/fdl.texi_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.aux_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.cp_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.cps_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.fn_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.fns_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.log_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.texi_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.toc_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.vr_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/history.vrs_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/hstech.texi_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/hsuser.texi_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.aux_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.cp_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.cps_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.fn_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.fns_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.log_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.texi_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.toc_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.vr_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rlman.vrs_research.md`
+  - `Docs/researches/sources/base-system/bash/lib/readline/doc/rltech.texi_research.md`

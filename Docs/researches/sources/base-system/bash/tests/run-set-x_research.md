@@ -1,0 +1,20 @@
+# Research: sources/base-system/bash/tests/run-set-x
+
+- Purpose: Runner wrapper that invokes bash test harness for a specific feature suite.
+- Important symbols/config:
+  - Shebang: #!../bash
+  - Functions: None obvious
+  - Variable assignments: TEST_NAME, TEST_FILE
+  - Shell option lines: set -f
+  - Key builtins seen: set, exit
+- Dependencies:
+  - Referenced local test artifacts: None obvious
+  - External command usage hints: diff, rm
+- Integration role:
+  - Entry point invoked directly by developers/CI to run one suite via the shared harness.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Low direct risk; main concern is silent drift from harness conventions.
+- Study notes:
+  - Start here when learning suite execution flow; inspect called `.tests` script next.
+  - File stats: 305 bytes, 11 lines.

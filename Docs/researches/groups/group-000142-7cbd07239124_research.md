@@ -1,0 +1,41 @@
+# Group Research Trace: group-000142-7cbd07239124
+
+- Worker slot: 53
+- Scope: `aurweb` ORM model layer under `sources/arch-packaging/aurweb/aurweb/models`.
+- Summary: The group defines SQLAlchemy declarative models for users/auth/session control, package metadata and associations, moderation request flows, ban/rate-limit controls, and governance voting. Most files are thin schema mappers with constructor-time integrity checks; a smaller set (`user.py`, `package_base.py`, `package_request.py`, `voteinfo.py`) contains domain logic and helper methods.
+- Integration highlights: Shared `Base` serialization helpers, dense relationship graph around `PackageBase` and `User`, and explicit constants/ID maps for enum-like tables.
+- Primary risks observed: hard-coded ID mappings requiring DB seed alignment, truthiness-based null checks (`0` edge cases), model-level coupling/circular-import pressure, subprocess dependency for SSH fingerprinting, and mutable default arg in `User.has_credential`.
+
+Per-file research docs written:
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/__init__.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/accepted_term.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/account_type.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/api_rate_limit.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/ban.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/declarative.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/dependency_type.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/group.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/license.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/official_provider.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_base.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_blacklist.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_comaintainer.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_comment.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_dependency.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_group.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_keyword.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_license.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_notification.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_relation.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_request.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_source.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/package_vote.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/relation_type.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/request_type.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/session.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/ssh_pub_key.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/term.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/user.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/vote.py_research.md`
+- `Docs/researches/sources/arch-packaging/aurweb/aurweb/models/voteinfo.py_research.md`

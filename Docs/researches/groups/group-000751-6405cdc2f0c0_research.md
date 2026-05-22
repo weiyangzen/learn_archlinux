@@ -1,0 +1,168 @@
+# Group Research: group-000751-6405cdc2f0c0
+
+## Scope
+- Worker slot: 15
+- Files processed: 149
+- Source root: sources/base-system/bash/tests
+- Output root: Docs/researches (tree preserved by source path)
+
+## Group summary
+- Covers metadata plus Bash test drivers (.tests), helper scenarios (.sub), and golden outputs (.right).
+- Feature families include aliasing, append operators, arithmetic, arrays/associative arrays, attributes, brace/case behavior, builtins, completion, and command substitution.
+- Primary integration value is stable regression detection for shell semantics across versions and modes.
+
+## Group-level risks
+- Output baselines can drift from intended behavior if updates are not reviewed with semantic intent.
+- Shell runtime mode differences can produce false positives/negatives across environments.
+- Fragmented helper scripts require parent-driver context to interpret failures correctly.
+
+## Per-file docs written
+- Docs/researches/sources/base-system/bash/tests/COPYRIGHT_research.md
+- Docs/researches/sources/base-system/bash/tests/README_research.md
+- Docs/researches/sources/base-system/bash/tests/alias.right_research.md
+- Docs/researches/sources/base-system/bash/tests/alias.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/alias1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/alias7.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/appendop.right_research.md
+- Docs/researches/sources/base-system/bash/tests/appendop.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/appendop1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/appendop2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith-for.right_research.md
+- Docs/researches/sources/base-system/bash/tests/arith-for.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/arith.right_research.md
+- Docs/researches/sources/base-system/bash/tests/arith.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/arith1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith10.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith7.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith8.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/arith9.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array-at-star_research.md
+- Docs/researches/sources/base-system/bash/tests/array.right_research.md
+- Docs/researches/sources/base-system/bash/tests/array.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/array1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array10.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array11.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array12.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array13.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array14.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array15.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array16.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array17.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array18.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array19.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array2.right_research.md
+- Docs/researches/sources/base-system/bash/tests/array2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array20.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array21.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array22.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array23.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array24.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array25.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array26.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array27.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array28.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array29.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array30.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array31.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array32.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array33.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array7.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array8.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/array9.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc.right_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc10.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc11.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc12.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc13.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc14.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc15.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc16.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc17.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc18.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc19.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc7.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc8.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/assoc9.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/attr.right_research.md
+- Docs/researches/sources/base-system/bash/tests/attr.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/attr1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/attr2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/braces.right_research.md
+- Docs/researches/sources/base-system/bash/tests/braces.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins.right_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins10.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins11.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins12.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins7.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins8.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/builtins9.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/case.right_research.md
+- Docs/researches/sources/base-system/bash/tests/case.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/case1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/case2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/case3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/case4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/casemod.right_research.md
+- Docs/researches/sources/base-system/bash/tests/casemod.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/complete.right_research.md
+- Docs/researches/sources/base-system/bash/tests/complete.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof.right_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof0.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-eof6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix.right_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub-posix6.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub.right_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub1.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub2.right_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub2.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub2.tests_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub21.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub22.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub23.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub24.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub25.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub26.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub3.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub4.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub5.sub_research.md
+- Docs/researches/sources/base-system/bash/tests/comsub6.sub_research.md

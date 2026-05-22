@@ -1,0 +1,42 @@
+# Group Research Trace: group-000772-8cfed0db5cfd
+
+- Worker slot: 50
+- Scope: BlueZ documentation set under `sources/base-system/bluez/doc` focused on core tools (`bluetoothctl`, `bluetoothd`, `btmgmt`, `btattach`) plus btmon protocol analysis chapters (A2DP, advertising, connections, CS, GATT).
+- Coverage summary: All 27 manifest files were read and documented; all were readable text files (no binary/unreadable artifacts in this group).
+- Integration themes:
+  - Interactive control surfaces (`bluetoothctl` + submenus) map heavily to `org.bluez.*` D-Bus interfaces.
+  - Low-level bypass paths (`hci`, `mgmt`, `btmgmt`) directly target kernel/controller interfaces and carry higher operational risk.
+  - btmon chapters serve as operational forensic guides for classic audio, LE advertising, GATT database discovery, and channel sounding/RAS.
+- Primary risks observed:
+  - Context-sensitive CLI defaults can cause unintended device/controller operations.
+  - Payload/feature-capability mismatches (advertising size, CS config/channel-map/security, endpoint ownership) are recurring failure classes.
+  - Advanced docs (especially CS/RAS) are dense and require strict state-machine reading discipline.
+
+## Per-file research docs written
+- `Docs/researches/sources/base-system/bluez/doc/assigned-numbers.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bdaddr.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetooth-meshd.rst.in_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-admin.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-advertise.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-assistant.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-bredr.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-endpoint.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-gatt.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-hci.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-le.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-mgmt.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-monitor.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-player.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-scan.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-telephony.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl-transport.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothctl.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/bluetoothd.rst.in_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btattach.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmgmt.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-a2dp.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-advertising.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-classic-audio.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-connections.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-cs.rst_research.md`
+- `Docs/researches/sources/base-system/bluez/doc/btmon-gatt.rst_research.md`

@@ -1,0 +1,21 @@
+# Research: sources/base-system/bash/tests/quotearray.right
+
+- Purpose: Golden expected-output fixture consumed by harness diff/compare checks.
+- Important symbols/config:
+  - Shebang: None
+  - Functions: None obvious
+  - Variable assignments: None obvious
+  - Shell option lines: None obvious
+  - Key builtins seen: declare, echo, test, read, printf, let, unset
+- Dependencies:
+  - Referenced local test artifacts: quotearray.tests, quotearray1.sub, quotearray2.sub, quotearray3.sub, quotearray4.sub, quotearray5.sub
+  - External command usage hints: echo, uname, date, test, printf
+- Integration role:
+  - Acts as the canonical stdout/stderr comparison target for regression detection.
+  - Directory context: `sources/base-system/bash/tests` GNU Bash regression harness.
+- Risks:
+  - Golden output is brittle to intentional message-format changes and locale differences.
+  - Behavior can vary with POSIX mode, shell options, and version-specific Bash patches.
+- Study notes:
+  - Use with `diff -u` against runtime output to understand expected semantics.
+  - File stats: 4921 bytes, 152 lines.

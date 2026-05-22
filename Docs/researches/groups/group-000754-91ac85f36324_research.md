@@ -1,0 +1,71 @@
+# Group Research Trace: `group-000754-91ac85f36324`
+
+## Scope Summary
+- Worker slot: `71`
+- Total source files reviewed: `61`
+- Composition: `.tests`=15, `.sub`=31, `.right`=15, other=0
+- Domain: Bash testsuite coverage for expansions, quoting, parser behavior, POSIX mode semantics, pipelines, precedence, and `printf` formatting.
+- Output strategy: one per-file research markdown preserving exact source path shape under `Docs/researches/`.
+
+## Per-File Research Docs
+- `Docs/researches/sources/base-system/bash/tests/new-exp.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp1.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp10.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp11.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp12.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp13.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp14.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp15.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp16.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp2.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp3.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp4.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp5.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp6.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp7.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp8.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/new-exp9.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote1.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote1.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote1.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote2.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote2.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote2.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote3.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote3.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote3.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote4.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote4.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote4.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote5.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote5.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/nquote5.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/parser.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/parser.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/parser1.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posix2.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posix2.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posix2syntax.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp1.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp2.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp2.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp2.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp3.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp4.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp5.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp6.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp7.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixexp8.sub_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixpat.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixpat.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixpipe.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/posixpipe.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/prec.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/precedence.tests_research.md`
+- `Docs/researches/sources/base-system/bash/tests/printf.right_research.md`
+- `Docs/researches/sources/base-system/bash/tests/printf.tests_research.md`

@@ -1,0 +1,71 @@
+# Group Research Trace: group-001020-73f007f71fb8
+
+## Scope Summary
+- Worker slot: 14.
+- Manifest entries processed: 57.
+- Focus area: `sources/base-system/btrfs-progs/tests/fuzz-tests/images` malformed Btrfs fuzz/regression artifacts and companion bug notes.
+- Output rule followed: one research doc per source file with preserved source-tree pathing under `Docs/researches/`.
+
+## Group Observations
+- The set is dominated by sanitizer-triggered parser/checker failures (ASAN/UBSAN), assertion aborts, and hang-inducing metadata patterns.
+- Multiple cases center on extent/chunk/backref/qgroup traversal paths, suggesting repeated stress on metadata validation and recursion/lifetime handling.
+- Binary `.raw.xz` files act as immutable repro artifacts; `.txt` neighbors provide provenance, bug IDs, stack traces, and toolchain context.
+
+## Per-file Research Docs
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bad-superblock-1.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bad-superblock-2.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bad-superblock-3.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bad-superblock.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-104131-fsck-oob-read.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-104131-fsck-oob-read.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-104141-fsck-exception.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-104141-fsck-exception.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-153641-unaligned-tree-block-bytenr.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-153641-unaligned-tree-block-bytenr.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-154021-invalid-drop-level.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-154021-invalid-drop-level.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-154961-heap-overflow-chunk-items.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-154961-heap-overflow-chunk-items.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155151-bad-block-group-offset.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155151-bad-block-group-offset.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155181-bad-backref.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155181-bad-backref.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155181-unaligned-extent-item.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155181-unaligned-extent-item.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155201-wrong-chunk-item-in-root-tree.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155201-wrong-chunk-item-in-root-tree.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155551-unaligned-tree-block.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155551-unaligned-tree-block.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155621-bad-block-group-offset.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-155621-bad-block-group-offset.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156471-ubsan-trigger-crc32c-unaligned.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156471-ubsan-trigger-crc32c-unaligned.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156731.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156731.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156741.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156741.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156811-bad-parent-ref-qgroup-verify.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-156811-bad-parent-ref-qgroup-verify.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-161811.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-161811.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-161821.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-161821.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-166361-blocksize-zero.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-166361-blocksize-zero.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167551.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167551.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167781.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167781.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167921.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-167921.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-168301.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-168301.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169301-1-blocksize-zero.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169301-1-blocksize-zero.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169301-2-blocksize-zero.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169301-2-blocksize-zero.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169311-blocksize-zero-qgroup-verify.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-169311-blocksize-zero-qgroup-verify.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-172811.raw.txt_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-172811.raw.xz_research.md
+- Docs/researches/sources/base-system/btrfs-progs/tests/fuzz-tests/images/bko-172861.raw.txt_research.md
