@@ -19,6 +19,12 @@ repository history.
 - `sources/virtualization-containers/` - QEMU, Podman, Docker/Moby, container tools
 - `sources/arch-packaging/` - Arch packaging and release tooling
 
+Binary/proprietary handling is documented in
+`Docs/binary-proprietary-policy.md`. In short: this is a source-study
+repository; firmware blobs, proprietary package payloads, package caches, ISO
+images, and VM images should stay out of the root repository and out of source
+line counts.
+
 ## Clone Policy
 
 Large projects are added as shallow submodules where possible:

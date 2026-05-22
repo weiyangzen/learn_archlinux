@@ -82,3 +82,405 @@
 [submodule "sources/virtualization-containers/distrobox"]
 	path = sources/virtualization-containers/distrobox
 	url = https://github.com/89luca89/distrobox.git
+[submodule "sources/arch-packaging/devtools"]
+	path = sources/arch-packaging/devtools
+	url = https://gitlab.archlinux.org/archlinux/devtools.git
+[submodule "sources/arch-packaging/mkinitcpio"]
+	path = sources/arch-packaging/mkinitcpio
+	url = https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio.git
+[submodule "sources/arch-packaging/mkinitcpio-archiso"]
+	path = sources/arch-packaging/mkinitcpio-archiso
+	url = https://gitlab.archlinux.org/archlinux/mkinitcpio/mkinitcpio-archiso.git
+[submodule "sources/arch-packaging/aurweb"]
+	path = sources/arch-packaging/aurweb
+	url = https://gitlab.archlinux.org/archlinux/aurweb.git
+[submodule "sources/base-system/coreutils"]
+	path = sources/base-system/coreutils
+	url = https://git.savannah.gnu.org/git/coreutils.git
+[submodule "sources/base-system/bash"]
+	path = sources/base-system/bash
+	url = https://git.savannah.gnu.org/git/bash.git
+[submodule "sources/base-system/kmod"]
+	path = sources/base-system/kmod
+	url = https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git
+[submodule "sources/base-system/procps"]
+	path = sources/base-system/procps
+	url = https://gitlab.com/procps-ng/procps.git
+[submodule "sources/base-system/dbus"]
+	path = sources/base-system/dbus
+	url = https://gitlab.freedesktop.org/dbus/dbus.git
+[submodule "sources/base-system/polkit"]
+	path = sources/base-system/polkit
+	url = https://gitlab.freedesktop.org/polkit/polkit.git
+[submodule "sources/base-system/sudo"]
+	path = sources/base-system/sudo
+	url = https://github.com/sudo-project/sudo.git
+[submodule "sources/base-system/iwd"]
+	path = sources/base-system/iwd
+	url = https://git.kernel.org/pub/scm/network/wireless/iwd.git
+[submodule "sources/base-system/power-profiles-daemon"]
+	path = sources/base-system/power-profiles-daemon
+	url = https://gitlab.freedesktop.org/upower/power-profiles-daemon.git
+[submodule "sources/graphics/vulkan-headers"]
+	path = sources/graphics/vulkan-headers
+	url = https://github.com/KhronosGroup/Vulkan-Headers.git
+[submodule "sources/graphics/vulkan-loader"]
+	path = sources/graphics/vulkan-loader
+	url = https://github.com/KhronosGroup/Vulkan-Loader.git
+[submodule "sources/graphics/vulkan-tools"]
+	path = sources/graphics/vulkan-tools
+	url = https://github.com/KhronosGroup/Vulkan-Tools.git
+[submodule "sources/graphics/vulkan-validation-layers"]
+	path = sources/graphics/vulkan-validation-layers
+	url = https://github.com/KhronosGroup/Vulkan-ValidationLayers.git
+[submodule "sources/graphics/wlroots"]
+	path = sources/graphics/wlroots
+	url = https://gitlab.freedesktop.org/wlroots/wlroots.git
+[submodule "sources/desktop/glib"]
+	path = sources/desktop/glib
+	url = https://gitlab.gnome.org/GNOME/glib.git
+[submodule "sources/desktop/gtk"]
+	path = sources/desktop/gtk
+	url = https://gitlab.gnome.org/GNOME/gtk.git
+[submodule "sources/desktop/mutter"]
+	path = sources/desktop/mutter
+	url = https://gitlab.gnome.org/GNOME/mutter.git
+[submodule "sources/desktop/gnome-shell"]
+	path = sources/desktop/gnome-shell
+	url = https://gitlab.gnome.org/GNOME/gnome-shell.git
+[submodule "sources/desktop/gnome-control-center"]
+	path = sources/desktop/gnome-control-center
+	url = https://gitlab.gnome.org/GNOME/gnome-control-center.git
+[submodule "sources/desktop/xdg-desktop-portal"]
+	path = sources/desktop/xdg-desktop-portal
+	url = https://github.com/flatpak/xdg-desktop-portal.git
+[submodule "sources/desktop/xdg-desktop-portal-kde"]
+	path = sources/desktop/xdg-desktop-portal-kde
+	url = https://invent.kde.org/plasma/xdg-desktop-portal-kde.git
+[submodule "sources/desktop/xdg-desktop-portal-gnome"]
+	path = sources/desktop/xdg-desktop-portal-gnome
+	url = https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome.git
+[submodule "sources/desktop/xdg-desktop-portal-gtk"]
+	path = sources/desktop/xdg-desktop-portal-gtk
+	url = https://github.com/flatpak/xdg-desktop-portal-gtk.git
+[submodule "sources/desktop/flatpak"]
+	path = sources/desktop/flatpak
+	url = https://github.com/flatpak/flatpak.git
+[submodule "sources/desktop/bubblewrap"]
+	path = sources/desktop/bubblewrap
+	url = https://github.com/containers/bubblewrap.git
+[submodule "sources/input/libinput"]
+	path = sources/input/libinput
+	url = https://gitlab.freedesktop.org/libinput/libinput.git
+[submodule "sources/input/xkeyboard-config"]
+	path = sources/input/xkeyboard-config
+	url = https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config.git
+[submodule "sources/input/libxkbcommon"]
+	path = sources/input/libxkbcommon
+	url = https://github.com/xkbcommon/libxkbcommon.git
+[submodule "sources/input/fcitx5"]
+	path = sources/input/fcitx5
+	url = https://github.com/fcitx/fcitx5.git
+[submodule "sources/input/librime"]
+	path = sources/input/librime
+	url = https://github.com/rime/librime.git
+[submodule "sources/base-system/btrfs-progs"]
+	path = sources/base-system/btrfs-progs
+	url = https://github.com/kdave/btrfs-progs.git
+[submodule "sources/base-system/cryptsetup"]
+	path = sources/base-system/cryptsetup
+	url = https://gitlab.com/cryptsetup/cryptsetup.git
+[submodule "sources/base-system/lvm2"]
+	path = sources/base-system/lvm2
+	url = https://sourceware.org/git/lvm2.git
+[submodule "sources/base-system/e2fsprogs"]
+	path = sources/base-system/e2fsprogs
+	url = https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git
+[submodule "sources/base-system/dosfstools"]
+	path = sources/base-system/dosfstools
+	url = https://github.com/dosfstools/dosfstools.git
+[submodule "sources/base-system/exfatprogs"]
+	path = sources/base-system/exfatprogs
+	url = https://github.com/exfatprogs/exfatprogs.git
+[submodule "sources/base-system/efibootmgr"]
+	path = sources/base-system/efibootmgr
+	url = https://github.com/rhboot/efibootmgr.git
+[submodule "sources/base-system/efivar"]
+	path = sources/base-system/efivar
+	url = https://github.com/rhboot/efivar.git
+[submodule "sources/base-system/iproute2"]
+	path = sources/base-system/iproute2
+	url = https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
+[submodule "sources/base-system/nftables"]
+	path = sources/base-system/nftables
+	url = https://git.netfilter.org/nftables
+[submodule "sources/base-system/openssh-portable"]
+	path = sources/base-system/openssh-portable
+	url = https://github.com/openssh/openssh-portable.git
+[submodule "sources/security/openssl"]
+	path = sources/security/openssl
+	url = https://github.com/openssl/openssl.git
+[submodule "sources/security/gnutls"]
+	path = sources/security/gnutls
+	url = https://gitlab.com/gnutls/gnutls.git
+[submodule "sources/security/gnupg"]
+	path = sources/security/gnupg
+	url = https://dev.gnupg.org/source/gnupg.git
+[submodule "sources/multimedia/ffmpeg"]
+	path = sources/multimedia/ffmpeg
+	url = https://git.ffmpeg.org/ffmpeg.git
+[submodule "sources/multimedia/gstreamer"]
+	path = sources/multimedia/gstreamer
+	url = https://gitlab.freedesktop.org/gstreamer/gstreamer.git
+[submodule "sources/multimedia/alsa-utils"]
+	path = sources/multimedia/alsa-utils
+	url = https://github.com/alsa-project/alsa-utils.git
+[submodule "sources/multimedia/alsa-ucm-conf"]
+	path = sources/multimedia/alsa-ucm-conf
+	url = https://github.com/alsa-project/alsa-ucm-conf.git
+[submodule "sources/multimedia/sof"]
+	path = sources/multimedia/sof
+	url = https://github.com/thesofproject/sof.git
+[submodule "sources/multimedia/libcamera"]
+	path = sources/multimedia/libcamera
+	url = https://git.libcamera.org/libcamera/libcamera.git
+[submodule "sources/multimedia/v4l-utils"]
+	path = sources/multimedia/v4l-utils
+	url = https://git.linuxtv.org/v4l-utils.git
+[submodule "sources/base-system/grep"]
+	path = sources/base-system/grep
+	url = https://git.savannah.gnu.org/git/grep.git
+[submodule "sources/base-system/sed"]
+	path = sources/base-system/sed
+	url = https://git.savannah.gnu.org/git/sed.git
+[submodule "sources/base-system/gawk"]
+	path = sources/base-system/gawk
+	url = https://git.savannah.gnu.org/git/gawk.git
+[submodule "sources/base-system/findutils"]
+	path = sources/base-system/findutils
+	url = https://git.savannah.gnu.org/git/findutils.git
+[submodule "sources/base-system/tar"]
+	path = sources/base-system/tar
+	url = https://git.savannah.gnu.org/git/tar.git
+[submodule "sources/base-system/gzip"]
+	path = sources/base-system/gzip
+	url = https://git.savannah.gnu.org/git/gzip.git
+[submodule "sources/base-system/zstd"]
+	path = sources/base-system/zstd
+	url = https://github.com/facebook/zstd.git
+[submodule "sources/base-system/file"]
+	path = sources/base-system/file
+	url = https://github.com/file/file.git
+[submodule "sources/base-system/diffutils"]
+	path = sources/base-system/diffutils
+	url = https://git.savannah.gnu.org/git/diffutils.git
+[submodule "sources/base-system/shadow"]
+	path = sources/base-system/shadow
+	url = https://github.com/shadow-maint/shadow.git
+[submodule "sources/security/libcap"]
+	path = sources/security/libcap
+	url = https://git.kernel.org/pub/scm/libs/libcap/libcap.git
+[submodule "sources/base-system/acl"]
+	path = sources/base-system/acl
+	url = https://git.savannah.nongnu.org/git/acl.git
+[submodule "sources/base-system/attr"]
+	path = sources/base-system/attr
+	url = https://git.savannah.nongnu.org/git/attr.git
+[submodule "sources/base-system/libarchive"]
+	path = sources/base-system/libarchive
+	url = https://github.com/libarchive/libarchive.git
+[submodule "sources/base-system/curl"]
+	path = sources/base-system/curl
+	url = https://github.com/curl/curl.git
+[submodule "sources/base-system/pciutils"]
+	path = sources/base-system/pciutils
+	url = https://git.kernel.org/pub/scm/utils/pciutils/pciutils.git
+[submodule "sources/base-system/usbutils"]
+	path = sources/base-system/usbutils
+	url = https://github.com/gregkh/usbutils.git
+[submodule "sources/base-system/hwdata"]
+	path = sources/base-system/hwdata
+	url = https://github.com/vcrhonek/hwdata.git
+[submodule "sources/arch-packaging/packages/base"]
+	path = sources/arch-packaging/packages/base
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/base.git
+[submodule "sources/arch-packaging/packages/base-devel"]
+	path = sources/arch-packaging/packages/base-devel
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/base-devel.git
+[submodule "sources/arch-packaging/packages/linux"]
+	path = sources/arch-packaging/packages/linux
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/linux.git
+[submodule "sources/arch-packaging/packages/linux-firmware"]
+	path = sources/arch-packaging/packages/linux-firmware
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/linux-firmware.git
+[submodule "sources/arch-packaging/packages/pacman"]
+	path = sources/arch-packaging/packages/pacman
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/pacman.git
+[submodule "sources/arch-packaging/packages/devtools"]
+	path = sources/arch-packaging/packages/devtools
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/devtools.git
+[submodule "sources/arch-packaging/packages/archiso"]
+	path = sources/arch-packaging/packages/archiso
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/archiso.git
+[submodule "sources/arch-packaging/packages/arch-install-scripts"]
+	path = sources/arch-packaging/packages/arch-install-scripts
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/arch-install-scripts.git
+[submodule "sources/arch-packaging/packages/archinstall"]
+	path = sources/arch-packaging/packages/archinstall
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/archinstall.git
+[submodule "sources/arch-packaging/packages/mkinitcpio"]
+	path = sources/arch-packaging/packages/mkinitcpio
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/mkinitcpio.git
+[submodule "sources/arch-packaging/packages/mkinitcpio-archiso"]
+	path = sources/arch-packaging/packages/mkinitcpio-archiso
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/mkinitcpio-archiso.git
+[submodule "sources/arch-packaging/packages/systemd"]
+	path = sources/arch-packaging/packages/systemd
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/systemd.git
+[submodule "sources/arch-packaging/packages/glibc"]
+	path = sources/arch-packaging/packages/glibc
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/glibc.git
+[submodule "sources/arch-packaging/packages/coreutils"]
+	path = sources/arch-packaging/packages/coreutils
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/coreutils.git
+[submodule "sources/arch-packaging/packages/bash"]
+	path = sources/arch-packaging/packages/bash
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/bash.git
+[submodule "sources/arch-packaging/packages/util-linux"]
+	path = sources/arch-packaging/packages/util-linux
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/util-linux.git
+[submodule "sources/arch-packaging/packages/kmod"]
+	path = sources/arch-packaging/packages/kmod
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/kmod.git
+[submodule "sources/arch-packaging/packages/procps-ng"]
+	path = sources/arch-packaging/packages/procps-ng
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/procps-ng.git
+[submodule "sources/arch-packaging/packages/dbus"]
+	path = sources/arch-packaging/packages/dbus
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/dbus.git
+[submodule "sources/arch-packaging/packages/networkmanager"]
+	path = sources/arch-packaging/packages/networkmanager
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/networkmanager.git
+[submodule "sources/arch-packaging/packages/bluez"]
+	path = sources/arch-packaging/packages/bluez
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/bluez.git
+[submodule "sources/arch-packaging/packages/filesystem"]
+	path = sources/arch-packaging/packages/filesystem
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/filesystem.git
+[submodule "sources/arch-packaging/packages/licenses"]
+	path = sources/arch-packaging/packages/licenses
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/licenses.git
+[submodule "sources/arch-packaging/packages/iana-etc"]
+	path = sources/arch-packaging/packages/iana-etc
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/iana-etc.git
+[submodule "sources/arch-packaging/packages/tzdata"]
+	path = sources/arch-packaging/packages/tzdata
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/tzdata.git
+[submodule "sources/arch-packaging/packages/pambase"]
+	path = sources/arch-packaging/packages/pambase
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/pambase.git
+[submodule "sources/arch-packaging/packages/sudo"]
+	path = sources/arch-packaging/packages/sudo
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/sudo.git
+[submodule "sources/arch-packaging/packages/polkit"]
+	path = sources/arch-packaging/packages/polkit
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/polkit.git
+[submodule "sources/arch-packaging/packages/openssl"]
+	path = sources/arch-packaging/packages/openssl
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/openssl.git
+[submodule "sources/arch-packaging/packages/gnupg"]
+	path = sources/arch-packaging/packages/gnupg
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/gnupg.git
+[submodule "sources/arch-packaging/packages/libarchive"]
+	path = sources/arch-packaging/packages/libarchive
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/libarchive.git
+[submodule "sources/arch-packaging/packages/curl"]
+	path = sources/arch-packaging/packages/curl
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/curl.git
+[submodule "sources/arch-packaging/packages/btrfs-progs"]
+	path = sources/arch-packaging/packages/btrfs-progs
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/btrfs-progs.git
+[submodule "sources/arch-packaging/packages/cryptsetup"]
+	path = sources/arch-packaging/packages/cryptsetup
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/cryptsetup.git
+[submodule "sources/arch-packaging/packages/lvm2"]
+	path = sources/arch-packaging/packages/lvm2
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/lvm2.git
+[submodule "sources/arch-packaging/packages/e2fsprogs"]
+	path = sources/arch-packaging/packages/e2fsprogs
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/e2fsprogs.git
+[submodule "sources/arch-packaging/packages/dosfstools"]
+	path = sources/arch-packaging/packages/dosfstools
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/dosfstools.git
+[submodule "sources/arch-packaging/packages/exfatprogs"]
+	path = sources/arch-packaging/packages/exfatprogs
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/exfatprogs.git
+[submodule "sources/arch-packaging/packages/efibootmgr"]
+	path = sources/arch-packaging/packages/efibootmgr
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/efibootmgr.git
+[submodule "sources/arch-packaging/packages/iproute2"]
+	path = sources/arch-packaging/packages/iproute2
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/iproute2.git
+[submodule "sources/arch-packaging/packages/nftables"]
+	path = sources/arch-packaging/packages/nftables
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/nftables.git
+[submodule "sources/arch-packaging/packages/iptables"]
+	path = sources/arch-packaging/packages/iptables
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/iptables.git
+[submodule "sources/arch-packaging/packages/openssh"]
+	path = sources/arch-packaging/packages/openssh
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/openssh.git
+[submodule "sources/base-system/linux-pam"]
+	path = sources/base-system/linux-pam
+	url = https://github.com/linux-pam/linux-pam.git
+[submodule "sources/virtualization-containers/buildah"]
+	path = sources/virtualization-containers/buildah
+	url = https://github.com/containers/buildah.git
+[submodule "sources/virtualization-containers/skopeo"]
+	path = sources/virtualization-containers/skopeo
+	url = https://github.com/containers/skopeo.git
+[submodule "sources/virtualization-containers/containerd"]
+	path = sources/virtualization-containers/containerd
+	url = https://github.com/containerd/containerd.git
+[submodule "sources/virtualization-containers/runc"]
+	path = sources/virtualization-containers/runc
+	url = https://github.com/opencontainers/runc.git
+[submodule "sources/virtualization-containers/crun"]
+	path = sources/virtualization-containers/crun
+	url = https://github.com/containers/crun.git
+[submodule "sources/virtualization-containers/conmon"]
+	path = sources/virtualization-containers/conmon
+	url = https://github.com/containers/conmon.git
+[submodule "sources/virtualization-containers/moby"]
+	path = sources/virtualization-containers/moby
+	url = https://github.com/moby/moby.git
+[submodule "sources/virtualization-containers/libvirt"]
+	path = sources/virtualization-containers/libvirt
+	url = https://gitlab.com/libvirt/libvirt.git
+[submodule "sources/gaming/gamemode"]
+	path = sources/gaming/gamemode
+	url = https://github.com/FeralInteractive/gamemode.git
+[submodule "sources/gaming/mangohud"]
+	path = sources/gaming/mangohud
+	url = https://github.com/flightlessmango/MangoHud.git
+[submodule "sources/gaming/gamescope"]
+	path = sources/gaming/gamescope
+	url = https://github.com/ValveSoftware/gamescope.git
+[submodule "sources/gaming/dxvk-nvapi"]
+	path = sources/gaming/dxvk-nvapi
+	url = https://github.com/jp7677/dxvk-nvapi.git
+[submodule "sources/desktop/sddm"]
+	path = sources/desktop/sddm
+	url = https://github.com/sddm/sddm.git
+[submodule "sources/desktop/systemsettings"]
+	path = sources/desktop/systemsettings
+	url = https://invent.kde.org/plasma/systemsettings.git
+[submodule "sources/desktop/powerdevil"]
+	path = sources/desktop/powerdevil
+	url = https://invent.kde.org/plasma/powerdevil.git
+[submodule "sources/desktop/kscreen"]
+	path = sources/desktop/kscreen
+	url = https://invent.kde.org/plasma/kscreen.git
+[submodule "sources/desktop/libkscreen"]
+	path = sources/desktop/libkscreen
+	url = https://invent.kde.org/plasma/libkscreen.git

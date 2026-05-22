@@ -8,5 +8,63 @@
 /out/
 /tmp/
 
+# Generated images and package artifacts
+*.iso
+*.img
+*.qcow2
+*.vmdk
+*.vdi
+*.raw
+*.sfs
+*.squashfs
+*.cpio
+*.cpio.*
+*.pkg.tar
+*.pkg.tar.*
+*.src.tar
+*.src.tar.*
+*.tar
+*.tar.*
+*.zip
+*.7z
+*.rar
+
+# Firmware/blob artifacts kept out of this source-study repository
+*.bin
+*.fw
+*.ucode
+*.rom
+*.efi
+*.efi.signed
+*.cab
+*.cap
+*.fd
+*.dtb
+*.dtbo
+*.hex
+*.ihex
+*.srec
+
+# Compiled and link artifacts
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.ko
+*.mod
+*.class
+*.jar
+*.pyc
+__pycache__/
+
+# Logs, caches, and test output
+*.log
+*.cache
+/.cache/
+/coverage/
+
 # Local notes that may contain machine-specific data
 /local/

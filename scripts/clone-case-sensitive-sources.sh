@@ -27,6 +27,8 @@ clone_or_update() {
 
 clone_or_update linux https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 clone_or_update linux-firmware https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+clone_or_update iptables https://git.netfilter.org/iptables
+clone_or_update upower https://gitlab.freedesktop.org/upower/upower.git
 
 cat <<EOF
 

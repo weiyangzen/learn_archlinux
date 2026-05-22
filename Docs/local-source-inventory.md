@@ -5,159 +5,174 @@ Generated: 2026-05-22
 This document records what is currently cloned locally in this workspace and
 what is still missing from the broader Arch/Linux desktop system source map.
 
-Binary blobs are not counted as source. The line count below excludes detected
-binary files and reports two numbers:
-
-- **Text lines** - all tracked text files, including docs, tests, configs,
-  build scripts, generated-looking text, examples, and code.
-- **Code-like lines** - tracked text files with common source/config/build file
-  extensions or source-oriented filenames. This is an approximate physical line
-  count, not a strict semantic SLOC count.
+Binary blobs are not counted as source. See
+`Docs/binary-proprietary-policy.md` for the policy on firmware blobs,
+proprietary packages, upstream binary fixtures, and source count exclusions.
 
 ## Current Totals
 
+The current checkout uses shallow git submodules for source trees and Arch
+package recipes. The line count excludes detected binary files and path classes
+listed in the binary/proprietary policy.
+
 | Metric | Count |
 |---|---:|
-| Submodules cloned | 28 |
-| Tracked files | 132,842 |
-| Tracked text files | 125,352 |
-| Text lines | 50,113,666 |
-| Code-like files | 91,210 |
-| Code-like lines | 33,406,650 |
-| Detected binary files skipped | 7,380 |
+| Submodules cloned | 162 |
+| Tracked files | 293,018 |
+| Tracked text files | 274,265 |
+| Text lines | 95,333,096 |
+| Code-like files | 176,818 |
+| Code-like lines | 62,058,220 |
+| Detected binary/fixture files skipped | 17,400 |
 
-## Current Local Sources
+## Current Coverage
 
-| Path | Files | Text lines | Code-like lines |
-|---|---:|---:|---:|
-| `sources/arch-packaging/pacman` | 832 | 292,802 | 59,068 |
-| `sources/arch-packaging/archiso` | 138 | 6,497 | 1,148 |
-| `sources/arch-packaging/arch-install-scripts` | 26 | 2,020 | 748 |
-| `sources/arch-packaging/archinstall` | 309 | 110,799 | 25,437 |
-| `sources/base-system/systemd` | 7,237 | 2,319,325 | 1,391,072 |
-| `sources/base-system/glibc` | 20,833 | 5,515,280 | 2,169,286 |
-| `sources/base-system/util-linux` | 3,809 | 2,210,952 | 287,318 |
-| `sources/graphics/mesa` | 12,647 | 6,088,403 | 5,586,069 |
-| `sources/graphics/drm` | 320 | 93,330 | 87,595 |
-| `sources/graphics/wayland` | 200 | 57,668 | 49,703 |
-| `sources/graphics/wayland-protocols` | 149 | 24,351 | 22,731 |
-| `sources/graphics/xserver` | 1,567 | 581,460 | 543,588 |
-| `sources/multimedia/pipewire` | 1,405 | 513,232 | 447,195 |
-| `sources/multimedia/wireplumber` | 495 | 100,401 | 82,846 |
-| `sources/multimedia/alsa-lib` | 385 | 158,659 | 155,623 |
-| `sources/base-system/networkmanager` | 2,503 | 1,802,217 | 737,733 |
-| `sources/base-system/bluez` | 997 | 590,776 | 531,439 |
-| `sources/desktop/qtbase` | 23,629 | 6,527,413 | 4,606,595 |
-| `sources/desktop/kwin` | 3,233 | 1,353,410 | 384,376 |
-| `sources/desktop/plasma-desktop` | 4,614 | 1,381,057 | 125,066 |
-| `sources/desktop/plasma-workspace` | 7,946 | 1,820,729 | 248,951 |
-| `sources/gaming/wine` | 12,183 | 9,637,094 | 8,008,383 |
-| `sources/gaming/proton` | 3,539 | 2,157,893 | 1,826,495 |
-| `sources/gaming/dxvk` | 620 | 192,666 | 192,057 |
-| `sources/gaming/vkd3d-proton` | 1,892 | 303,919 | 284,258 |
-| `sources/virtualization-containers/qemu` | 11,106 | 3,529,065 | 3,049,348 |
-| `sources/virtualization-containers/podman` | 10,027 | 2,722,104 | 2,501,889 |
-| `sources/virtualization-containers/distrobox` | 201 | 20,144 | 633 |
+The local tree is now broad enough for serious Arch/Linux system study outside
+the explicitly excluded browser and compiler/toolchain scope.
 
-## Coverage Status
+Strongly covered locally:
 
-This local checkout is broad enough to start studying the major desktop Linux
-integration layers, but it is not comprehensive.
+- Arch install/package basics: `pacman`, `devtools`, `archiso`,
+  `arch-install-scripts`, `archinstall`, `mkinitcpio`, `mkinitcpio-archiso`,
+  `aurweb`.
+- Official Arch packaging recipes for the core base path: `base`,
+  `base-devel`, `linux`, `linux-firmware`, `pacman`, `systemd`, `glibc`,
+  `coreutils`, `bash`, `util-linux`, `kmod`, `procps-ng`, `dbus`,
+  `networkmanager`, `bluez`, storage/security/network packages, and related
+  meta/data packages.
+- Base runtime and userland: `systemd`, `glibc`, GNU base tools, `util-linux`,
+  `kmod`, `procps`, `dbus`, `polkit`, `sudo`, PAM/shadow, curl/libarchive,
+  hardware ID utilities, and core storage/network tools.
+- Graphics: Mesa, libdrm, Wayland, Xorg/Xwayland, Vulkan headers/loader/tools
+  and validation layers, wlroots.
+- KDE-first desktop path: Qt base, KWin, Plasma desktop/workspace,
+  System Settings, SDDM, Powerdevil, KScreen/libkscreen, portals.
+- GNOME/GTK entry path: GLib, GTK, Mutter, GNOME Shell, GNOME Control Center,
+  GNOME/KDE/GTK portal backends.
+- Input and Chinese input foundations: libinput, xkeyboard-config,
+  libxkbcommon, fcitx5, librime.
+- Multimedia: PipeWire, WirePlumber, ALSA lib/utils/UCM, SOF source, FFmpeg,
+  GStreamer, libcamera, v4l-utils.
+- Gaming compatibility: Wine, Proton, DXVK, VKD3D-Proton, DXVK-NVAPI,
+  GameMode, MangoHud, Gamescope.
+- Virtualization/containers: QEMU, Podman, Buildah, Skopeo, containerd, runc,
+  crun, conmon, Moby, libvirt, Distrobox.
+- Security/crypto basics: OpenSSL, GnuTLS, GnuPG, libcap.
 
-Current coverage is strongest for:
+## Current Local Sources By Category
 
-- Arch install/package basics: pacman, archiso, archinstall, install scripts.
-- Base runtime: systemd, glibc, util-linux.
-- Graphics: Mesa, libdrm, Wayland, Xorg/Xwayland.
-- KDE-first desktop path: Qt base, KWin, Plasma desktop/workspace.
-- Audio and Bluetooth/network basics: PipeWire, WirePlumber, ALSA lib,
-  NetworkManager, BlueZ.
-- Gaming compatibility: Wine, Proton, DXVK, VKD3D-Proton.
-- Virtualization/container basics: QEMU, Podman, Distrobox.
+| Category | Submodules |
+|---|---:|
+| `sources/arch-packaging` | 51 |
+| `sources/base-system` | 43 |
+| `sources/desktop` | 20 |
+| `sources/gaming` | 8 |
+| `sources/graphics` | 10 |
+| `sources/input` | 5 |
+| `sources/multimedia` | 10 |
+| `sources/security` | 4 |
+| `sources/virtualization-containers` | 11 |
 
-## Missing Source Areas
+## Largest Local Source Trees
 
-### Kernel And Firmware
+| Path | Code-like lines |
+|---|---:|
+| `sources/gaming/wine` | 8,008,383 |
+| `sources/graphics/mesa` | 5,586,069 |
+| `sources/desktop/qtbase` | 4,606,595 |
+| `sources/multimedia/gstreamer` | 4,162,096 |
+| `sources/virtualization-containers/qemu` | 3,039,019 |
+| `sources/virtualization-containers/moby` | 2,917,082 |
+| `sources/virtualization-containers/podman` | 2,501,889 |
+| `sources/base-system/glibc` | 2,169,286 |
+| `sources/multimedia/ffmpeg` | 2,035,104 |
+| `sources/gaming/proton` | 1,826,495 |
+| `sources/virtualization-containers/containerd` | 1,557,299 |
+| `sources/base-system/systemd` | 1,391,072 |
+| `sources/desktop/gtk` | 1,339,742 |
+| `sources/virtualization-containers/libvirt` | 1,338,848 |
+| `sources/security/openssl` | 1,293,715 |
 
-- `linux` - intentionally not kept in this repository on the current macOS
-  volume because Linux has case-sensitive path collisions. Clone it on a
-  case-sensitive filesystem with `scripts/clone-case-sensitive-sources.sh`.
-- `linux-firmware` - mostly firmware blobs rather than source. Keep it for
-  hardware integration study, but do not count it as source code.
-- `fwupd` - firmware update daemon source.
-- Vendor-specific open kernel modules and userspace tooling where applicable,
-  such as AMD/ROCm tooling or NVIDIA open kernel modules. NVIDIA proprietary
-  userspace driver components are not fully open source.
+## Not Yet Comprehensive
 
-### Arch Distribution And Packaging
+This repository is much broader than the first pass, but it is not proven
+complete. The remaining gaps are tracked explicitly instead of being hidden.
 
-- `devtools` - official Arch package build tooling.
-- `mkinitcpio` and `mkinitcpio-archiso` - initramfs tooling.
-- `aurweb` - AUR backend source.
-- Official Arch package Git repositories / PKGBUILDs. Arch packages are not a
-  single monorepo; full coverage means cloning package repos by package name or
-  using Arch package source tooling.
-- `namcap`, `dbscripts`, `reproducible` and related Arch release/QA tools.
+### Must Clone On Case-Sensitive Filesystem
 
-### Base Userland
+These were not kept as normal submodules on the current macOS volume because
+case-insensitive APFS made the worktree dirty immediately.
 
-- GNU `coreutils`, `bash`, `grep`, `sed`, `gawk`, `findutils`, `tar`, `gzip`,
-  `xz`, `zstd`, and related base command-line tools.
-- `kmod`, `procps-ng`, `iproute2`, `nftables`, `iptables`, `openssh`, `sudo`.
-- `dbus`, `polkit`, PAM modules, shadow/passwd tooling.
-- Boot/storage/security tools: `grub`, `efibootmgr`, `btrfs-progs`,
-  `cryptsetup`, `lvm2`, `e2fsprogs`, `dosfstools`, `exfatprogs`, `ntfs-3g`.
+- `linux` - `https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git`
+- `iptables` - `https://git.netfilter.org/iptables`
+- `upower` - `https://gitlab.freedesktop.org/upower/upower.git`
 
-### Laptop, Network, And Power
+Use:
 
-- `iwd` or `wpa_supplicant`.
-- `upower`, `power-profiles-daemon`, `switcheroo-control`.
-- Printing/scanning stack: `cups`, `sane`.
-- Input stack: `libinput`, `xkeyboard-config`, `fcitx5`, Rime and CJK input
-  method components.
+```sh
+scripts/clone-case-sensitive-sources.sh ~/Code/linux-src
+```
 
-### Graphics Stack
+### Blob/Firmware Integration Only
 
-- Vulkan loader/tools/validation layers.
-- `mesa-demos`, `libva`, `libvdpau`, VA-API drivers.
-- `wlroots` for wlroots-based compositor study.
-- Display/login/session tools such as SDDM, greetd, seatd, xdg-user-dirs.
+These are important to an installable Arch system, but they are not source
+coverage.
 
-### Desktop Stack
+- `linux-firmware` upstream payload tree: mostly firmware blobs plus metadata.
+- CPU microcode: `amd-ucode`, `intel-ucode`.
+- NVIDIA proprietary userspace packages: `nvidia-utils`,
+  `lib32-nvidia-utils`, `opencl-nvidia`, CUDA/profiling libraries.
+- Broadcom STA proprietary driver packages: `broadcom-wl`,
+  `broadcom-wl-dkms`.
+- Steam client and commercial launchers: proprietary integration only.
+- LVFS/vendor firmware capsules delivered through `fwupd`.
 
-- More KDE Frameworks modules. The current KDE checkout only has a few Plasma
-  surface components and Qt base.
-- More Qt modules beyond `qtbase`, such as `qtdeclarative`, `qtwayland`,
-  `qtmultimedia`, `qttools`.
-- GTK/GNOME path: `gtk`, `glib`, `mutter`, `gnome-shell`,
-  `gnome-control-center`, `gsettings-desktop-schemas`, `nautilus`.
-- Desktop portals: `xdg-desktop-portal`, KDE/GNOME portal backends.
+### Still Worth Adding As Source
 
-### Multimedia
+High-value source gaps that remain after the current pull:
 
-- `ffmpeg`, `gstreamer`, `gst-plugins-*`.
-- `alsa-utils`, `sof`, `libcamera`, `v4l-utils`.
-- Codec and hardware acceleration libraries such as `libva`, `oneVPL`, and
-  related open components.
-
-### Gaming
-
-- `gamemode`, `mangohud`, `gamescope`.
-- Wine ecosystem dependencies and Proton subprojects not pulled recursively.
-- Steam client itself is proprietary and should not be counted as available
-  source.
-
-### Virtualization And Containers
-
-- `buildah`, `skopeo`, `containerd`, `runc`, `moby`, `libvirt`.
-- CNI plugins and OCI image/spec repositories.
-- Firecracker/Kata-style sources if studying lightweight VM isolation.
-
-### Security, Crypto, And Trust
-
-- `openssl`, `gnutls`, `libgcrypt`, `gpg`, `pacman-key` related tooling.
-- `audit`, `apparmor` or SELinux userspace if those profiles become part of the
-  target system.
+- Firmware/update tooling: `fwupd`, `fwupd-efi`, `lvfs-website`.
+- Secure Boot and bootloaders: `grub`, `sbctl`, `sbsigntools`, `mokutil`,
+  `dracut`, `booster`.
+- Arch distribution QA/release: `dbscripts`, `namcap`, `archlinux-keyring`,
+  `pacman-contrib`, `arch-audit`, `archweb`, `pkgstats`, `rebuilderd`,
+  reproducible package tooling.
+- More base tools: `xz`, `bzip2`, `less`, `which`, `nano`, `inetutils`,
+  `gettext`, `psmisc`, `man-db`, `man-pages`, `tz`, `fakeroot`, `debugedit`,
+  `patch`, `pkgconf`.
+- More storage: `ntfs-3g`, `xfsprogs`, `f2fs-tools`, `mdadm`, `parted`,
+  `gptfdisk`, `mtools`, `smartmontools`, `hdparm`, `nvme-cli`, `udisks`,
+  `libblockdev`.
+- More network: `iputils`, `dhcpcd`, `wpa_supplicant`, `libnftnl`,
+  `conntrack-tools`, `firewalld`, `openvpn`, `wireguard-tools`, `dnsmasq`,
+  `netctl`, `ModemManager`, `libmbim`, `libqmi`,
+  `mobile-broadband-provider-info`, `wireless-regdb`, `avahi`.
+- More graphics/media acceleration: `libdisplay-info`, `libliftoff`, `libei`,
+  `pixman`, `cairo`, `libepoxy`, `virglrenderer`, `libglvnd`, `libva`,
+  `libva-utils`, `intel-media-driver`, `libvdpau`, `vdpauinfo`, `oneVPL`.
+- More KDE/Qt: `qtdeclarative`, `qtwayland`, `qtsvg`, `qttools`,
+  `qtmultimedia`, `extra-cmake-modules`, `kconfig`, `kcoreaddons`, `ki18n`,
+  `kio`, `kservice`, `kwindowsystem`, `kglobalaccel`, `solid`,
+  `networkmanager-qt`, `bluez-qt`, `plasma-nm`, `bluedevil`, `kpipewire`,
+  `dolphin`, `konsole`.
+- More GNOME/GTK/font stack: `gobject-introspection`, `pango`, `harfbuzz`,
+  `fontconfig`, `freetype`, `gdk-pixbuf`, `librsvg`, `libadwaita`,
+  `gsettings-desktop-schemas`, `gnome-session`, `gdm`,
+  `gnome-settings-daemon`, `gvfs`, `nautilus`, `gnome-keyring`, `libsecret`,
+  `dconf`.
+- More input/fonts: `fcitx5-qt`, `fcitx5-gtk`, `fcitx5-chinese-addons`,
+  `fcitx5-rime`, `ibus`, `ibus-libpinyin`, `libpinyin`, `noto-cjk`,
+  `liberation-fonts`.
+- Printing/scanning: `cups`, `cups-filters`, `libcupsfilters`, `pappl`,
+  `system-config-printer`, `sane-backends`, `simple-scan`.
+- Laptop/device support: `switcheroo-control`, `rtkit`, `thermald`, `TLP`,
+  `bolt`, `fprintd`, `libfprint`, `iio-sensor-proxy`, `brightnessctl`,
+  `acpid`.
+- VM/container adjuncts: `virt-manager`, `virt-viewer`, `spice`, `spice-gtk`,
+  `usbredir`, `edk2`, `seabios`, `swtpm`, `cni`, CNI plugins, `netavark`,
+  `aardvark-dns`, `containers/storage`, `containers/image`, `composefs`.
+- Gaming adjuncts: `umu-launcher`, `umu-protonfixes`, `protontricks`,
+  `winetricks`, `lutris`, `Bottles`, `OpenXR-SDK`, `Monado`, `libstrangle`.
 
 ## Remote Status
 
@@ -165,6 +180,5 @@ The private GitHub repository exists:
 
 - `https://github.com/weiyangzen/learn_archlinux`
 
-The initial commit has been pushed over HTTPS. SSH currently authenticates to
-GitHub as `catalystfrank`, and GitHub reports that identity cannot access
-`weiyangzen/learn_archlinux` over SSH.
+The current remote uses HTTPS because local SSH authenticates to GitHub as
+`catalystfrank`, which does not have SSH access to this private repository.
