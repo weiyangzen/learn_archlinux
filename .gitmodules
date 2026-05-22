@@ -1,0 +1,84 @@
+[submodule "sources/arch-packaging/pacman"]
+	path = sources/arch-packaging/pacman
+	url = https://gitlab.archlinux.org/pacman/pacman.git
+[submodule "sources/arch-packaging/archiso"]
+	path = sources/arch-packaging/archiso
+	url = https://gitlab.archlinux.org/archlinux/archiso.git
+[submodule "sources/arch-packaging/arch-install-scripts"]
+	path = sources/arch-packaging/arch-install-scripts
+	url = https://gitlab.archlinux.org/archlinux/arch-install-scripts.git
+[submodule "sources/arch-packaging/archinstall"]
+	path = sources/arch-packaging/archinstall
+	url = https://github.com/archlinux/archinstall.git
+[submodule "sources/base-system/systemd"]
+	path = sources/base-system/systemd
+	url = https://github.com/systemd/systemd.git
+[submodule "sources/base-system/glibc"]
+	path = sources/base-system/glibc
+	url = https://sourceware.org/git/glibc.git
+[submodule "sources/base-system/util-linux"]
+	path = sources/base-system/util-linux
+	url = https://github.com/util-linux/util-linux.git
+[submodule "sources/graphics/mesa"]
+	path = sources/graphics/mesa
+	url = https://gitlab.freedesktop.org/mesa/mesa.git
+[submodule "sources/graphics/drm"]
+	path = sources/graphics/drm
+	url = https://gitlab.freedesktop.org/mesa/drm.git
+[submodule "sources/graphics/wayland"]
+	path = sources/graphics/wayland
+	url = https://gitlab.freedesktop.org/wayland/wayland.git
+[submodule "sources/graphics/wayland-protocols"]
+	path = sources/graphics/wayland-protocols
+	url = https://gitlab.freedesktop.org/wayland/wayland-protocols.git
+[submodule "sources/graphics/xserver"]
+	path = sources/graphics/xserver
+	url = https://gitlab.freedesktop.org/xorg/xserver.git
+[submodule "sources/multimedia/pipewire"]
+	path = sources/multimedia/pipewire
+	url = https://gitlab.freedesktop.org/pipewire/pipewire.git
+[submodule "sources/multimedia/wireplumber"]
+	path = sources/multimedia/wireplumber
+	url = https://gitlab.freedesktop.org/pipewire/wireplumber.git
+[submodule "sources/multimedia/alsa-lib"]
+	path = sources/multimedia/alsa-lib
+	url = https://github.com/alsa-project/alsa-lib.git
+[submodule "sources/base-system/networkmanager"]
+	path = sources/base-system/networkmanager
+	url = https://gitlab.freedesktop.org/NetworkManager/NetworkManager.git
+[submodule "sources/base-system/bluez"]
+	path = sources/base-system/bluez
+	url = https://git.kernel.org/pub/scm/bluetooth/bluez.git
+[submodule "sources/desktop/qtbase"]
+	path = sources/desktop/qtbase
+	url = https://code.qt.io/qt/qtbase.git
+[submodule "sources/desktop/kwin"]
+	path = sources/desktop/kwin
+	url = https://invent.kde.org/plasma/kwin.git
+[submodule "sources/desktop/plasma-desktop"]
+	path = sources/desktop/plasma-desktop
+	url = https://invent.kde.org/plasma/plasma-desktop.git
+[submodule "sources/desktop/plasma-workspace"]
+	path = sources/desktop/plasma-workspace
+	url = https://invent.kde.org/plasma/plasma-workspace.git
+[submodule "sources/gaming/wine"]
+	path = sources/gaming/wine
+	url = https://gitlab.winehq.org/wine/wine.git
+[submodule "sources/gaming/proton"]
+	path = sources/gaming/proton
+	url = https://github.com/ValveSoftware/Proton.git
+[submodule "sources/gaming/dxvk"]
+	path = sources/gaming/dxvk
+	url = https://github.com/doitsujin/dxvk.git
+[submodule "sources/gaming/vkd3d-proton"]
+	path = sources/gaming/vkd3d-proton
+	url = https://github.com/HansKristian-Work/vkd3d-proton.git
+[submodule "sources/virtualization-containers/qemu"]
+	path = sources/virtualization-containers/qemu
+	url = https://gitlab.com/qemu-project/qemu.git
+[submodule "sources/virtualization-containers/podman"]
+	path = sources/virtualization-containers/podman
+	url = https://github.com/containers/podman.git
+[submodule "sources/virtualization-containers/distrobox"]
+	path = sources/virtualization-containers/distrobox
+	url = https://github.com/89luca89/distrobox.git

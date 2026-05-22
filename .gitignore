@@ -1,0 +1,12 @@
+.DS_Store
+*.swp
+*.swo
+
+# Local build/output areas
+/build/
+/dist/
+/out/
+/tmp/
+
+# Local notes that may contain machine-specific data
+/local/
