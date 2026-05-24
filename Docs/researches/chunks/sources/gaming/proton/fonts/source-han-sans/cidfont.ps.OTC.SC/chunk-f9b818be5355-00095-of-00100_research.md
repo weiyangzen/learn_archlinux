@@ -1,0 +1,9 @@
+## Chunk Notes — `sources/gaming/proton/fonts/source-han-sans/cidfont.ps.OTC.SC` (bytes `24641536-24903680`)
+
+- **Purpose of this chunk:** This is a raw binary segment inside the font program payload declared by `%%BeginData ... (Binary) ... StartData`. It is not human-readable PostScript logic; it is embedded font data.
+- **Where it sits:** File size is `26,146,874` bytes. `StartData` begins at byte `14,564`, `EndData` at `26,146,846`. This chunk is late in that payload (~94%–95% through), so it is part of the tail region of the embedded CIDFont data.
+- **Important symbols/config tied to this payload (from preamble):** `/CIDFontName /SourceHanSansSC-Regular`, `/CIDFontType 0`, `/CIDMapOffset 57`, `/FDBytes 1`, `/GDBytes 4`, `/CIDCount 65535`, and `/FDArray 18 array` with multiple Type 1 private dicts (`/BlueValues`, `/StdHW`, `/StdVW`, `/StemSnap*`, `/SubrCount 5`).
+- **Dependencies:** Requires PostScript CID font support (`CIDInit` ProcSet). Generated with Adobe tooling (`ADOt1write` marker), so downstream consumers are PostScript/PDF/font rasterization stacks used by Proton/Wine packaging.
+- **Integration role:** Acts as vendored glyph program data for Source Han Sans SC in the Proton font bundle; this chunk contributes directly to CJK glyph rendering coverage, not runtime control flow.
+- **Risks:** Opaque binary blob is hard to review/diff; easy to corrupt via encoding/line-ending/editor changes; high impact if truncated or offset tables are damaged; security/stability risk if malformed data reaches font parsers; licensing/provenance must stay intact.
+- **Study notes:** Treat as binary artifact. For deeper analysis, inspect with font-specific tooling (AFDKO/fonttools/CFF dumpers) against payload boundaries (`StartData`/`EndData`) rather than text tools; validate by checksum and render smoke tests instead of manual source review.

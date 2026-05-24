@@ -1,0 +1,27 @@
+### `NormalizationTest.txt` (chunk `86cffaa15836-00001-of-00010`)
+- **Purpose**: Canonical Unicode normalization conformance dataset (`NormalizationTest-8.0.0.txt`, dated 2015-02-13) used to verify that normalization implementations produce correct `NFC`, `NFD`, `NFKC`, and `NFKD` outputs.
+- **Format/Symbols**:
+  - 5 semicolon-delimited columns: `source; NFC; NFD; NFKC; NFKD`.
+  - Control markers: `@Part0` (special/edge cases), `@Part1` (character-by-character test corpus).
+  - Comment lines (`#`) include explicit invariants and character names.
+- **Core conformance rules encoded here**:
+  - Idempotence and cross-form equivalence for all 4 normalization forms.
+  - Extra rule for unlisted assigned code points: they must normalize to themselves in all forms.
+- **What this chunk contains**:
+  - Header with formal invariants.
+  - `@Part0` examples stressing combining-mark reordering/composition (Latin + Hebrew samples).
+  - Large `@Part1` segment spanning many scripts and compatibility mappings (Latin, Greek, Cyrillic, Arabic, Indic, Tibetan, CJK/Kangxi radicals, Japanese kana, Hangul Jamo/syllables), up through early Hangul syllables (`AC00` onward, ending here at `ACBA`).
+- **Dependencies**:
+  - Unicode Character Database rules referenced in header (`tr44`) and normalization algorithm behavior.
+  - Test harness must parse hex code point sequences, semicolons, markers, and comments exactly.
+- **Integration role in Qt**:
+  - Serves as authoritative fixture data for `qtbase/tests/auto/corelib/text/qchar` normalization tests; harness likely iterates rows and asserts each column relationship against Qt normalization functions.
+- **Risks/maintenance concerns**:
+  - Version is fixed to Unicode 8.0.0; behavior differences can appear if runtime normalization tables are newer.
+  - Parser fragility risk (marker handling, whitespace, empty fields/comments).
+  - Compatibility mappings (`NFKC/NFKD`) can fold semantic distinctions; tests must compare expected forms, not semantic equivalence.
+  - File is very large; inefficient parsing can slow CI.
+- **Study notes**:
+  - Treat `Part0` as edge-case regression set (ordering/composition pathologies).
+  - Treat `Part1` as broad coverage baseline; use for targeted failure triage by script/range.
+  - For debugging, first isolate failure by form (`NFC/NFD/NFKC/NFKD`), then inspect whether it is composition, decomposition, reorder, or compatibility-folding related.

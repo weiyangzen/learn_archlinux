@@ -1,0 +1,24 @@
+### Chunk `cidfont.ps.OTC.SC` (bytes `2621440–2883584`)
+- **Purpose**: This chunk is part of the large binary payload of a PostScript CIDFont resource file (`%!PS-Adobe-3.0 Resource-CIDFont`) for `SourceHanSansSC-Regular`.
+- **What’s in this chunk**: Raw high-entropy encoded bytes; no readable PostScript operators or section delimiters appear inside this 256 KiB window. `xxd` confirms opaque binary content.
+- **Important symbols/configuration (file-level context visible via `strings`)**:
+  - `/CIDFontName /SourceHanSansSC-Regular`
+  - `/CIDFontType 0`
+  - `/CIDCount 65535`
+  - `/FDArray 18 array`
+  - `/CIDMapOffset 57`
+  - multiple `/SubrMapOffset 0` entries
+  - `%%BeginData: 26132298 Binary Bytes` and `(Binary) ... StartData`
+- **Dependencies**:
+  - Requires PostScript `CIDInit` procset (`/CIDInit /ProcSet findresource begin`).
+  - Depends on a PostScript interpreter/font toolchain that can consume CIDFont resources with a binary `StartData` section.
+- **Integration role in repo**:
+  - This is a vendored font asset under `sources/gaming/proton/fonts/source-han-sans/`.
+  - The chunk is data-only (not application logic), contributing to glyph/CID map/subroutines storage for CJK rendering resources.
+- **Risks**:
+  - Any byte corruption can invalidate font parsing or glyph lookup.
+  - Large binary blob is hard to diff/review semantically.
+  - License/attribution must be preserved when redistributing.
+- **Study notes**:
+  - Treat this chunk as binary internals, not editable text.
+  - For future analysis, inspect boundaries around `StartData` and end-resource markers, and use font-aware tools rather than text diff tools.

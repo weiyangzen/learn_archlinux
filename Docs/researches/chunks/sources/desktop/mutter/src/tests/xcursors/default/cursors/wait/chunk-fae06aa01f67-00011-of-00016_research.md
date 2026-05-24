@@ -1,0 +1,22 @@
+## Chunk `chunk-fae06aa01f67-00011-of-00016` (`sources/desktop/mutter/src/tests/xcursors/default/cursors/wait`, bytes `2621440-2883584`)
+
+- **Purpose (inferred):** Binary cursor-theme asset for the `wait` pointer used by Mutter test data (`tests/xcursors/default/...`), likely to validate cursor loading/rendering behavior rather than application logic.
+- **Important symbols/configuration visible in chunk:**
+  - No source symbols/functions (this is raw binary data).
+  - Repeating structured blocks strongly match Xcursor image records:
+    - recurring 36-byte-like header pattern (`0x24`),
+    - probable image type marker (`0xfffd0002` in little-endian layout),
+    - repeated nominal size/geometry values around `0x60` (`96x96`),
+    - hotspot-like fields around `45`/`42`,
+    - frame delay-like field around `16` ms.
+  - Long runs of 32-bit pixel-like values and mirrored intensity ramps suggest grayscale ARGB cursor frames for animation.
+- **Dependencies:** Consumed by Xcursor-compatible loaders in the graphics stack (Mutter/Clutter test path), not compiled as code.
+- **Integration role:** Repository fixture under test assets; feeds automated tests that exercise cursor theme resolution/decoding and animated cursor handling.
+- **Risks:**
+  - Binary fixtures are hard to review in diffs; silent corruption is easy to miss.
+  - If frame timing/hotspot fields are malformed, tests may become flaky or fail only on specific backends.
+  - Large repeated binary content increases repo size and clone/test I/O cost.
+- **Study notes:**
+  - Treat this file as an opaque artifact unless regenerating with the exact cursor toolchain.
+  - For deeper validation, parse with an Xcursor reader to enumerate frame count, size, hotspot, and delays, then compare against expected `wait` animation semantics.
+  - Cross-check neighboring chunks for complete file header/table metadata before asserting exact field meaning.

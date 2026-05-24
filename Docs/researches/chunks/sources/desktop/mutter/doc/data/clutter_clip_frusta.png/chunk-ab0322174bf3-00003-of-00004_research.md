@@ -1,0 +1,21 @@
+## CHUNK `chunk-ab0322174bf3-00003-of-00004` — `sources/desktop/mutter/doc/data/clutter_clip_frusta.png`
+
+- **Purpose (inferred):** This is a documentation image asset for Mutter/Clutter, likely illustrating *clip frusta* behavior in rendering/clipping docs.
+- **What this chunk contains:** Mid-file binary payload from a PNG (`IDAT` compressed image stream is visible). This region is mostly high-entropy compressed raster data, not source code or human-readable config.
+- **Important symbols/configuration visible here:**
+  - `IDAT` chunk markers appear, confirming PNG image-data section.
+  - No reliable human-readable metadata (dimensions, color model, textual chunks) can be extracted from this partial slice alone.
+- **Dependencies:**
+  - PNG decoding support in documentation viewers/browsers.
+  - Documentation build/publish steps that copy or reference `doc/data/*.png`.
+- **Integration role:**
+  - Used as a static visual reference in docs; not expected to affect runtime rendering logic directly.
+  - Likely linked by a doc page discussing clipping/frustum concepts.
+- **Risks:**
+  - Any byte corruption in `IDAT` can make the image partially or fully unreadable.
+  - Binary assets are hard to review in diffs; accidental edits are easy to miss.
+  - Large raster assets can bloat repo/docs artifacts if not optimized.
+- **Study notes / next checks:**
+  - Inspect full file header/footer (`IHDR`, `IEND`) to confirm dimensions and integrity.
+  - Verify where this path is referenced in docs to confirm exact semantic role.
+  - Run `pngcheck`/`file`/image open test to validate file health after changes.

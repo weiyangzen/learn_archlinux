@@ -1,0 +1,31 @@
+### CHUNK Notes: [sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/072.tflite](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/072.tflite)
+
+- **Purpose (from visible metadata):** This chunk is the tail half of a TensorFlow Lite SSD MobileNetV2 model binary. Most bytes are opaque tensor payloads (likely quantized weights/activations), with FlatBuffer metadata visible near the end.
+- **Important symbols observed:**
+  - `MLIR Converted.` (TFLite converter marker)
+  - Subgraph name `main`
+  - Feature extractor node names like:
+    - `FeatureExtractor/MobilenetV2/Conv_1/...`
+    - `FeatureExtractor/MobilenetV2/layer_19_1_Conv2d_2_1x1_256/...`
+    - `.../BatchNorm_Fold/bias`
+    - `.../weights_quant/FakeQuantWithMinMaxVars`
+  - Custom postprocess op: `TFLite_Detection_PostProcess`
+- **Configuration clues (inferred from names only):**
+  - MobileNetV2 backbone with fused conv/batchnorm (`Conv2D_Fold`, `BatchNorm_Fold`) and `Relu6`.
+  - Detection head/postprocess is embedded in-model via `TFLite_Detection_PostProcess`.
+  - Quantization pipeline is present (`FakeQuantWithMinMaxVars` naming).
+- **Dependencies / runtime requirements:**
+  - TFLite FlatBuffer runtime and schema compatibility.
+  - Resolver support for `TFLite_Detection_PostProcess` custom op.
+  - Quantized kernel support in the execution backend used by Gallium/Teflon tests.
+- **Integration role in repo context:**
+  - Acts as a fixed test artifact for model inference in Mesa Gallium Teflon tests, not human-maintained source logic.
+- **Risks:**
+  - Binary artifact is effectively non-reviewable in text diffs.
+  - Custom postprocess op compatibility can fail if resolver/delegate lacks support.
+  - Quantized model behavior can vary across backends if op/kernel implementations differ.
+  - Model provenance/version drift is hard to track without external metadata.
+- **Study notes / next inspection steps:**
+  - Use Netron or `flatc` + TFLite schema to dump operators, tensor shapes, and custom-op options.
+  - Confirm exact input/output tensor specs and postprocess thresholds from parsed FlatBuffer fields.
+  - Keep checksum/version metadata alongside this file for reproducible test baselines.

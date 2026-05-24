@@ -1,0 +1,17 @@
+## `sources/gaming/wine/nls/icudtl.dat` (chunk `2621440-2883584`)
+- **Purpose (inferred from embedded strings):** This chunk is ICU data payload for text boundary analysis, especially **sentence/word/line break** resources and locale exception dictionaries.
+- **Important symbols/config observed in chunk:**
+  - Resource container markers like `ResB`, `Dict`, `boundaries`, `%%DEPENDENCY`.
+  - Boundary dataset names: `sentence`, `word`, `line`, plus variants like `line_loose`, `line_normal`, `line_strict`, `line_phrase`, and `*_cj` forms.
+  - Large abbreviation/exception lists (examples visible: `U.S.`, `Ph.D.`, month/day abbreviations, multilingual short forms), likely used to prevent false sentence/word splits.
+  - Embedded Unicode copyright/license string.
+- **Dependencies:** This data is consumed by ICU runtime break-iterator code (sentence/word/line segmentation). It is data-only here; logic lives in ICU libraries.
+- **Integration role:** In Wine’s `nls` area, this file likely provides bundled ICU behavior to apps relying on Unicode text segmentation (cursor movement, wrapping, tokenization, sentence splitting).
+- **Risks:**
+  - Binary corruption or truncation can silently degrade segmentation quality.
+  - Data/runtime ICU version mismatch may cause lookup failures or behavior drift.
+  - Editing by hand is unsafe; offsets/indexes are binary-structured.
+- **Study notes:**
+  - Treat this as compiled ICU data, not source.
+  - For deeper analysis, inspect with ICU tooling (`icupkg`) and compare against upstream ICU data version.
+  - Validate behavior with boundary tests across CJK + abbreviation-heavy Latin text (line wrap and sentence break edge cases).

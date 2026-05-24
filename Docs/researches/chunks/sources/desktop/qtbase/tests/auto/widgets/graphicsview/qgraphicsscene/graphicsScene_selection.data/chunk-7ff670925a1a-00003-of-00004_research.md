@@ -1,0 +1,26 @@
+### CHUNK: `sources/desktop/qtbase/tests/auto/widgets/graphicsview/qgraphicsscene/graphicsScene_selection.data` (bytes `524288-786432`)
+
+- **Purpose (inferred from path + content):** This is a binary payload used by Qt’s `qgraphicsscene` selection test suite. The chunk is not human-readable text and appears to store precomputed numeric fixtures rather than source logic.
+- **Observed structure:**
+  - Strongly repetitive fixed-width patterns suggest serialized records.
+  - Many values look like IEEE-754 `double`-like byte sequences (repeated `@...`-prefixed patterns in this rendering), interleaved with small integer-like fields (`1`, `2`, `3`, etc.) that likely encode counts/flags/state.
+  - Repeated coordinate-like progressions imply geometric datasets (consistent with graphics scene selection cases).
+- **Important symbols/configuration visible in this chunk:**
+  - No symbolic identifiers, keys, or plain-text config strings are visible.
+  - No explicit magic/version markers are visible in this slice (they may exist in earlier bytes).
+- **Dependencies / consumers (inferred):**
+  - Consumed by Qt test code under `tests/auto/widgets/graphicsview/qgraphicsscene/`.
+  - Likely read via Qt binary I/O (`QDataStream`/raw file loading) in a data-driven test path.
+- **Integration role:**
+  - Acts as a fixture backing deterministic selection-behavior assertions (geometry + expected outcomes), not executable logic.
+  - This chunk appears mid/late-file and likely contributes a subset of scenarios in a larger case table.
+- **Risks:**
+  - Binary-format opacity: hard to review changes semantically in diffs.
+  - Potential fragility to endianness/serialization-version assumptions.
+  - Precision/rounding sensitivity if floating-point values are regenerated with different toolchains.
+  - Chunk-level review cannot validate record boundaries or schema completeness.
+- **Study notes / next steps:**
+  - Inspect file start for header/magic/version and schema clues.
+  - Find the exact loader/parser in `qgraphicsscene` auto tests to map field order.
+  - Build a small decoder script once field schema is known, to make fixture diffs auditable.
+  - If this data is generated, document regeneration tooling and determinism constraints.

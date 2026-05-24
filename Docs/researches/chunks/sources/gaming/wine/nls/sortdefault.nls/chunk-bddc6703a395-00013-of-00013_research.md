@@ -1,0 +1,26 @@
+## CHUNK Notes: `sources/gaming/wine/nls/sortdefault.nls` (chunk `00013/00013`, bytes `3145728-3380468`)
+
+- **Purpose (inferred)**: This tail chunk appears to be part of Wine’s default NLS collation data table (`sortdefault.nls`), likely used to emulate Windows string sorting/weight behavior when building sort keys or comparing text.
+- **What is directly observable**:
+  - The file is opaque binary (`file` => `data`), total size `3,380,468` bytes.
+  - In this chunk, records are highly regular and mostly fixed-width; sampled bytes show repeated 8-byte patterns like `51 d8 d4 dd 1d c7 1d 02`.
+  - The chunk ends with structured little-endian-looking table entries (example pattern: `34 00 00 00 01 00 00 0c ...`), suggesting terminal index/lookup metadata.
+  - No source symbols/functions/macros exist here; this is pure data.
+- **Important “symbols/configuration” at data-format level**:
+  - Repeating record signatures imply tuple-style mapping (likely codepoint/key to sort weights/classes).
+  - Frequent low-byte constants (`01`, `02`) in terminal areas look like flags/version/class markers.
+  - Tail region likely contains compact mapping/index lists rather than primary weight payload.
+- **Dependencies**:
+  - Consumed by Wine NLS/runtime collation code (not visible in this chunk).
+  - Parser must match exact binary layout, offsets, and endianness.
+  - Behavior depends on the Unicode/collation version embodied by this data blob.
+- **Integration role**:
+  - Acts as a foundational locale/sort data asset, not executable logic.
+  - Likely referenced by APIs that need Windows-compatible linguistic ordering.
+- **Risks**:
+  - Any byte-level corruption or misalignment can silently break sort correctness.
+  - Regenerating/editing by hand is unsafe without format tooling/spec.
+  - Version drift versus expected Windows sort data can cause subtle comparison/indexing mismatches.
+- **Study notes**:
+  - Treat as generated/built artifact.
+  - Best next step is to locate loader/parser code and any generator scripts/spec docs, then map these tuple patterns to explicit fields before deeper analysis.

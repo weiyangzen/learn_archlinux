@@ -1,0 +1,21 @@
+## `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/tests/files/mse.mp4` (chunk `57c2b7afeb00-00002-of-00002`)
+
+- **Purpose**: This chunk is the back half of a binary test fixture for MSE-related playback/append behavior. It includes fragment metadata and end-of-file indexing, so it is likely used to validate fragmented MP4 handling (not just decode).
+- **Important symbols/config** (visible in this chunk):
+  - ISOBMFF boxes: `moof`, `mfhd`, multiple `traf`, `tfhd`, `tfdt`, `trun`, `mdat`, `mfra`, `tfra`, `mfro`.
+  - `mfhd` sequence appears to be `2` (second fragment).
+  - Multiple `traf` entries indicate multiple tracks (track IDs `1`, `2`, `3` are visible in `tfhd`).
+  - `trun` tables contain many per-sample entries (durations/sizes/flags), indicating real fragmented timing/sample layout.
+  - End index (`mfra`/`tfra`) is present for random-access lookups.
+  - Literal payload strings include `Test Text` and `Ending` (likely timed-text/subtitle samples).
+  - Repeated `LAME3.100` markers appear in payload, suggesting MP3-encoded audio content in/alongside MP4 samples.
+- **Dependencies**: Depends on consumers correctly parsing fragmented ISO BMFF structures (`tfdt` decode times, `trun` sample tables, `tfra` random access). In GStreamer tests this typically exercises demux/MSE append pipeline behavior, not just codec decode.
+- **Integration role**: Acts as a deterministic media corpus for regression tests around append order, track synchronization, timestamp progression, and end-of-stream/random access behavior in fragmented MP4.
+- **Risks**:
+  - Fixture is binary-sensitive; any re-mux/transcode will invalidate offsets/tables and may silently break tests.
+  - Multi-track fragment alignment is easy to regress (track IDs/tfdt/trun/tfra consistency).
+  - If MP3-in-MP4 assumptions differ across parsers, behavior may vary by platform/plugin build.
+- **Study notes**:
+  - To fully map this file: inspect full file with `mp4dump`/`ffprobe` and correlate `tfhd` track IDs with codec types from `moov` (not in this chunk).
+  - Verify `tfdt` timeline continuity across fragments and compare with `tfra` offsets.
+  - Extract and inspect text samples to confirm how `Test Text`/`Ending` are timed and asserted in tests.

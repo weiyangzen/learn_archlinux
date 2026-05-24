@@ -1,0 +1,31 @@
+### `ibm73n01.xml` ([sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/not-wf/P73/ibm73n01.xml](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/not-wf/P73/ibm73n01.xml))
+- **Purpose**: Negative XML well-formedness test (`not-wf`) for DTD entity declaration grammar.
+- **Important symbols/config**:
+  - Internal DTD subset defines `root`, an attribute list, and notation `JPGformat`.
+  - Problematic line: `<!ENTITY aImage NDATA JPGformat SYSTEM "image.jpg" >`
+  - Comment explicitly states expected issue: wrong order of `NDataDecl` and `ExternalID`.
+- **Dependencies**:
+  - XML parser must process DTD internals (`<!DOCTYPE ... [ ... ]>`), `<!NOTATION ...>`, and unparsed entity syntax.
+- **Integration role**:
+  - Conformance input for Qt `qxmlstream` test suite; expected parser behavior is **reject as not well-formed**.
+- **Risks / edge cases**:
+  - Parsers that are permissive or recover from malformed declaration order may incorrectly accept.
+  - Error location reporting may vary (entity token vs trailing `SYSTEM` segment).
+- **Study notes**:
+  - This case isolates declaration-order validation, not document content validity.
+
+### `ibm73n03.xml` ([sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/not-wf/P73/ibm73n03.xml](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/not-wf/P73/ibm73n03.xml))
+- **Purpose**: Negative XML well-formedness test for incomplete unparsed entity declaration.
+- **Important symbols/config**:
+  - Same DTD scaffolding as above (`root`, attribute list, notation).
+  - Problematic line: `<!ENTITY aImage NDATA JPGformat >`
+  - Comment marks expected issue: missing `ExternalID`.
+- **Dependencies**:
+  - Requires DTD grammar enforcement for unparsed entities (`ENTITY` + `NDATA` must include external identifier).
+- **Integration role**:
+  - Ensures `qxmlstream` rejects malformed entity declarations in IBM XML conformance corpus.
+- **Risks / edge cases**:
+  - Implementations that treat this as validity-only or ignore malformed unparsed entity syntax may pass incorrectly.
+  - Could expose gaps in strict DTD token-sequence checks.
+- **Study notes**:
+  - Complements `ibm73n01.xml`: one tests wrong token order, this one tests required-token omission.

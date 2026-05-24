@@ -1,0 +1,19 @@
+### CHUNK: `sources/gaming/vkd3d-proton/docs/single_dispatch_capture/dispatch_viewer.png` (bytes `786432-855420`)
+- **Purpose**: This is a documentation image asset (likely a screenshot) used by the `single_dispatch_capture` docs to illustrate a “dispatch viewer” UI/workflow.
+- **What this chunk shows**: It is the **tail** of a PNG file, containing compressed image payload and PNG structural markers.
+- **Important symbols/structure observed**:
+  - `IDAT` appears in this chunk, indicating image data blocks.
+  - `IEND` appears at the end, confirming proper PNG termination.
+- **Configuration/metadata visibility**: No human-readable app config is present in this partial binary view; this is data, not source code/config text.
+- **Dependencies**:
+  - Consumed by Markdown/docs rendering that references this path.
+  - Requires standard PNG decoding support (browser/image library) in doc viewers.
+- **Integration role**: Acts as a static visual aid in the docs pipeline; no runtime execution role in vkd3d-proton logic.
+- **Risks**:
+  - Binary assets are hard to diff/review in PRs.
+  - Screenshot drift risk: docs can become stale if UI changes.
+  - Repo-size growth from large PNG assets.
+- **Study notes**:
+  - Verify where this file is referenced in docs to understand narrative context.
+  - Open full file (not chunk) to confirm what UI state it documents and whether it is still current.
+  - Consider adding/maintaining nearby caption text so meaning survives even if the screenshot ages.

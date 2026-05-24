@@ -1,0 +1,26 @@
+## `sources/gaming/wine/po/da.po` (chunk `chunk-7797d3e1b46a-00002-of-00003`)
+
+- **Purpose**: Danish localization catalog for Wine UI/resources. This chunk covers translations for many modules (`shell32`, `cmd`, `regedit`, `taskmgr`, `urlmon`, `wininet`, `winmm`, `notepad`, etc.), mostly UI labels, dialog text, help/usage text, and error messages.
+- **Important symbols/config**:
+  - PO structures: `msgid`, `msgstr`, `msgctxt`, source refs (`#:`), flags (`#, fuzzy`).
+  - Format tokens and placeholders must stay exact: `%s`, `%d`, `%1`, `%1!u!`, `%1!04x!`, `\n`, `\t`.
+  - UI accelerator markers are embedded in strings (`&File`, `\tCtrl+...`) and must remain unique/valid per menu/dialog.
+  - Some entries are untranslated (`msgstr ""`) or marked `fuzzy`, indicating incomplete/needs-review state.
+- **Dependencies**:
+  - Upstream Wine resource files (`*.rc`, `*.mc`) referenced in comments.
+  - Gettext/PO toolchain behavior (merge/update/compile checks).
+  - Runtime locale selection and Wine resource loading determine whether these strings appear in Danish or fallback language.
+- **Integration role**:
+  - Cross-cutting localization layer used by many binaries and DLL UIs.
+  - Includes critical interaction text (delete confirmations, security prompts, registry tools, command help), so translation quality directly affects usability and safety.
+- **Risks**:
+  - `fuzzy` entries may be outdated vs current source semantics.
+  - Placeholder or escape mismatches can cause runtime formatting errors or broken text.
+  - Accelerator collisions (`&`) can degrade keyboard navigation.
+  - Security/confirmation dialogs with weak or inaccurate wording can increase user-error risk.
+  - This chunk begins/ends mid-stream (partial file view), so entry continuity and global metadata cannot be validated here.
+- **Study notes**:
+  - Prioritize review of `fuzzy` + empty `msgstr` lines first.
+  - Run format validation checks for `%`/`!` specifiers and escapes.
+  - Compare long command-help blocks (`cmd`, `reg`, `regedit`, `start`) against source for drift.
+  - Verify consistency of key terms (e.g., registry, process/task, file/folder) across modules in the full file.

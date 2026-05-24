@@ -1,0 +1,25 @@
+## `sources/graphics/mesa/src/freedreno/tests/traces/crash_prefetch.devcore` (chunk `...00003-of-00003`)
+
+- **Purpose (in this chunk):** Tail of an A6xx devcore-style GPU state snapshot used by the freedreno trace/crash reproduction path. This part is mostly serialized RAM/register state, not human-authored logic.
+- **Important symbols/configuration:**
+  - HLSQ RAM tags and metadata blocks: `A6XX_HLSQ_*` entries (`*_INST_RAM_TAG`, `*_MISC_RAM_TAG`, `*_CONST_RAM_TAG`, `*_PWR_REST_*`, `*_DATAPATH_META`, `*_FRONTEND_META`, `*_INDIRECT_META`), each split by `bank` with fixed `size` and `ascii85` payload.
+  - Register clusters for multiple hardware blocks and stages: `CLUSTER_GRAS`, `CLUSTER_PS`, `CLUSTER_FE`, `CLUSTER_PC_VS`, `CLUSTER_SP_VS`, `CLUSTER_SP_PS`.
+  - Dual contexts (`context: 0` and `context: 1`) with mostly mirrored values plus a few deltas.
+  - Sentinel/debug-like markers: repeated `0xdeadbeef` at several SP offsets (for example `0x02f600`, `0x02ce00+`).
+- **Dependencies:**
+  - Requires the freedreno devcore/trace loader that understands this schema (`type/bank/size/data`, cluster+offset register writes).
+  - Depends on A6xx register map semantics; raw values are meaningful only when interpreted against corresponding GRAS/PS/SP/FE register definitions.
+  - `ascii85` decoding is required before RAM contents can be inspected or replayed.
+- **Integration role:**
+  - Provides the late-file state needed to restore shader/core pipeline state during crash-prefetch reproduction.
+  - The context-paired register dumps suggest replay/compare across two GPU contexts in the same capture.
+- **Risks / pitfalls:**
+  - High risk of mis-analysis if treating this as source code; it is data.
+  - Context 0/1 near-equality can hide critical single-register differences (example: some PS/SP values differ in small fields/hashes).
+  - `0xdeadbeef` and long zero runs may be intentional sentinels/uninitialized regions; wrong assumptions can cause false bug conclusions.
+  - Chunk ends at `debugbus:` with no visible payload here, so debugbus interpretation is incomplete from this slice alone.
+- **Study notes / next checks:**
+  - Diff `context:0` vs `context:1` programmatically to isolate true behavioral deltas.
+  - Decode and inspect `A6XX_HLSQ_INST_RAM_TAG` banks first; they are likely most relevant to shader/prefetch behavior.
+  - Correlate cluster offsets (`0x02a*`, `0x02c*`, `0x02e*`) with A6xx register docs to label PS vs VS/SP control paths.
+  - Validate whether repeated `CLUSTER_PS`/`CLUSTER_SP_*` sections represent incremental snapshots or duplicated emit blocks in the format.

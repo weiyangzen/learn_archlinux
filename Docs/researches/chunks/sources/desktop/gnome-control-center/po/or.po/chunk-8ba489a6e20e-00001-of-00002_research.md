@@ -1,0 +1,8 @@
+### `sources/desktop/gnome-control-center/po/or.po` (chunk `8ba489a6e20e-00001-of-00002`)
+
+- **Purpose:** Oriya (`or`) gettext catalog for GNOME Control Center UI text; maps English `msgid` strings to translated `msgstr` values across many settings panels.
+- **Important symbols/configuration:** Standard PO header metadata (`Project-Id-Version`, `POT-Creation-Date`, `PO-Revision-Date`, `Language`, `Plural-Forms: nplurals=2; plural=(n!=1);`), context-qualified entries (`msgctxt`), plural-capable patterns, format strings (`%s`, `%d`, `%i`, `%R`, `%b %e`), and mnemonic markers (`_Cancel`, `_Apply`, etc.).
+- **Dependencies:** GNU gettext tooling/runtime, GNOME control-center source string extraction from C/UI/desktop/policy files (`#: ../panels/...` references), and translators preserving placeholders/markup (`<a href=...>`, `%` formats, escaped newlines).
+- **Integration role:** Provides user-visible localization for a broad set of panels in this chunk (background, color, datetime, display, network, power, printers, privacy, region, sharing, sound, universal-access, user-accounts, etc.); without it, UI falls back to English.
+- **Risks:** Catalog appears dated (2014 metadata), so terminology/features may lag newer upstream strings; potential runtime issues if placeholders, accelerators, or markup are mistranslated; inconsistent wording across repeated terms can hurt UX consistency; this chunk ends mid-entry, so validation requires full file.
+- **Study notes:** Verify full-file integrity and compile checks with `msgfmt --check`; audit `#, c-format` and markup-heavy entries first; review accelerator collisions (`_` mnemonics) in dialogs; compare against current POT to identify obsolete/missing translations and fuzzy updates.

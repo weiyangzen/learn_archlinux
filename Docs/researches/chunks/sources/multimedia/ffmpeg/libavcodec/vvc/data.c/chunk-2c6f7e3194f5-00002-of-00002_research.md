@@ -1,0 +1,21 @@
+## `sources/multimedia/ffmpeg/libavcodec/vvc/data.c` (chunk `2c6f7e3194f5-00002-of-00002`)
+
+- **Purpose (from visible chunk):** this region is almost entirely large, static numeric lookup-table data (dense integer arrays), not executable logic.
+- **Observed structure:** repeated long rows of small integers, mostly in range `0..8`, with strong patterns:
+  - long plateaus of `8`
+  - ramps like `0,1,2,3,...,7,8`
+  - shifted/diagonal-like repetitions across successive rows
+  - some blocks with all-`0`/all-`8` behavior
+- **Important symbols/configuration:** symbol names are not visible in this partial chunk, but the shape strongly indicates one or more multidimensional `const` tables used by VVC codec math/decision paths.
+- **Dependencies:** no runtime dependency in this segment beyond C static data initialization; functional dependency is on consumers elsewhere in VVC decode code that index these tables.
+- **Integration role:** likely provides precomputed bounded metrics/penalties/offset classes (or similar codec decision helpers) to avoid runtime computation in hot loops.
+- **Risks:**
+  - index-bound correctness is critical; any caller mismatch can silently produce wrong decode behavior.
+  - table corruption/reformatting errors are hard to detect by review because of size/pattern density.
+  - high maintenance cost: intent is opaque without nearby comments/spec references.
+  - cache footprint can matter if many such tables are accessed in tight paths.
+- **Study notes:**
+  - inspect lines just before this chunk to capture exact symbol declarations and dimensions.
+  - map each table symbol to all references in `libavcodec/vvc/*` to recover semantic meaning.
+  - verify whether values are spec-derived constants (then cross-check against VVC spec tables) versus generated approximations.
+  - if touching this area, prefer regenerating from a script/source-of-truth rather than manual edits.

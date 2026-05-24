@@ -1,0 +1,26 @@
+### `sources/gaming/proton/media/blank.mkv` (chunk `0-262144`)
+- **Purpose (from chunk evidence):** Binary Matroska (`EBML`) media asset, likely a “blank/placeholder” clip for Proton media-path testing. Filename suggests blank content, while payload shows real encoded blocks (likely black video + near-silent audio, not an empty file).
+- **Important symbols / configuration visible in header:**
+  - `1A45DFA3` EBML header with `DocType=matroska`.
+  - Segment structure elements present: `Info` (`1549A966`), `Tracks` (`1654AE6B`), `Cluster` (`1F43B675`).
+  - Mux metadata strings:
+    - `WritingApp: GStreamer matroskamux version 1.18.5`
+    - `MuxingApp: GStreamer Matroska muxer`
+  - Track codec IDs visible:
+    - Video: `V_AV1`
+    - Audio: `A_OPUS`
+  - Opus private data includes `OpusHead` (channel/config bytes present).
+- **Dependencies / compatibility implications:**
+  - Requires Matroska demux support plus AV1 video decode and Opus audio decode in the consuming stack.
+  - Behavior may differ on older Proton/Linux runtimes lacking stable AV1 acceleration/software decode performance.
+- **Integration role (inferred, limited to this chunk):**
+  - Test/fixture media under `sources/gaming/proton/media/` for validating playback/pipe handling in gaming/Proton workflows (container parsing, codec negotiation, A/V synchronization, fallback behavior).
+- **Risks / maintenance concerns:**
+  - Binary fixture is opaque in diffs/reviews; corruption is hard to detect without media tooling.
+  - Regeneration can be non-deterministic across muxer versions (timestamps/metadata/layout changes).
+  - AV1 in fixtures can increase decode cost in CI/test environments.
+  - Filename `blank.mkv` may mislead if content has meaningful encoded streams.
+- **Study notes / next checks:**
+  - Confirm stream layout and duration with `ffprobe` (streams, codec params, time base, duration, disposition).
+  - Verify whether this file is deterministic test data (hash-locked) or generated artifact.
+  - Document why AV1+Opus was chosen for a “blank” fixture and expected playback characteristics.

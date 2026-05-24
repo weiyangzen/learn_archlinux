@@ -1,0 +1,32 @@
+### Chunk Notes: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetlightning/069.tflite` (bytes `0-262144`)
+
+- **Purpose (evidence-based):** This is a TensorFlow Lite FlatBuffer model artifact (`TFL3` magic at byte 4), stored as a test model under Mesa Gallium `teflon` target tests.
+- **File/format signals:**
+  - Total file size is `447,648` bytes; this chunk is the first ~58%.
+  - First 4 bytes are `20 00 00 00` (FlatBuffer root table offset `0x20`, little-endian).
+  - Header includes `TFL3`, consistent with `.tflite` schema container.
+- **Important symbols/configuration found in this chunk:**
+  - Signature-like name: `serving_default`.
+  - Embedded graph/layer names include:
+    - `center_net_mobile_net_v2fpn_feature_extractor/.../out_relu/Relu6`
+    - `.../Conv_1_bn/FusedBatchNormV3`
+    - `.../Conv_1/Conv2D`
+    - `.../block_16_project_BN/FusedBatchNormV3`
+    - `.../block_16_project/Conv2D1`
+  - Metadata string: `MLIR Converted.`
+- **Dependencies and runtime coupling (inference from format/path):**
+  - Requires a TFLite-compatible loader/interpreter (FlatBuffer + TFLite schema support).
+  - Likely used by Mesa’s `teflon` test harness as an external model asset for backend correctness/perf validation.
+  - Operation compatibility matters (`Conv2D`, fused BN patterns, ReLU6-related layers).
+- **Integration role in repo (inference from location):**
+  - Acts as a fixed binary fixture for model-based tests, not source logic.
+  - Probably paired with runner code that loads this exact asset path and validates inference behavior.
+- **Risks / maintenance concerns:**
+  - Binary fixture opacity: hard to review in diffs; semantic changes are not human-readable.
+  - Tight coupling risk if tests assume exact signature/tensor naming (`serving_default`, layer names).
+  - Potential backend compatibility drift if runtime/delegate op support changes.
+  - Repo bloat/versioning friction from committed model binaries.
+- **Study notes / what remains unknown from this chunk alone:**
+  - Operator table, tensor shapes/types, quantization params, and I/O tensor names are not decoded here.
+  - Need full-file schema parse (`flatc`/TFLite inspector) to confirm exact model I/O contract and op set.
+  - Second chunk is required to complete weight/metadata coverage and verify tail sections.

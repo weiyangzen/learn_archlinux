@@ -1,0 +1,23 @@
+## CHUNK Research Notes: `sources/virtualization-containers/libvirt/po/zh_Hant.po` (chunk 5/5)
+
+- **Purpose**: Traditional Chinese (`zh_Hant`) gettext catalog segment for libvirt, mapping English runtime/CLI strings (`msgid`) to localized strings (`msgstr`) for errors, validation failures, and command help.
+- **What this chunk contains**: Late-alphabet slice (`re*` through `z*`) with dense coverage of:
+  - QEMU/libvirt validation errors (`unsupported`, `unknown`, `unexpected`, capability checks).
+  - Migration/storage/snapshot/vCPU/security/virtio/vhost/vTPM/vsock/network/firewall failure messages.
+  - `virsh` / `virt-admin` command help text and option descriptions.
+- **Important symbols/configuration**:
+  - `#: path:line` source references tie each message to exact C/tooling locations.
+  - `#, c-format` marks format-checked strings with positional placeholders like `%1$s`, `%2$d`.
+  - Many strings reference concrete feature gates/flags (for example `VIR_MIGRATE_*`, TLS, post-copy, QEMU binary capability checks), which must remain semantically precise in translation.
+- **Dependencies**:
+  - GNU gettext workflow (`po` catalogs, extraction/merge/compile).
+  - Upstream libvirt components that emit these messages (`src/qemu/*`, `src/conf/*`, `src/remote/*`, `tools/virsh-*`, `tools/virt-admin.c`).
+- **Integration role**: User-facing localization layer for libvirt daemon/API and CLI tools; this file directly affects operational diagnostics, troubleshooting clarity, and command discoverability for Traditional Chinese users.
+- **Risks in this chunk**:
+  - Most `msgstr` entries shown are empty, so UI likely falls back to English for many critical paths.
+  - High placeholder-density messages are fragile; translation mistakes in `%N$` specifiers can cause runtime formatting issues or misleading output.
+  - Security/migration/storage errors are operationally sensitive; ambiguous translation would increase incident/debug time.
+- **Study notes**:
+  - Strong concentration of “capability/compatibility guardrail” messages indicates libvirt’s heavy runtime validation model.
+  - Error taxonomy here is useful for building a troubleshooting index by domain: migration, storage pools/volumes, snapshots/checkpoints, network filters, security labeling, device hotplug, and QEMU feature negotiation.
+  - Prioritize translation QA on `c-format` + high-frequency operator workflows (`virsh domain/network/pool/volume` paths).

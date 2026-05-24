@@ -1,0 +1,25 @@
+### `sources/base-system/util-linux/po/fi.po` (CHUNK `chunk-54feab36ced9-00002-of-00004`)
+
+- **Purpose**: Finnish gettext catalog segment for `util-linux` user-facing text. This chunk mainly covers help text, column descriptions, and error messages for many tools (`lslogins`, `lsfd`, `blkid`, `findmnt`, `lsblk`, `kill`, `dmesg`, `hwclock`, `ipcmk/ipcrm`, etc.).
+- **Important symbols/patterns**:
+  - `msgid` / `msgstr` translation pairs.
+  - `#, fuzzy` marks uncertain/outdated translations.
+  - `#, c-format` marks formatted strings requiring placeholder compatibility.
+  - Plurals via `msgid_plural` + `msgstr[0]`/`msgstr[1]`.
+  - Many `msgstr ""` entries indicate untranslated strings in this locale file segment.
+- **Configuration/behavior relevance**:
+  - Strings document CLI options and modes (JSON/raw/output columns/filtering/time formats/security flags).
+  - Captures operator-facing warnings for destructive/sensitive actions (`wipefs`, `blkdiscard`, privilege/session handling).
+- **Dependencies**:
+  - GNU gettext toolchain (`xgettext`, `msgfmt`) and runtime locale resolution (`LANG`/`LC_MESSAGES`).
+  - Tight coupling to upstream source references (`#: path:line`) across multiple util-linux subprojects.
+- **Integration role**:
+  - Central localization layer: commands emit these messages at runtime when Finnish locale is active; untranslated or fuzzy entries fall back or produce lower-quality UX.
+  - Acts as a synchronization surface between rapidly evolving command options and translation updates.
+- **Risks observed in this chunk**:
+  - High translation drift: many fuzzy/untranslated entries, especially for newer features (`lsfd`, `lastlog2`, `cachestat`, `coresched`, advanced filters/counters).
+  - Potential placeholder/semantic mismatch risk in `c-format` strings if edited incorrectly.
+  - Safety-critical wording quality matters: unclear translation of destructive options can increase operator error risk.
+- **Study notes**:
+  - This chunk is a good map of util-linux feature breadth (login/session, FS/block, scheduling, IPC, logging, time/RTC).
+  - For research follow-up, prioritize: `fuzzy + c-format` entries, empty `msgstr`, and newly added command options where Finnish text is missing or copied from unrelated legacy strings.

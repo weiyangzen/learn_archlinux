@@ -1,0 +1,20 @@
+## CHUNK: `sources/gaming/mangohud/assets/log_upload_example.gif` (bytes `3407872-3670016`)
+- **Purpose (inferred from path/name):** Example animated UI capture for MangoHud “log upload” flow, used as documentation/demo asset.
+- **What this chunk is:** Mid/late-file binary payload (about **69%–75%** through a **4,917,086-byte** GIF). The bytes are high-entropy and match **compressed image data sub-blocks**, not human-readable source/config text.
+- **Important symbols/configuration (file-level, verified):**
+  - Format: `GIF89a`
+  - Dimensions: `700x491`
+  - Frames: `353`
+  - Graphic Control Extensions: `353` (one per frame)
+  - Application extensions: `1` (Netscape loop extension present)
+  - Loop count: `0` (GIF convention: infinite loop)
+  - Comment/plain-text extensions: none
+- **Dependencies:** Any GIF89a-capable renderer (browser/image library). No code-level runtime dependency inside this chunk itself.
+- **Integration role:** Binary media artifact under assets; likely referenced by README/docs pages rather than executable code paths.
+- **Risks:**
+  - Large binary in repo increases clone/storage/diff cost.
+  - Chunk-level edits are opaque; review/regression detection is hard without visual playback.
+  - GIF size/performance/accessibility concerns (CPU/bandwidth, no textual alternative by itself).
+- **Study notes:**
+  - Treat chunk content as non-semantic compressed payload; meaningful analysis is at container/frame metadata or rendered output level.
+  - For future audits, inspect full asset with GIF tooling (`gifsicle`, ImageMagick) and consider optimized alternatives (lossy/lossless WebP/MP4) if docs pipeline allows.

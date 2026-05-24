@@ -1,0 +1,30 @@
+### `sources/virtualization-containers/containerd/vendor/github.com/containerd/nri/pkg/api/api_vtproto.pb.go` (chunk `ef80690cbdf4-00002-of-00002`)
+
+- **Purpose**: This chunk is generated `vtprotobuf` decode code (`UnmarshalVT`) for NRI API message types. It converts protobuf wire bytes into in-memory structs with minimal overhead.
+- **What’s in this chunk**: Unmarshal implementations for container/runtime config objects (`Mount`, `Hooks`, `LinuxContainer`, `LinuxResources`, `LinuxSeccomp`, etc.), adjustment/update messages (`ContainerAdjustment`, `LinuxContainerAdjustment`, `ContainerUpdate`, `ContainerEviction`), optional wrapper types (`OptionalInt*`, `OptionalBool`, `OptionalString`, etc.), ownership metadata (`FieldOwners`, `OwningPlugins`), and shared decode helpers/errors.
+- **Important symbols**:
+  - `func (m *X) UnmarshalVT(dAtA []byte) error` on many message types.
+  - `skip(dAtA []byte) (n int, err error)` for unknown field traversal, including group-depth handling.
+  - Error sentinels: `ErrInvalidLength`, `ErrIntOverflow`, `ErrUnexpectedEndOfGroup`.
+  - `m.unknownFields = append(...)` pattern for forward compatibility.
+- **Data-model details visible here**:
+  - Rich Linux tuning surface: cgroups/resources, CPU/memory/pids, seccomp, namespaces, IO priority, scheduler, RDT, memory policy, net devices, sysctls.
+  - Frequent protobuf map decoding (`map[string]string`, `map[string]*LinuxNetDevice`, `map[int32]*...`).
+  - Optional/presence semantics encoded via wrapper messages (not plain primitives).
+  - Repeated fields support both unpacked and packed encodings for some numeric enums/slices.
+- **Dependencies**:
+  - Standard library: `fmt`, `io`.
+  - Types/enums from same package (e.g., `LinuxSchedulerPolicy`, `IOPrioClass`, `MpolMode`, `SecurityProfile_ProfileType`, wrapper structs).
+  - Generated-code contract with the corresponding `.proto` schema (not hand-authored logic).
+- **Integration role**:
+  - This is a hot-path deserialization layer in the vendored containerd NRI API stack.
+  - It enables plugin/runtime message ingestion while preserving unknown fields for version skew tolerance.
+- **Risks / caveats**:
+  - Large or malicious payloads can still drive high allocation/CPU despite bounds checks.
+  - Duplicate protobuf map keys resolve by overwrite (last one wins).
+  - Manual edits are fragile; regeneration from schema/tooling is the safe path.
+  - Any schema/tooling mismatch can surface as wire-type errors at runtime.
+- **Study notes**:
+  - Read one `UnmarshalVT` function as template: wire tag parse → wire-type check → scalar/string/message/map decode → unknown-field skip.
+  - `skip()` is central for unknown-field compatibility and error behavior.
+  - For behavior changes, inspect `.proto` and generator config first, not this generated file.

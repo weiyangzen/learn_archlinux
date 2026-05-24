@@ -1,0 +1,23 @@
+**CHUNK `chunk-f2dc73b550dd-00020-of-00026` — `inception_v1_224_quant.tflite` (bytes `4,980,736..5,242,880`)**
+
+- **Purpose (inferred for this chunk):** This region is part of the large binary payload of a TensorFlow Lite model, not human-readable source. Based on file structure, it is most likely model tensor data/packed parameters (or other flatbuffer binary sections), not operator-name metadata.
+- **What is directly observable in this chunk:** Byte sampling shows dense binary with occasional ASCII-like runs but no stable schema strings, identifiers, or config keys. No clear boundaries or headers appear inside this range.
+- **Important symbols/configuration (file-level context):**
+  - TFLite magic appears at file start: `TFL3` (offset `4`).
+  - This `.tflite` also has an appended ZIP payload:
+    - `PK\x03\x04` at offset `6,702,368`
+    - `PK\x01\x02` at offset `6,724,103`
+    - `PK\x05\x06` at offset `6,724,168`
+  - ZIP content includes `imagenet_labels.txt` (tail metadata; not in this chunk).
+- **Dependencies and consumers:**
+  - Loaded via TfLite C API in [test_teflon.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_teflon.cpp) (`TfLiteModelCreate`, interpreter invoke path).
+  - Also exercised through [test_executor.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_executor.cpp) and TEFLON test harness config (`TEFLON_TEST_DATA`, delegate options).
+- **Integration role:** Serves as a heavyweight real-world quantized CNN test artifact for Gallium/TEFLON backend validation (accuracy/parity/runtime behavior under quantized inference paths).
+- **Risks:**
+  - Binary-only segment is effectively unreviewable in text diffs; corruption is hard to spot without structural checks.
+  - Appended ZIP metadata can confuse tooling that assumes pure flatbuffer-only `.tflite`.
+  - Large test asset size increases repo/storage/CI transfer costs.
+- **Study notes:**
+  - For actionable inspection, decode with FlatBuffers schema (`tflite-schema-v2.15.0.fbs`) rather than byte dumps.
+  - Verify integrity with offset checks (`TFL3`, `PK*` markers) and run inference smoke tests through TEFLON harness.
+  - If needed, split analysis into: flatbuffer model body vs appended ZIP-associated-file block.

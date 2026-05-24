@@ -1,0 +1,24 @@
+## [sources/graphics/mesa/src/intel/perf/oa-cflgt3.xml](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/intel/perf/oa-cflgt3.xml) (chunk `00003-of-00003`)
+
+- **Purpose (in this chunk):** Final part of the CFL GT3 OA metrics definition, ending one prior metric set and defining the `AsyncCompute` set for chipset `CFLGT3`, then closing `</metrics>`.
+- **Important symbols/config:**
+  - `set` metadata: `name="AsyncCompute metrics set"`, `symbol_name="AsyncCompute"`, `hw_config_guid="0c824ec1-af53-4545-84a3-ede5e3572fc1"`, `mdapi_supported_apis="VK OGL OGL4 OCL MEDIA IO BB"`.
+  - Core counters: `GpuTime`, `GpuCoreClocks`, `AvgGpuCoreFrequency`, `GpuBusy`.
+  - Shader-thread counters: `VsThreads`, `HsThreads`, `DsThreads`, `GsThreads`, `PsThreads`, `CsThreads`.
+  - EU utilization counters: `Fpu0Active/Fpu1Active` plus VS/PS/CS variants, `EuThreadOccupancy`, `EuActive`, `EuStall`.
+  - Equation language appears stack/RPN-like (`READ`, `UMUL`, `UDIV`, `FDIV`, `FMUL`) using accumulator banks (`A`, `B`, `GPU_TIME`, `GPU_CLOCK`) and platform vars (`$GpuCoreClocks`, `$GpuTime`, `$EuCoresTotalCount`, `$EuThreadsCount`, `$GpuTimestampFrequency`).
+  - Register programming blocks present: `NOA`, `OA`, `FLEX` with explicit MMIO addresses/values (e.g., heavy `0x00009888` NOA sequence; OA at `0x00002710..0x0000277C`; FLEX at `0x0000E458..0x0000E65C`).
+- **Dependencies:**
+  - Hardware-dependent constants/vars (`$GpuMaxFrequency`, `$SliceMask`, EU counts, timestamp frequency).
+  - Consumers that understand MDAPI fields (`mdapi_group`, `mdapi_usage_flags`, `mdapi_hw_unit_type`) and this equation DSL.
+  - OA/NOA/FLEX register loader path that applies these configs for metric collection.
+- **Integration role:**
+  - Acts as declarative source for Intel performance metrics on Coffee Lake GT3: both counter derivation formulas and low-level register configs needed to expose usable telemetry in profiling/perf tooling.
+- **Risks / caveats:**
+  - Arithmetic edge cases if denominators are zero (`$GpuTime`, `$GpuCoreClocks`, EU totals).
+  - Hardware mismatch risk: register configs are chipset-specific (`CFLGT3`); applying on wrong SKU/gen would yield invalid metrics.
+  - Partial-chunk limitation: earlier file context (other sets, global conventions) is not visible here, so cross-set consistency can’t be fully verified from this chunk alone.
+- **Study notes:**
+  - Track which counters normalize by clocks vs EU counts; that distinguishes “time busy” vs “per-EU utilization”.
+  - The `A n READ` index mapping is central; understanding what each slot captures is necessary for validating formulas.
+  - `mdapi_usage_flags` tiers (`Tier1/2/3`) provide a practical hint about intended dashboard/analysis priority.

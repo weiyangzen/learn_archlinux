@@ -1,0 +1,28 @@
+## CHUNK Notes — `sources/base-system/glibc/math/auto-libm-test-out-narrow-sqrt` (chunk `4acc052eb2a9-00001`)
+- **Purpose:** Generated oracle/output log for glibc `libm` `sqrt` narrow tests, recording expected results across FP formats and rounding modes, including exception/`errno` expectations.
+- **Observed structure:** Repeating blocks start with `sqrt <input>`, then lines like `= sqrt <rounding> <format>:arg_fmt(...) <input-hex> : <result-hex> : <flags>`.
+- **Important symbols/configuration:**
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`.
+  - FP formats: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Status markers: `inexact`, `underflow`, `overflow`, `errno-erange`, `errno-erange-ok`.
+  - Special values: signed zero (`-0x0p+0` preserved), `plus_infty`.
+  - `arg_fmt(...)` appears to encode test-case metadata/normalization parameters (exact field meaning not derivable from this chunk alone).
+- **Dependencies (inferred from output type):**
+  - glibc math test harness that drives `sqrt` across formats.
+  - IEEE-754 floating-point environment (`fenv`) and per-rounding-mode execution.
+  - Architecture-specific long-double backends (`intel96`, `m68k96`, `ibm128`, `binary128`).
+- **Integration role:** Acts as a regression baseline/reference output for automated conformance checks in glibc math; likely diffed/validated during test runs to catch numeric or exception-behavior regressions.
+- **Key behaviors captured in this chunk:**
+  - Exact cases (`0`, `-0`, `4`, `0.25`, `2209`) match expected exact roots.
+  - Inexact rounding differences are explicit (e.g., `sqrt 2` changes last bit under `upward` vs other modes).
+  - Boundary stress around huge values (near max normal) and tiny/subnormal values (near `0x1.000...p-1022`) with overflow/underflow and `errno` expectations.
+  - Cross-format result divergence is intentional and documented at ULP granularity.
+- **Risks / review concerns:**
+  - Very large generated file: hard to review manually; easy to miss real regressions in noisy diffs.
+  - Platform/toolchain variability risk, especially around `errno-erange-ok` and extended formats.
+  - Parsers consuming this output must treat flags and signed-zero carefully; naive parsing could lose semantic checks.
+  - Chunk is partial and truncates mid-line (`= sqr`), so full-case continuity is not guaranteed here.
+- **Study notes:**
+  - Best read as a machine oracle, not hand-edited source.
+  - For analysis, sample by category: exact roots, irrational roots, max finite inputs, subnormal corridors, and per-rounding deltas.
+  - If building tooling, key fields to extract are: input token, format, rounding mode, result hex, and trailing status flags.

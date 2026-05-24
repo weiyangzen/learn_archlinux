@@ -1,0 +1,18 @@
+### `sources/desktop/sddm/data/themes/elarun/images/background.png` (chunk `1310720-1489068` of `1489068`)
+- **Purpose:** Binary raster asset for the `elarun` SDDM theme background (displayed by the greeter UI, not executable logic).
+- **What this chunk shows:** Tail of a PNG stream with heavy compressed image payload (`IDAT` data) and end marker (`IEND`) visible, consistent with a valid PNG file ending.
+- **Important symbols/configuration in chunk:**
+  - PNG structural markers are present in raw bytes (not source-code symbols).
+  - `IDAT` indicates compressed pixel data blocks.
+  - `IEND` indicates logical end-of-file/chunk sequence.
+- **Dependencies:** Consumed by image loaders in the display stack (typically Qt/QML + PNG decoding via libpng/zlib path through the runtime).
+- **Integration role:** Static visual resource referenced by theme layout/QML; affects login screen look, startup memory use, and render cost.
+- **Risks / maintenance concerns:**
+  - Binary blobs are opaque in code review and hard to diff.
+  - Large background images can increase decode time and VRAM/RAM use on low-end systems.
+  - Any corruption in PNG structure will fail at runtime with little compile-time signal.
+  - Asset licensing/provenance must be tracked externally (not inferable from bytes).
+- **Study notes (next checks outside this chunk):**
+  - Validate full file with `pngcheck`/`file` and capture dimensions/color type/bit depth.
+  - Inspect compression level and consider optimized re-encode if boot/login performance matters.
+  - Confirm theme references and scaling behavior (crop/stretch) in the corresponding QML/theme config.

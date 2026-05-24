@@ -1,0 +1,22 @@
+### `sources/virtualization-containers/libvirt/po/uk.po` (chunk `00006/00008`)
+
+- **Purpose**: Ukrainian localization segment for libvirt/virsh/QEMU-facing messages, mostly errors/help text around `k`-`s` lexical range (keepalive, libxenlight/libxl, migration, network, storage, qemu query APIs, save/restore, security labels, etc.).
+- **Important symbols/configuration**:
+  - Standard GNU gettext entries: `msgid` (source English) -> `msgstr` (Ukrainian).
+  - Many `#, c-format` entries with positional placeholders like `%1$s`, `%2$d`, `%1$zu`; translator must preserve placeholder count/types/order.
+  - Contains CLI/help-option strings (`list ...`, `set ...`, `print ...`) and runtime error strings (`missing ...`, `malformed ...`, `not supported ...`).
+- **Dependencies**:
+  - Gettext toolchain (`msgfmt`, runtime locale loading).
+  - Upstream libvirt subsystems referenced by messages: QEMU/QMP/QAPI, libxenlight/libxl, nbd/nbdkit, libssh/libssh2, network/storage drivers.
+- **Integration role**:
+  - This file is a user-visible interface layer: all these strings surface via daemon logs, API errors, and `virsh` output when locale is `uk`.
+  - Directly affects operator troubleshooting quality in virtualization/container workflows.
+- **Risks observed in this chunk**:
+  - High placeholder-safety risk in `c-format` entries if any specifier is altered.
+  - Terminology consistency risk across repeated technical terms (e.g., migration states, “persistent/transient”, “hotplug”, “backing store”).
+  - At least one apparent untranslated/missing entry in this chunk (`msgid "port '%1$d' out of range"` has empty `msgstr`), which may fall back to English.
+  - Minor mixed-language remnants exist (`maximum`, `live`, `network_update_xml`), likely intentional for identifiers but worth consistency review.
+- **Study notes**:
+  - Validate with `msgfmt --check-format` (or equivalent) to catch format/placeholder issues.
+  - Diff this chunk against neighboring chunks for consistency of repeated phrases (`missing ...`, `not supported ...`, migration/network/storage terminology).
+  - Because this is a partial chunk, header-level metadata (plural forms, revision info) is not visible here and should be checked in full-file review.

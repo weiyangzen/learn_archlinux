@@ -1,0 +1,23 @@
+### [sources/graphics/vulkan-headers/registry/validusage.json](/home/sansha/Github/learn_archlinux/sources/graphics/vulkan-headers/registry/validusage.json) — chunk-d2793c86beb2-00022-of-00060
+
+- **Purpose (in this chunk):** Encodes Vulkan Valid Usage rules (`vuid`, human-readable `text`, `page`) for draw-related APIs, mainly `vkCmdDrawMultiIndexedEXT`, `VkDrawIndirect2InfoKHR`, and `vkCmdDrawIndirect2KHR`.
+- **Important symbols/configuration:**
+  - `vuid`: stable rule identifiers (e.g., `VUID-vkCmdDrawMultiIndexedEXT-...`, `VUID-VkDrawIndirect2InfoKHR-...`).
+  - `text`: normative “must” constraints; includes HTML anchors to spec terms and commands.
+  - `page`: primarily `chapters/drawing.html`, linking rule ownership to spec chapter.
+  - Heavy emphasis on dynamic state preconditions (`vkCmdSet*` calls), feature bits, extension gates, shader-object binding rules, descriptor model rules, and attachment/rendering compatibility.
+- **Dependencies expressed by rules:**
+  - Vulkan feature toggles (`multiDraw`, `robustBufferAccess`, `dynamicRenderingUnusedAttachments`, etc.).
+  - Extension-specific behavior (`VK_EXT_*`, `VK_NV_*`, `VK_QCOM_*`, `VK_ANDROID_*`, etc.).
+  - SPIR-V usage constraints (execution modes, image ops, numeric type matching).
+  - Pipeline/shader-object state machine dependencies (dynamic state lifetime/invalidation, bound stages, descriptor heap mappings).
+- **Integration role:** This JSON is a machine-readable rule source that downstream tooling/validation logic can consume to enforce spec correctness and map runtime errors to exact VUIDs.
+- **Risks in this area:**
+  - Rule explosion and highly conditional logic increase chance of validator omissions or incorrect condition composition.
+  - HTML-embedded text means consumers must handle markup safely when indexing/searching.
+  - High churn surface: new extensions/features can quickly stale cached assumptions in tooling built on this file.
+  - This chunk is partial (starts/ends mid-entry), so automated extraction must tolerate boundary cuts.
+- **Study notes:**
+  - Organize by command first (`vkCmdDrawMultiIndexedEXT` vs `vkCmdDrawIndirect2KHR`) before diving into VUIDs.
+  - For each command, group VUIDs by theme: dynamic state prerequisites, descriptor/buffer/image validity, render-pass/dynamic-rendering compatibility, and feature/extension gates.
+  - Track “must have called `vkCmdSet*` and not invalidated” patterns; they are recurrent and central to draw-call validity.

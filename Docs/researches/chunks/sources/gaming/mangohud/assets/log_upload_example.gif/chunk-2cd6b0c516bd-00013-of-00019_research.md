@@ -1,0 +1,21 @@
+### `sources/gaming/mangohud/assets/log_upload_example.gif` (CHUNK: bytes `3145728-3407872`)
+- **Purpose**: Binary media chunk from an animated GIF asset. Based on filename, this GIF likely demonstrates MangoHud log upload behavior/workflow (inference from path/name only).
+- **Important symbols/configuration**:
+  - No source-code symbols/functions/classes are present in this chunk.
+  - No reliable human-readable config keys are extractable from this partial compressed GIF data.
+  - The only stable identifier here is the asset path/name: `log_upload_example.gif`.
+- **Dependencies**:
+  - Depends on GIF-capable renderers (GitHub Markdown viewer, docs site/browser image rendering).
+  - Repo-side dependency is typically documentation/reference linkage, not executable runtime logic.
+- **Integration role**:
+  - Serves as a visual documentation artifact under `assets/`.
+  - Likely referenced by README/docs pages to show expected UI/CLI steps for log upload.
+- **Risks**:
+  - Binary asset diffs are opaque in code review.
+  - Large GIFs increase repo/storage and page-load cost.
+  - Can become stale if UI/workflow changes.
+  - Accessibility risk if docs do not provide descriptive alt text/caption.
+- **Study notes**:
+  - Validate actual usage with a repo-wide reference search for `log_upload_example.gif`.
+  - Extract full-file metadata (dimensions, frame count, duration, size) from the complete file before optimization/replacement decisions.
+  - If this is docs-facing, evaluate replacing with lighter formats (`webm/mp4`) plus fallback image where supported.

@@ -1,0 +1,20 @@
+### `sources/gaming/wine/dlls/urlmon/tests/uri.c` (chunk `00001/00002`)
+- **Purpose:** Large, data-driven conformance test corpus for `urlmon` `IUri` behavior in Wine, focused on parsing/canonicalization/property extraction/combining/builder operations across many URI schemes and edge cases.
+- **Important symbols/config:**
+  - `DEFINE_EXPECT`/`SET_EXPECT`/`CHECK_EXPECT` macros: call-expectation harness for callback-style tests (`CombineUrl`, `ParseUrl`).
+  - Function pointers to URLMON entry points: `pCreateUri`, `pCreateUriWithFragment`, `pCreateIUriBuilder`, `pCoInternetCombineIUri`, `pCoInternetParseIUri`, etc.
+  - Core test schemas: `uri_properties`, `invalid_uri`, `uri_equality`, `uri_with_fragment`, `uri_builder_test`, `uri_builder_remove_test`, `uri_combine_test`.
+  - Massive static vectors (`uri_tests`, `invalid_uri_tests`, `equality_tests`, etc.) encode expected string/dword properties and HRESULTs.
+  - Flag-heavy coverage: `Uri_CREATE_*`, display flags like `Uri_DISPLAY_NO_FRAGMENT`, IDN flags (`Uri_PUNYCODE_IDN_HOST`, `Uri_DISPLAY_IDN_HOST`), combine flags (`URL_DONT_SIMPLIFY`, `URL_FILE_USE_PATHURL`, etc.).
+- **Dependencies:**
+  - Wine test framework: `wine/test.h` (`ok`, `todo`, etc.).
+  - Windows URL/COM headers: `urlmon.h`, `wininet.h`, `shlwapi.h`, plus COM GUID support (`initguid.h`, `DEFINE_GUID(CLSID_CUri, ...)`).
+- **Integration role:** Acts as a specification-by-tests layer for Wine URLMON compatibility with Windows behavior, including many “quirk” cases (known vs unknown schemes, DOS/file semantics, Unicode/IDN, port normalization, userinfo parsing).
+- **Risks/maintenance concerns:**
+  - Extremely large static tables are hard to audit; small behavior changes can produce broad regressions.
+  - Cross-version variance is baked in via `todo`/`broken_value` fields; easy to misinterpret expected behavior if not tracking target Windows baseline.
+  - Chunk ends mid-entry, so execution flow/helpers that consume these tables are not visible here; avoid drawing conclusions about test orchestration from this chunk alone.
+- **Study notes:**
+  - Read as “behavior matrix”: each row is input URI + flags + per-property expectations.
+  - Useful clustering axes: scheme class (known/unknown/opaque/file), canonicalization flags, encoding/decoding flags, IDN/Unicode, builder mutation semantics.
+  - Many comments document subtle Windows rules; those comments are high-value anchors when implementing parser/canonicalizer fixes.

@@ -1,0 +1,25 @@
+### `sources/multimedia/gstreamer/subprojects/gst-integration-testsuites/media_info/mxf/op2b-mpeg2-wave_hd.mxf.media_info` (chunk `chunk-5c2183e847bb-00001-of-00002`)
+
+- **Purpose**: Golden `media_info` fixture for a GStreamer MXF integration test asset (`op2b-mpeg2-wave_hd.mxf`), encoding expected stream metadata, per-frame timing, and frame checksums for regression validation.
+- **Important symbols/configuration**:
+  - Root `<file>`: `duration="4080000000"` (4.08s), `frame-detection="1"`, `skip-parsers="0"`, `seekable="true"`.
+  - Two streams under `caps="application/mxf"`:
+    - Audio `/003`: `audio/x-raw`, `S16LE`, interleaved, `48000 Hz`, `2 ch` stereo (`channel-mask=0x3`), frame duration `40,000,000 ns` (25 fps cadence), checksums per frame.
+    - Video `/002`: `video/mpeg` (MPEG-2), `1920x1080`, interlaced TFF, `framerate=25/1`, profile `4:2:2`, level `high`, bitrate `48936000`, per-frame offsets/PTS/DTS/checksums.
+  - Uses `18446744073709551615` repeatedly as sentinel “unknown/unset” values (e.g., offsets/DTS/stop).
+  - Large escaped `mxf-structure` tag embeds MXF preface/package graph, OP UL, and essence container ULs.
+- **Dependencies**:
+  - References media file URI: `file:///../../media/defaults/mxf/op2b-mpeg2-wave_hd.mxf`.
+  - Depends on GStreamer media-info/validation tooling that parses this XML and compares metadata/timing/checksums.
+- **Integration role**:
+  - Verifies MXF demux + decode behavior for mixed essence (MPEG-2 video + PCM/WAVE audio).
+  - Captures timestamp reordering behavior (video PTS/DTS differ, consistent with B-frame decode/presentation order handling).
+  - Validates embedded MXF structural metadata (packages, tracks, descriptors, SIDs/body SIDs, OP pattern).
+- **Risks / fragility**:
+  - Extremely large escaped `mxf-structure` blob is hard to diff/review; small parser output changes can cause noisy regressions.
+  - Sentinel max-uint values can break consumers that assume signed/finite timestamps.
+  - Chunk is partial (`01/02`) and truncates mid-structure; full interpretation needs chunk 2.
+- **Study notes**:
+  - 4.08s at 25 fps implies 102 frame intervals, matching frame IDs `0..101`.
+  - Material package shows stitched durations (`48 + 54 = 102`) for both picture and sound tracks.
+  - Video keyframes appear at regular GOP boundaries (e.g., `0, 12, 24, ...`), useful for seek/index behavior checks.

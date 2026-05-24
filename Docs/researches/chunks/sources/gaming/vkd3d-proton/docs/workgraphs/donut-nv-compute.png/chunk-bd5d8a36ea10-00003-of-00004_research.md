@@ -1,0 +1,19 @@
+### CHUNK Notes — `sources/gaming/vkd3d-proton/docs/workgraphs/donut-nv-compute.png` (bytes `524288-786432`)
+- **Purpose (from filename/context):** Binary slice of a documentation image asset likely used to illustrate NVIDIA compute/workgraph behavior for `vkd3d-proton` docs.  
+- **What is observable in this chunk:** High-entropy binary data with PNG chunk signature fragments (notably `IDAT`), consistent with compressed image payload, not source code/text.
+- **Important symbols/configuration:**  
+  - `IDAT` markers indicate PNG image data blocks.  
+  - No reliable human-readable metadata/config keys visible in this slice (no obvious `IHDR`/`tEXt` section here; likely in earlier bytes).
+- **Dependencies:**  
+  - Consumed by documentation/rendering tooling that supports PNG (Markdown viewers, static site generators, repo browsers).  
+  - No runtime code dependency implied from this chunk alone.
+- **Integration role:**  
+  - Acts as a static visual artifact under `docs/workgraphs/`; probably referenced by nearby markdown/doc pages to explain performance or pipeline behavior.
+- **Risks / maintenance concerns:**  
+  - Binary assets are hard to diff/review semantically.  
+  - Corruption in any `IDAT` segment can break full image decode.  
+  - Large image blobs increase repo size and clone/download cost.
+- **Study notes / next checks:**  
+  - Validate image integrity with `pngcheck`/image decode.  
+  - Inspect the file header (earlier chunk) for dimensions/color type/compression details.  
+  - Trace markdown references to confirm where this figure appears and whether optimized/compressed variants are needed.

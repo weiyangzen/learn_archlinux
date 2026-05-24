@@ -1,0 +1,21 @@
+## `sources/desktop/plasma-workspace/kcms/users/avatars/photos/Sushi.png` (chunk `00002-of-00002`)
+
+- **Purpose**: Binary PNG asset, likely a bundled user-avatar photo (`Sushi`) used by Plasma’s Users KCM avatar picker.
+- **What this chunk shows**:
+  - This is the **tail** of the file (offset `262144` to EOF).
+  - Data is mostly compressed image payload (high-entropy binary, not human-readable source).
+  - Ends with the PNG terminator `IEND`, indicating the file appears structurally complete.
+- **Important symbols/config**:
+  - No code symbols, constants, or config keys are present in this chunk.
+  - Only PNG format structure is observable (compressed stream + end chunk).
+- **Dependencies**:
+  - Runtime decoding depends on Qt/KDE image loading stack (PNG codec support, typically libpng via Qt image plugins).
+  - Consumed as a static resource by UI code; no compile-time logic in this file itself.
+- **Integration role**:
+  - Acts as a content asset in the avatars photo set for desktop user/profile configuration UI.
+- **Risks**:
+  - Binary assets are opaque in review; corruption is hard to detect without image validation/render checks.
+  - Large-ish binary (~346 KB total file) can bloat repo history if frequently replaced.
+  - License/provenance must be tracked externally (not inferable from this chunk).
+- **Study notes**:
+  - For deeper research, inspect chunk `00001-of-00002` (PNG signature/IHDR/metadata) and the resource registration path (e.g., `.qrc`/CMake install lists) to confirm exact loading path and packaging.

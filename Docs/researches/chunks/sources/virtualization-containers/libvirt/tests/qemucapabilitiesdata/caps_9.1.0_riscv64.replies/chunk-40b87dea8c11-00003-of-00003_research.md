@@ -1,0 +1,23 @@
+### `sources/virtualization-containers/libvirt/tests/qemucapabilitiesdata/caps_9.1.0_riscv64.replies` (chunk 3/3)
+
+- **Purpose:** Captures QMP/QOM probe replies for a RISC-V (`riscv64`) QEMU 9.1.0 capability snapshot used by libvirt tests. This chunk is late-stage probing (IDs `libvirt-24` to `libvirt-39`) focused on device properties, machine/CPU discovery, CLI option surface, and one unsupported CPU expansion path.
+- **Important symbols/configuration:**
+  - `device-list-properties` coverage includes `virtio-balloon-device`, `pcie-root-port`, `usb-host`, `vhost-user-fs-device`, `virtio-iommu-pci`.
+  - Negative probes are explicit: `virtio-balloon-ccw` not found; `scsi-block`/`scsi-generic` marked not collected for this tuple.
+  - `virtio-*` feature flags surfaced repeatedly: `packed`, `in_order`, `iommu_platform`, `event_idx`, `queue_reset`, `disable-legacy`, `disable-modern`, `x-disable-legacy-check`.
+  - Memory backend capabilities via `qom-list-properties` for `memory-backend-file` and `memory-backend-memfd` (NUMA policy, prealloc knobs, hugepage/memfd fields).
+  - `query-machines` reports RISC-V machine set (`none`, `spike` default, `virt`, `sifive_*`, `shakti_c`, `microchip-icicle-kit`), with `virt` showing `acpi: true`, `cpu-max: 512`.
+  - `query-cpu-definitions` includes `rv64`, `max`, `any`, `rva22*`, vendor cores (`sifive-*`, `thead-c906`, `veyron-v1`), plus experimental `x-rv128`.
+  - `query-command-line-options` is broad; visible options include `machine`, `spice`, `virtfs`, `fsdev`, `vnc`, `drive`, etc.
+  - `query-cpu-model-expansion` with model `host` and type `static` returns unsupported expansion error.
+- **Dependencies:** Assumes QEMU exposes stable QMP command schemas and property names/types; libvirt test parser depends on exact JSON structure, IDs, and some error payloads.
+- **Integration role:** Acts as a golden capability fixture for libvirt’s qemu capability detection logic on RISC-V, including both supported features and expected failure responses.
+- **Risks/regression sensitivity:**
+  - High churn risk in option/property lists and defaults across QEMU releases can cause fixture drift.
+  - Exact error text/class matching may be brittle (`DeviceNotFound`, `GenericError`, “not collected” wording).
+  - Architecture-specific absence/presence (e.g., no `virtio-balloon-ccw`, unsupported host model expansion) can break cross-arch assumptions if reused improperly.
+  - As a partial chunk, upstream command context and earlier probes are not visible; interpretation should be merged with chunks 1/3 and 2/3.
+- **Study notes:**
+  - Track which of these probed properties are actually consumed by libvirt capability flags versus preserved pass-through metadata.
+  - Compare this RISC-V fixture against x86/aarch64 fixtures for differences in machine defaults, ACPI/AIA knobs, and CPU model expansion behavior.
+  - Pay attention to repeated virtio transport properties; they often drive migration/device XML compatibility decisions.

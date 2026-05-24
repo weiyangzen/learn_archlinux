@@ -1,0 +1,21 @@
+### [sources/desktop/gnome-control-center/po/es.po](/home/sansha/Github/learn_archlinux/sources/desktop/gnome-control-center/po/es.po) (chunk `524288-545677`, partial tail)
+
+- **Purpose**: Spanish gettext catalog content for `gnome-control-center`; this chunk is dominated by **obsolete translation entries** kept for history/reference.
+- **Important symbols/configuration**:
+  - `#~` marks obsolete messages (not currently used at runtime).
+  - `#, fuzzy` marks uncertain/outdated translations needing review.
+  - `msgid`/`msgstr` pairs include UI labels, dialogs, errors, and option lists.
+  - Strings include accelerators (`_`), format placeholders (`%s`, `%u`), and markup (`<b>`, `<span>`), all of which must stay structurally aligned with source text.
+- **Dependencies**:
+  - GNU gettext PO toolchain (`msgfmt`, translation merge/update tooling).
+  - Upstream GNOME control-center source strings (C/UI definitions) that originally generated these `msgid`s.
+- **Integration role**:
+  - Localization layer for GNOME settings UI text.
+  - In this chunk specifically, entries appear archival/legacy (theme installer, window prefs, old sound backends, XRANDR warnings, accessibility/login prompts), suggesting historical GNOME-era coverage rather than active strings.
+- **Risks**:
+  - High stale-content risk: many `fuzzy` + obsolete entries can mislead translators/maintainers.
+  - Placeholder/markup/accelerator mismatch risk if reused or restored incorrectly.
+  - Large obsolete tail increases maintenance noise and review cost.
+- **Study notes**:
+  - Treat this chunk as **historical localization residue**, not authoritative active UI text.
+  - If doing cleanup or QA, prioritize non-obsolete entries first, then validate any resurrected strings for `%` tokens, XML-like markup, and mnemonic underscores.

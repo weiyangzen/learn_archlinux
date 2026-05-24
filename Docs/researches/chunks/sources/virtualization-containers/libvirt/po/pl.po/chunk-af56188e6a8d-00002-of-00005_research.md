@@ -1,0 +1,23 @@
+## `sources/virtualization-containers/libvirt/po/pl.po` (chunk `00002/00005`)
+
+- **Purpose**: GNU gettext PO catalog for Polish (`pl`) localization of libvirt/virsh messages. This chunk is a dense slice of runtime diagnostics and CLI/help text, especially error strings.
+- **Important symbols/configuration**:
+  - `msgid` = source English message key; `msgstr` = Polish translation.
+  - Flags like `#, c-format` indicate printf-style placeholders must be preserved (`%1$s`, `%1$d`, `%1$zu`, etc.).
+  - `#, fuzzy` marks uncertain/outdated translations.
+  - Many entries have empty `msgstr ""` (untranslated, will fall back to English at runtime).
+  - Chunk is partial: starts/ends mid-entry, so no header metadata is visible here.
+- **Dependencies**:
+  - gettext PO processing (`msgfmt`/runtime i18n lookup).
+  - libvirt code paths that emit these exact `msgid` strings (validation, migration, network, storage, authz, device management, QEMU integration).
+- **Integration role**:
+  - User-facing text layer for libvirt daemon + virsh UX.
+  - Covers high-volume operational paths: invalid configuration handling, capability checks, migration compatibility mismatches, permission/authorization requirements, and platform support limitations.
+- **Risks**:
+  - Placeholder mismatch in translated `msgstr` can cause formatting/runtime issues.
+  - Fuzzy/stale translations may mislead operators during incidents.
+  - Untranslated strings create mixed-language output and reduce usability.
+  - High churn area (many “Invalid/Missing/Unable/Unexpected” messages) is prone to drift versus upstream `msgid` changes.
+- **Study notes**:
+  - The chunk reveals taxonomy of libvirt failures: input validation, resource/state conflicts, capability gating, transport/TLS/auth, migration source/target compatibility, and backend-specific unsupported features.
+  - Good review targets: all `c-format` entries, empty translations, and fuzzy entries tied to critical operations (migration, storage, networking, security).

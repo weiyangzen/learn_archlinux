@@ -1,0 +1,25 @@
+### `sources/virtualization-containers/libvirt/po/fr.po` (chunk `00005/00006`, bytes `1048576-1310720`)
+
+- **Purpose**: French gettext catalog entries (`msgid`/`msgstr`) for libvirt/virsh runtime messages, mostly errors, capability checks, CLI help text, and status strings.
+- **Important symbols/configuration**: 
+  - Gettext structures: `msgid`, `msgstr`, `#, c-format`, `#, fuzzy`.
+  - Positional format placeholders like `%1$s`, `%2$d`, `%1$zu` are heavily used and must stay exact.
+  - Many feature/flag literals appear in strings and are user-visible contracts (examples: `VIR_MIGRATE_POSTCOPY`, `VIR_MIGRATE_TLS`, `qemu.conf`, `QEMU`, `NBD`, `SEV`, `SGX`, `virtiofs`, `vhostuser`).
+- **Dependencies**:
+  - Upstream source strings from libvirt C code and virsh command definitions.
+  - Gettext/msgfmt validation pipeline.
+  - Runtime behavior and capability probing of QEMU/libvirt drivers (qemu, xen, vz, storage/network backends), reflected in these messages.
+- **Integration role**:
+  - This file localizes diagnostics and command help across major subsystems: networking, storage pools/volumes, snapshots/checkpoints, migration, CPU/vCPU hotplug, security labeling (SELinux/AppArmor), and remote RPC limits.
+  - Affects operator troubleshooting quality directly in French locales.
+- **Risks observed in this chunk**:
+  - Multiple untranslated entries (`msgstr ""`) remain.
+  - `fuzzy` marks indicate potentially stale/inexact translations.
+  - High placeholder density creates formatting-crash risk if specifiers diverge from `msgid`.
+  - Some apparent semantic inconsistencies (e.g., wording drift like network/domain terms) can mislead operators.
+  - Chunk ends mid-entry (`vz driver...`), so validation requires neighboring chunk continuity.
+- **Study notes / follow-up**:
+  - Run strict catalog checks (`msgfmt -c`) focusing on placeholder compatibility.
+  - Prioritize untranslated and fuzzy entries in high-impact paths (migration, storage, security).
+  - Spot-check repeated “already exists / not active / unsupported” messages for terminology consistency.
+  - Review adjacent chunk(s) to ensure no broken multi-line string boundaries at this byte split.

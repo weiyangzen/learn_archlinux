@@ -1,0 +1,23 @@
+## CHUNK Notes — `sources/desktop/plasma-workspace/kcms/users/avatars/photos/Brushes.png` (bytes `0-262144`)
+- **Purpose**: Binary PNG asset, likely a bundled avatar/photo option (`Brushes`) for KDE Plasma Users KCM avatar selection.
+- **Observed format/config**:
+  - PNG signature present.
+  - `IHDR`: width `512`, height `512`, bit depth `8`, color type `2` (truecolor RGB), standard compression/filter/interlace flags.
+  - `pHYs`: `2834 x 2834` pixels/meter (`~72 DPI`), unit in meters.
+  - `iCCP`: embedded **“Photoshop ICC profile”** chunk (color-managed asset).
+  - `cHRM`: chromaticity chunk present.
+  - `IDAT`: large compressed image payload begins in this chunk view.
+- **Important symbols/data**: No source-code symbols; key “configuration” is PNG chunk metadata (`IHDR`, `pHYs`, `iCCP`, `cHRM`, `IDAT`).
+- **Dependencies**:
+  - Runtime image decode via PNG-capable stack (typically Qt image plugins / libpng in Plasma context).
+  - Color rendering behavior may depend on ICC/chromaticity support in the display pipeline.
+- **Integration role**:
+  - Static media resource under `kcms/users/avatars/photos/`, so it likely appears as a selectable preset avatar in the user settings UI.
+- **Risks / maintenance concerns**:
+  - Binary corruption risk (single-byte edits can break decode).
+  - Color profile/chromaticity can produce cross-platform appearance differences if color management differs.
+  - As a binary asset, diffs/reviews are opaque without image tooling.
+  - Partial chunk view cannot confirm full file integrity (`IEND` not visible here).
+- **Study notes**:
+  - To validate fully: run `pngcheck`/`file` and inspect dimensions/metadata with `identify -verbose`.
+  - If this asset is shipped/distributed, verify provenance/licensing outside the binary itself.

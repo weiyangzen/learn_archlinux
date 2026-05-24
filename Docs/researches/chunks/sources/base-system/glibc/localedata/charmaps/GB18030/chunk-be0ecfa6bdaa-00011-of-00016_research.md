@@ -1,0 +1,22 @@
+### `sources/base-system/glibc/localedata/charmaps/GB18030` (chunk `be0ecfa6bdaa-00011-of-00016`)
+
+- **Purpose**: This chunk is a large middle/late segment of the GB18030 charmap table, mapping Unicode code points (`<U...>`) to GB18030 byte sequences (`/x..`). It primarily covers high BMP/private-use blocks and then many supplementary-plane scripts via 4-byte GB18030 sequences.
+- **Important symbols/patterns**:
+  - Long **Private Use** runs (`UF3C6` onward) mapped in strict 4-byte progression (`83 38/39 ...`).
+  - **CJK Compatibility Ideographs** (`F900..FAxx`) with mixed mappings, including some legacy 2-byte entries (e.g. `/xfd/x9c`, `/xfe/x40`-style) alongside 4-byte forms.
+  - Extensive **Arabic Presentation Forms** (`FBxx..FEFC`), with many contextual/ligature glyph code points.
+  - **Variation Selectors** (`UFE00..UFE0F`), **vertical/small/fullwidth/halfwidth forms** (`FE10..FFEF`), and replacement/control-like entries (`UFEFF`, `UFFFD`).
+  - Start of large **supplementary-plane coverage** (`U+10000+`): Linear B, Aegean, Old Italic, Gothic, Ugaritic, Old Persian, Deseret, Shavian, Osmanya, Cypriot, Aramaic, Phoenician, Lydian, Kharoshthi, Brahmi, Kaithi, Cuneiform, etc.
+- **Dependencies**:
+  - Consumed by glibc locale/charmap tooling (`localedef`) and iconv/gconv conversion paths that rely on this mapping table for GB18030 encoding/decoding.
+  - Implicit dependency on the Unicode version snapshot used when this charmap was authored (seen via many `<UNASSIGNED>` placeholders).
+- **Integration role**:
+  - Provides canonical mapping data for round-trip conversion between GB18030 byte streams and Unicode scalar values across BMP and non-BMP.
+  - Preserves compatibility by including both modern 4-byte mappings and certain historical 2-byte compatibility mappings in specific ranges.
+- **Risks/edge cases**:
+  - **Ambiguity risk** where compatibility characters or legacy 2-byte forms coexist with broader 4-byte mappings; reverse-mapping behavior depends on table/parser precedence.
+  - **Normalization/rendering risk** for presentation-form code points (Arabic ligatures, fullwidth/halfwidth forms, compatibility ideographs) that are not semantically equivalent under all text workflows.
+  - **Version drift risk**: `<UNASSIGNED>` entries reflect a specific Unicode era; later Unicode assignments may differ from newer upstream tables.
+- **Study notes**:
+  - This chunk is heavily data-driven and sequence-regular; validating monotonic byte progression and exception points is more useful than line-by-line reading.
+  - Cross-check earlier/later chunks for range declarations, comments, and any explicit precedence rules to fully understand encode/decode tie-breaking.

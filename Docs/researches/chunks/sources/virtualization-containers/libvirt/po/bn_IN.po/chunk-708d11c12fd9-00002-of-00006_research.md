@@ -1,0 +1,22 @@
+## `sources/virtualization-containers/libvirt/po/bn_IN.po` (chunk `708d11c12fd9-00002-of-00006`)
+
+- **Purpose**: Bengali (`bn_IN`) gettext catalog for libvirt/virsh messages. This chunk is dominated by runtime errors, validation failures, capability limits, and CLI help text.
+- **Important symbols/patterns**:
+  - `msgid`/`msgstr`: English source string to Bengali translation mapping.
+  - Flags like `#, fuzzy`: translation is uncertain/outdated and may need review.
+  - Format markers: `c-format`, `sh-format` with positional placeholders (`%1$s`, `%2$d`, `%1$zu`) that must be preserved exactly.
+  - Many operational families appear here: `Failed to ...`, `Invalid ...`, `Missing ...`, `No ...`, `Only ...`, `Target ... does not match source ...`.
+- **Dependencies**:
+  - GNU gettext toolchain (`msgfmt`, `msgmerge`) for compile/validation.
+  - libvirt modules that emit these strings (QEMU, Xen/libxenlight, network, storage, migration, authz/polkit, virsh command help).
+- **Integration role**:
+  - Used by libvirt/virsh at runtime for localized diagnostics and command descriptions.
+  - Helps operators interpret complex failures (migration compatibility, CPU/NUMA mismatches, device addressing, security/auth checks).
+- **Risks in this chunk**:
+  - Many `fuzzy` or empty `msgstr` entries can cause mixed-language output or fallback to English.
+  - Placeholder mismatch risk is high in dense `c-format` strings; incorrect `%n$...` ordering/type can break formatting at runtime.
+  - Terminology consistency risk across repeated technical concepts (domain/pool/network/filter/checkpoint/snapshot).
+- **Study notes**:
+  - Treat this as a cross-subsystem error surface map: migration checks, device model constraints, and policy/authorization are heavily represented.
+  - Prioritize QA on high-impact strings (`Target ... does not match source`, migration/save/restore, security/auth failures).
+  - Because this is a partial chunk, header-level locale metadata and plural rules are not visible here and should be verified in other chunks.

@@ -1,0 +1,35 @@
+## `sources/virtualization-containers/qemu/target/mips/tcg/translate.c` (chunk `9e9d80653a5a-00002-of-00002`)
+
+- **Purpose:** This chunk covers the core of MIPS TCG instruction translation for privileged ops, FPU/COP paths, branch machinery, DSP ASE decode/dispatch, and TB lifecycle glue (`decode_opc*`, `mips_tr_*`, `mips_tcg_init`, `mips_restore_state_to_opc`).
+- **Key symbols and control points:**
+  - `gen_cp0`, `gen_mftr`, `gen_mttr`: CP0 and MT/MVP register transfer translation, with many ISA/feature guards and helper dispatch.
+  - `gen_cp1`, `gen_farith`, `gen_flt3_ldst`, `gen_flt3_arith`: COP1/COP3 data movement and FP arithmetic decode-to-helper lowering.
+  - `gen_compute_branch1*`, `gen_compute_compact_branch`, `gen_branch`, `clear_branch_hflags`: delayed/forbidden-slot semantics and branch finalization via `MIPS_HFLAG_*`.
+  - `decode_opc_special*`, `decode_opc_legacy`, `decode_opc`: layered decode path (vendor extensions, ASEs, R6, legacy fallback).
+  - DSP handlers: `gen_mipsdsp_*` families map dense opcode subspaces to helper calls with `check_dsp` / `check_dsp_r2`.
+  - Translator lifecycle: `mips_tr_init_disas_context`, `mips_tr_translate_insn`, `mips_tr_tb_stop`; global TCG state setup in `mips_tcg_init`.
+- **Important configuration/feature gating:**
+  - Heavy use of `ctx->insn_flags` (`ISA_MIPS_R6`, `ISA_MIPS_R2`, `INSN_R5900`, ASE flags) and CP0 config bits (`CP0_Config*`).
+  - Mode/state flags (`MIPS_HFLAG_BMASK`, `M16`, `FBNSLOT`, `CP0`, `DM`, etc.) drive legality and control flow.
+  - User/system-mode splits (`CONFIG_USER_ONLY`) change legality checks and behavior (e.g., `RDHWR`, semihosting/UHI, CP0 handling).
+  - 32/64-bit bifurcation via `TARGET_MIPS64` and runtime `check_mips_64`.
+- **Dependencies:**
+  - TCG IR primitives (`tcg_gen_*`, `tcg_temp_new*`, labels, TB exits/jumps).
+  - Helper layer (`gen_helper_*`) for architectural semantics.
+  - Included decoders: `mips16e_translate.c.inc`, `micromips_translate.c.inc`, `nanomips_translate.c.inc`.
+  - CPU/env structures (`CPUMIPSState`, `DisasContext`, TB flags).
+- **Integration role in emulator pipeline:**
+  - This is the translation engine from guest instruction words to TCG ops.
+  - It enforces ISA legality, privilege checks, and exception behavior while preserving MIPS delay-slot/branch semantics.
+  - It determines TB boundaries/exits for interrupts, mode transitions, and page-crossing behavior.
+- **Risks / correctness hotspots:**
+  - High complexity in overlapping opcode spaces (legacy vs R6 vs vendor/DSP/EVA) can cause decode regressions.
+  - Branch/delay-slot state (`hflags`, `bcond`, `btarget`) is fragile; incorrect clearing or TB exit choice can mis-execute control flow.
+  - Many instructions are intentionally unimplemented or treated as NOP/logged (`cp0_unimplemented`, some perf/trace paths), risking guest compatibility gaps.
+  - Frequent helper-based side effects require precise `DISAS_STOP` vs `DISAS_EXIT` selection for interrupt/flag correctness.
+  - Mixed endian/alignment/memop masks (`MO_*`, `default_tcg_memop_mask`, EVA paths) are sensitive for load/store correctness.
+- **Study notes:**
+  - Trace one full instruction path: fetch in `mips_tr_translate_insn` -> `decode_opc` -> specific `gen_*` -> TB stop handling.
+  - Build a map of `MIPS_HFLAG_*` transitions; this is central to understanding delayed branches and compact branch behavior.
+  - For CP0/CP1 paths, separate “decode legality” from “semantic helper execution” to reduce cognitive load.
+  - Treat this as a partial view: helper implementations and many symbol definitions are outside this chunk, so semantic details should be cross-checked there.

@@ -1,0 +1,21 @@
+### FILE: `sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/valid/P39/out/ibm39v01.xml`
+
+- **Purpose**: Expected output fixture for a *valid* XML test case (`ibm39v01`) in Qt `qxmlstream` conformance coverage, likely used to verify parsing/serialization behavior against the XML Test Suite’s IBM case set.
+- **Important symbols/configuration**:
+  - Element structure: `root` → `a`, `b`; nested `c`, `d`, `e`, `f`.
+  - Numeric character references `&#10;` (line feed) appear in text content between/inside elements.
+  - Mixed content in `<b>` and `<c>`: interleaving text nodes, whitespace, and child elements.
+- **Dependencies**:
+  - Consumed by Qt test harness under `qtbase/tests/auto/corelib/serialization/qxmlstream`.
+  - Depends on XML parser behavior for character reference expansion and preservation of significant text nodes/whitespace in valid documents.
+- **Integration role**:
+  - Acts as a golden/output file for comparison in automated conformance tests.
+  - Helps assert that stream parsing/round-trip output preserves node ordering and text boundaries in mixed-content cases.
+- **Risks**:
+  - Easy to break expectations if parser or writer normalizes whitespace/newlines differently.
+  - `&#10;` handling can cause subtle mismatches (literal reference vs resolved newline in comparison mode).
+  - Mixed-content tests are sensitive to incidental formatting changes in fixtures.
+- **Study notes**:
+  - Focus on where text nodes exist before/after child tags in `<b>` and `<c>`.
+  - Check whether the harness compares lexical XML text or parsed infoset-equivalent content.
+  - Verify expected behavior for empty elements (`<a></a>`, `<f></f>`) versus potential self-closing serialization differences.

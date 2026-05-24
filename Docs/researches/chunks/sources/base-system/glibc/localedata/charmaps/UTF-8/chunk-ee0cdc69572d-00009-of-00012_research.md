@@ -1,0 +1,23 @@
+## `sources/base-system/glibc/localedata/charmaps/UTF-8` (chunk `ee0cdc69572d-00009-of-00012`)
+
+- **Purpose (in this chunk):** Continuation of the UTF-8 charmap’s supplementary-plane mappings, pairing Unicode code points with exact UTF-8 byte sequences and human-readable character names.
+- **Observed format/symbols:**  
+  - Single mappings: ``<Uxxxxxxxx> /x.. /x.. /x.. /x.. NAME``  
+  - Range mappings: ``<U....>..<U....> /x.. /x.. /x.. <Block Name>``  
+  - This chunk starts mid-stream (first line is a trailing `E`) and ends mid-entry at `U+1D170`, confirming it is a partial slice.
+- **Important coverage in this slice:**  
+  - Large script blocks: **Bamum** (phases B–F), **Mro**, **Tangsa**, **Bassa Vah**, **Pahawh Hmong**, **Kirat Rai**, **Medefaidrin**, **Beria Erfe**, **Miao**, **Nushu**, **Duployan**, **Znamenny**, **Byzantine musical symbols**, and **Musical Symbols**.  
+  - Very large dense spans: **Tangut ideographs**, **Tangut components**, **Khitan Small Script** (explicit per-codepoint labels and ranged regions).
+- **Configuration/data characteristics:**  
+  - Mostly 4-byte UTF-8 sequences (`/xf0/...`), as expected for Plane 1+ code points.  
+  - Mix of explicit per-codepoint naming and compressed range entries for high-cardinality blocks.
+- **Dependencies / integration role:**  
+  - Data is consumed by glibc locale/charmap tooling (e.g., `localedef` pipeline and charset conversion tables).  
+  - It is foundational for correct UTF-8 encoding/decoding behavior in locales and related conversion paths.
+- **Risks:**  
+  - Any byte or codepoint mismatch here can cause subtle conversion defects for affected scripts/symbols.  
+  - Boundary/range mistakes are high-impact in dense blocks (Tangut/Khitan/Nushu) because a single off-by-one can mis-map many characters.  
+  - Mid-chunk auditing is prone to false alarms unless validated against adjacent chunks.
+- **Study notes:**  
+  - Verify continuation around `U+1D170` in the next chunk to ensure no truncation-induced misread.  
+  - For validation, focus on representative checks: one explicit entry, one range entry, and one boundary transition between script blocks.

@@ -1,0 +1,29 @@
+## `sqlite3-binding.c` (chunk `3dd963b4dcf8-00028-of-00037`)
+
+- **Purpose:** This chunk contains the core of SQLite FTS3/FTS4 virtual table runtime in the amalgamation: table init/connect/create/destroy, query planning (`xBestIndex`), cursor/filter/next/column flow, full-text doclist/poslist merge logic, deferred-token handling, NEAR/phrase evaluation, module registration (`fts3`/`fts4`), plus the start of `fts4aux` and MATCH-expression parser code.
+- **Important symbols/configuration:**
+  - Query op enums: `FTSQUERY_NEAR/NOT/AND/OR/PHRASE`.
+  - Compile-time gates: `SQLITE_ENABLE_FTS3`, `SQLITE_DISABLE_FTS4_DEFERRED`, `SQLITE_DISABLE_FTS3_UNICODE`, `SQLITE_ENABLE_ICU`, `SQLITE_ENABLE_FTS3_PARENTHESIS`, `SQLITE_TEST`.
+  - Vtab modules: `fts3Module`, `fts3aux_module`.
+  - Core data paths: `Fts3MultiSegReader`, `Fts3SegFilter`, `Fts3Cursor`, `Fts3Phrase`, `Fts3Expr`.
+  - Encoding helpers: `sqlite3Fts3PutVarint/GetVarint/GetVarint32/GetVarintBounded`, delta-varint docid/position utilities.
+  - Search strategy constants and flags: fullscan/docid/fulltext modes; segment flags like `FTS3_SEGMENT_REQUIRE_POS`, `FTS3_SEGMENT_PREFIX`, `FTS3_SEGMENT_SCAN`.
+- **Dependencies:**
+  - Heavy dependence on SQLite VTab and SQL APIs (`sqlite3_create_module_v2`, `sqlite3_prepare`, `sqlite3_step`, `sqlite3_vtab_config`, etc.).
+  - Depends on tokenizer modules (`simple`, `porter`, `unicode61`, optional `icu`) and internal FTS3 components declared earlier in `fts3Int.h`.
+  - Uses shadow tables `%_content`, `%_segments`, `%_segdir`, `%_docsize`, `%_stat`.
+- **Integration role:**
+  - Implements end-to-end MATCH execution pipeline: parse query -> build expression tree -> pick search strategy -> iterate segment readers/doclists -> resolve deferred/NEAR semantics -> expose row/column/docid to SQLite.
+  - Registers overloaded SQL funcs (`snippet`, `offsets`, `matchinfo`, `optimize`) via `xFindFunction`.
+  - Provides transactional hooks (`xBegin/xSync/xCommit/xRollback/xSavepoint/...`) including pending-term flush and incremental merge behavior.
+  - `fts4aux` section exposes term-level statistics virtual table (`term`, `col`, `documents`, `occurrences`, `languageid`).
+- **Risks / correctness hot spots:**
+  - Complex pointer arithmetic and in-place list rewriting in poslist/doclist merge paths; corruption-sensitive boundaries.
+  - Many branches depend on sort direction (`ASC/DESC`) and delta-encoding assumptions; subtle off-by-one/ordering bugs are easy here.
+  - Deferred-token and NEAR post-filtering can change match semantics after initial candidate selection.
+  - Parser behavior differs between legacy and parenthesized syntax modes; precedence changes materially affect results.
+- **Study notes:**
+  - Trace primary call chain: `fts3FilterMethod` -> `fts3EvalStart` -> `fts3EvalNext` -> `fts3ColumnMethod`.
+  - Read merge helpers together (`fts3PoslistMerge`, `fts3PoslistPhraseMerge`, `fts3DoclistOrMerge`, `fts3DoclistPhraseMerge`) to understand boolean/phrase semantics.
+  - For query syntax behavior, focus on `getNextNode`, `fts3ExprParse`, `opPrecedence`, and compile flag `sqlite3_fts3_enable_parentheses`.
+  - For ops/perf behavior, inspect deferred-token selection (`fts3EvalSelectDeferred`) and incremental reader paths (`sqlite3Fts3MsrIncr*`).

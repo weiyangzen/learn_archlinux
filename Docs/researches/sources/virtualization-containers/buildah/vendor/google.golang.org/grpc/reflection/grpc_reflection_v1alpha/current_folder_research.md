@@ -1,0 +1,34 @@
+# Folder Research: sources/virtualization-containers/buildah/vendor/google.golang.org/grpc/reflection/grpc_reflection_v1alpha
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 2
+- Recursive files: 2
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/buildah/vendor/google.golang.org/grpc/reflection/grpc_reflection_v1alpha/reflection.pb.go`
+
+- Status: `OK`
+- Source group: `group-028207-0f6b6099bbe8`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/buildah/vendor/google.golang.org/grpc/reflection/grpc_reflection_v1alpha/reflection_grpc.pb.go`
+
+- Status: `OK`
+- Source group: `group-028207-0f6b6099bbe8`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

@@ -1,0 +1,100 @@
+# Folder Research: sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 13
+- Recursive files: 13
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/core_cpus`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/core_cpus_list`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/core_id`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/core_siblings`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/core_siblings_list`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/die_cpus`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/die_cpus_list`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/die_id`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/package_cpus`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/package_cpus_list`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/physical_package_id`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/thread_siblings`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/virhostcpudata/linux-with-die/cpu/cpu11/topology/thread_siblings_list`
+
+- Status: `OK`
+- Source group: `group-032184-a3817d058ab6`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

@@ -1,0 +1,82 @@
+# Folder Research: sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 10
+- Recursive files: 10
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull-encrypted.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull-fd.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull-internal-invalid.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull-seclabel.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull-unix.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-pull.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-push-encrypted.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-push-seclabel.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/backup-push.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/libvirt/tests/domainbackupxml2xmlin/empty.xml`
+
+- Status: `OK`
+- Source group: `group-029702-9bba2d25dfb3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

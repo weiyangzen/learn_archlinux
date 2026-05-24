@@ -1,0 +1,18 @@
+### `sources/virtualization-containers/libvirt/po/ar.po` (chunk `00002/00003`)
+- **Purpose**: This chunk is part of libvirt’s Arabic gettext catalog, containing user-facing strings for `virsh`/`virt-admin` help, runtime errors, authorization prompts, migration/snapshot/storage/network/device operations, and backend capability checks.
+- **Important symbols/configuration**:  
+  - Uses gettext pairs `msgid` (source English) / `msgstr` (Arabic translation).  
+  - Format-critical markers appear frequently: `#, c-format` and `#, sh-format`.  
+  - Positional placeholders like `%1$s`, `%2$d`, `%1$llu` must be preserved exactly (type + index).  
+  - Many strings embed domain XML terms/options (`<domain>`, `<source>`, `VIR_DOMAIN_AFFECT_LIVE`, protocol/driver names), so technical tokens must remain unchanged in translation.
+- **Dependencies**: Relies on libvirt/virsh code emitting exact `msgid` keys, and gettext/libintl tooling at build/runtime (`msgfmt`, locale loading) to resolve translations.
+- **Integration role**: Acts as the localization layer between core libvirt subsystems and Arabic users; this chunk specifically covers large operational surfaces (migration compatibility checks, storage/snapshot lifecycle, TLS/SASL/certificate validation, host/device capability gating, and extensive “Unable to … / failed to …” paths).
+- **Risks observed in this chunk**:  
+  - `msgstr` entries shown are empty, so Arabic UI likely falls back to English for these messages.  
+  - High placeholder density creates regression risk if translators alter specifiers/order incorrectly.  
+  - Security/ops guidance text (permissions, cert paths, auth failures) is sensitive; mistranslation can cause unsafe operator actions.  
+  - Long technical strings with XML/CLI syntax are error-prone for wrapping and punctuation.
+- **Study notes**:  
+  - Treat this file as **high-impact UX for failure diagnosis**, not just cosmetic text.  
+  - Prioritize QA on: format-specifier integrity, command/option literals, and consistency for repeated terms (domain/snapshot/pool/volume/auth).  
+  - Validate updates with `msgfmt -c` and targeted runtime checks for migration/snapshot/storage/auth flows.

@@ -1,0 +1,23 @@
+## CHUNK: `sources/gaming/proton/fonts/noto/NotoSans-Regular.ttf` (bytes `524288-569208`)
+
+- **Purpose (from this chunk):** Late-file OpenType/TrueType data for `NotoSans-Regular.ttf`, dominated by glyph-name/feature records and low-level font program bytes rather than human-authored source.
+- **Important symbols/configuration observed:**
+  - Large glyph inventory across scripts: Latin extended, Greek (including polytonic), Cyrillic (including extended/historic forms), IPA/phonetic symbols, combining marks.
+  - Feature-style glyph names indicate shaping variants and localized behavior: `.sc` (small caps), `.salt`, `.locl*` (locale-specific alternates), `ss06`, ligatures like `f_f`, `f_f_i`, `s_t`.
+  - Multiple numeral systems: `*.osf`, `*.lf`, `*.tosf`, `*.dnom`, `*.numr`, plus fraction-related glyphs.
+  - Extensive punctuation/currency/math symbol coverage (`uni20B*`, `uni2E*`, etc.).
+  - Binary instruction-like blocks at the end are consistent with TrueType hinting/program data.
+- **Dependencies:**
+  - Consumed by font rasterizers/layout engines (e.g., FreeType + HarfBuzz stack in Linux/Proton environments).
+  - Depends on OpenType table interpretation (likely `cmap`/`GSUB`/`GPOS`/name-post-style data; inference from glyph/feature naming patterns).
+- **Integration role in repo context:**
+  - Acts as a bundled runtime font asset for Proton gaming text rendering/fallback.
+  - Provides broad script coverage and typographic feature support needed by mixed-language game UIs.
+- **Risks:**
+  - Binary asset is hard to review by diff; accidental corruption is easy and may only surface at runtime.
+  - Complex shaping tables increase parser attack surface and compatibility variance across font engines/versions.
+  - Feature/localization substitutions can cause subtle text layout regressions (line breaks, glyph widths, fallback behavior).
+- **Study notes / next inspection steps:**
+  - Use `fonttools` (`ttx -l`, `ttx -t GSUB -t GPOS -t cmap`) to map these bytes to exact tables/features.
+  - Validate locale-specific alternates and Greek/Cyrillic shaping with scripted HarfBuzz sample strings.
+  - Track file checksums/version metadata in asset governance to detect unintended binary drift.

@@ -1,0 +1,34 @@
+## FILE: `sources/security/gnutls/lib/accelerated/x86/macosx/sha512-ssse3-x86_64.s`
+
+- **Purpose**: Implements `_sha512_block_data_order`, the SHA-512 compression routine for x86_64 macOS, processing one or more 128-byte message blocks and folding into the 8-word state (`H0..H7`).
+- **Dispatch design**: Entry probes `_GNUTLS_x86_cpuid_s` and jumps to specialized backends:
+  - Scalar integer path (`L$loop` + `L$rounds_16_xx`)
+  - XOP path (`sha512_block_data_order_xop`)
+  - AVX path (`sha512_block_data_order_avx`)
+  - AVX2/BMI2-style path (`sha512_block_data_order_avx2`, heavy `rorxq` use)
+- **Important symbols/configuration**:
+  - `_GNUTLS_x86_cpuid_s`: runtime feature bitmap source.
+  - Hardcoded masks/compares (`2048`, `296`, `1073741824`, `268435968`, `1342177792`) control feature gating.
+  - `K512`: SHA-512 round constants table; includes duplicated constants and byte-shuffle masks used by vectorized schedule generation.
+  - Labels like `L$*_shortcut`, `L$prologue_*`, `L$loop_*`, `L$done_avx2` define per-ISA control flow.
+- **Algorithm structure**:
+  - Message words are byte-swapped (`bswapq` or `vpshufb`) from big-endian input.
+  - Round state math is fully unrolled/partially unrolled for throughput.
+  - Extended schedule words are generated in-register/on-stack with rotate/shift/xor/add patterns matching SHA-512 `Σ/σ`.
+  - Final state accumulation writes back to context words at offsets `0..56`.
+- **Dependencies**:
+  - GNU-style assembler syntax targeting Mach-O symbol conventions (leading `_`).
+  - CPU/OS support for selected ISA paths (SSSE3/XOP/AVX/AVX2/BMI2).
+  - No external function calls; relies on caller ABI and `_GNUTLS_x86_cpuid_s` correctness.
+- **Integration role**:
+  - Low-level hot-path primitive under higher-level GnuTLS hash/HMAC/TLS operations.
+  - This file is performance-critical and architecture-specific; selected at runtime via CPUID state.
+- **Risks / maintenance concerns**:
+  - Auto-generated and very large; manual auditing/regression fixing is difficult.
+  - CPUID mask logic is brittle: incorrect feature bitmap mapping can cause illegal-instruction crashes on wrong path selection.
+  - Complex stack/frame choreography (especially AVX2 path) raises risk for subtle ABI/unwind/debug issues if regenerated incorrectly.
+  - Constant-time expectations are good for data-independent control flow, but correctness depends on exact generated instruction sequence.
+- **Study notes**:
+  - Start with scalar `L$loop` to map register roles (`rax..r11` as working state).
+  - Then compare AVX/XOP path to see SIMD schedule generation (`vpshufb`, `vpalignr`, `vpaddq`) while scalar state update remains in GPRs.
+  - AVX2 path introduces dual-block/lane handling and `rorxq`-based rotates; read it after understanding the AVX path.

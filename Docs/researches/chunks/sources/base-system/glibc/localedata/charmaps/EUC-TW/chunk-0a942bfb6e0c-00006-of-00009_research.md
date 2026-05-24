@@ -1,0 +1,24 @@
+### CHUNK `chunk-0a942bfb6e0c-00006-of-00009` — `sources/base-system/glibc/localedata/charmaps/EUC-TW`
+
+- **Purpose**: This chunk is part of glibc’s EUC-TW charmap table, mapping Unicode code points (`<U...>`) to EUC-TW byte sequences (`/x..`) for locale/iconv conversion.
+- **What’s in this slice**: It is almost entirely dense mapping rows of CJK characters, especially non-BMP code points (`U+20000+`) plus compatibility ideographs (`U+2Fxxx`), with byte patterns mostly starting `0x8E` (supplementary EUC-TW planes).
+- **Important symbols/configuration**:
+  - `<UXXXXXXXX>`: Unicode scalar value key.
+  - `/x8e/...`: EUC-TW multibyte encoded value; second byte changes by plane block (here notably `.../xa5/...` then `.../xa6/...`).
+  - `<CJK>`: category/tag used in charmap entries.
+- **Dependencies**:
+  - Parsed by glibc locale tooling (`localedef`/charmap parser).
+  - Must stay consistent with EUC-TW conversion behavior in iconv (`iconvdata/euc-tw` side of glibc).
+  - Semantically depends on CNS 11643-to-Unicode mapping decisions.
+- **Integration role**:
+  - Enables EUC-TW locale generation and byte↔Unicode conversion for Traditional Chinese data in legacy encodings.
+  - Critical for round-trip fidelity of archival/legacy text.
+- **Risks in this area**:
+  - Very high edit risk: one wrong byte/codepoint silently corrupts conversion for that character.
+  - Duplicate or conflicting mappings can create ambiguous reverse conversion.
+  - Heavy use of rare/ext-B/ext-compat characters raises practical rendering/fallback issues even when conversion is correct.
+  - Chunk starts/ends mid-content (`2>` prefix at start, truncated final line), so local correctness cannot be fully validated from this excerpt alone.
+- **Study notes**:
+  - Treat as table data, not logic: validate with automated round-trip tests (`EUC-TW -> UTF-8 -> EUC-TW`).
+  - Verify encoded-byte ordering continuity across plane transitions (`...xa5...` to `...xa6...`).
+  - If investigating bugs, focus on exact codepoint-byte pair mismatches rather than glyph appearance (font issues are separate).

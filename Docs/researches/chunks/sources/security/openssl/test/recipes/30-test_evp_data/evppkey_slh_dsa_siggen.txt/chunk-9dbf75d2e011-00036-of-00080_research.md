@@ -1,0 +1,32 @@
+### CHUNK Notes — `sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_siggen.txt` (chunk-9dbf75d2e011-00036-of-00080)
+
+- **Purpose (observed in chunk):** This chunk is a large set of **SLH-DSA signature-generation test vectors** for OpenSSL EVP tests, with per-case key material, controls, input message, and expected signature output.
+- **Format/signals:** Repeating key-value blocks using fields like:
+  - `Ctrl = deterministic:1`
+  - `Ctrl = message-encoding:0`
+  - `PrivateKeyRaw = <case-id>:SLH-DSA-SHA2-256s:<hex>`
+  - `FIPSversion = >=3.5.0`
+  - `Sign-Message = SLH-DSA-SHA2-256s:<case-id>`
+  - `Extended-Test = 1`
+  - `Input = <hex>`
+  - `Output = <hex>`
+- **Important symbols/configuration in this slice:**
+  - Case IDs shown: `SLH_DSA_SHA2_256s_285` through `..._288`.
+  - Algorithm label is consistently `SLH-DSA-SHA2-256s`.
+  - Deterministic signing is explicitly required (`deterministic:1`), so output must match exact vectors.
+  - `message-encoding:0` indicates a specific signing mode/config expected by the harness.
+  - `FIPSversion >=3.5.0` gates execution to newer FIPS-capable contexts.
+- **Dependencies (inferred from structure):**
+  - Depends on OpenSSL EVP test harness parsing this vector format.
+  - Depends on provider support for SLH-DSA SHA2-256s and deterministic mode.
+  - Depends on FIPS version gating logic honoring `FIPSversion` lines.
+- **Integration role:** Feeds recipe `30-test_evp_data` with deterministic known-answer tests (KAT-style) to verify EVP_PKEY sign behavior for post-quantum SLH-DSA parameter set `256s`.
+- **Risks/fragility:**
+  - Extremely long hex blobs make manual review/error detection difficult; one-byte corruption can break vectors.
+  - Deterministic outputs are brittle to implementation/config changes.
+  - Version gate can silently skip coverage in older FIPS environments.
+  - Very large vectors can increase test runtime/memory pressure.
+- **Study notes:**
+  - This is clearly **data**, not algorithm logic; correctness depends on parser + EVP/provider path.
+  - Vector `..._288` in this chunk includes tiny input (`Input = 58`), useful as a boundary/short-message case among much larger inputs.
+  - To fully understand semantics of `Ctrl` fields, correlate with the EVP test parser/driver implementation (outside this chunk).

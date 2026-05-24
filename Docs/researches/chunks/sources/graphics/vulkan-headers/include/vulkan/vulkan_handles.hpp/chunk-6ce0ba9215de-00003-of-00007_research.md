@@ -1,0 +1,31 @@
+## `sources/graphics/vulkan-headers/include/vulkan/vulkan_handles.hpp` (chunk `6ce0ba9215de-00003-of-00007`)
+
+- **Purpose**: This chunk defines a large portion of Vulkan-Hpp handle wrappers and method declarations for `CommandBuffer`, `Queue`, and especially `Device`, bridging raw Vulkan C handles/functions into C++ typed APIs.
+- **Important symbols/configuration**:
+  - Dispatch gating and call plumbing: `IS_DISPATCHED(...)`, `VULKAN_HPP_DEFAULT_DISPATCHER_TYPE`, `VULKAN_HPP_DEFAULT_DISPATCHER_ASSIGNMENT`.
+  - API style toggles: `VULKAN_HPP_DISABLE_ENHANCED_MODE` (raw pointer/count style vs C++ convenience overloads), `VULKAN_HPP_NO_SMART_HANDLE` (enables/disables `UniqueHandle` overloads).
+  - Handle behavior toggles: `VULKAN_HPP_HANDLES_MOVE_EXCHANGE`, `VULKAN_HPP_TYPESAFE_CONVERSION`, `VULKAN_HPP_TYPESAFE_EXPLICIT`.
+  - Platform/feature gates: `VK_USE_PLATFORM_FUCHSIA`, `VK_ENABLE_BETA_EXTENSIONS`, `VK_USE_64_BIT_PTR_DEFINES`.
+  - Type-trait mapping infrastructure: `CppType<...>` specializations and `isVulkanHandleType<T>`.
+- **Key contents in this slice**:
+  - `CommandBuffer` extension command wrappers (generated commands, shader instrumentation, rendering2, custom resolve, occupancy priority, primitive restart index).
+  - Many lightweight handle classes (`DeviceMemory`, `Queue`, `Device`, `RenderPass`, `Sampler`, `DescriptorPool`, `DescriptorSetLayout`, `PipelineCache`, `CommandPool`, etc.), each wrapping one `Vk*` handle with conversions and null-state checks.
+  - `Queue` method surface for submit/present/sync/debug-label/perf/extension operations.
+  - Start of a very large `Device` method surface: memory, sync primitives, descriptors, command pools/buffers, images/buffers/views, shader/pipeline creation, and corresponding destroy/free/reset calls.
+- **Dependencies**:
+  - Vulkan C API types and command names (`Vk*`, `vk*`).
+  - Vulkan-Hpp utility types (`ArrayProxy`, `Optional`, `ResultValueType`, `UniqueHandle`, flag/result wrappers).
+  - C++ STL (`std::vector`, `std::allocator`, `std::pair`, type traits).
+- **Integration role**:
+  - Central typed façade layer used by downstream C++ Vulkan code.
+  - Provides uniform overload sets (raw + enhanced + optional RAII) so the same underlying Vulkan command can be used in multiple coding styles.
+  - Traits (`CppType`, `isVulkanHandleType`) support generic meta-programming across handle/object enums.
+- **Risks / sharp edges**:
+  - Overload complexity and macro-conditioned API shape can differ across builds, causing portability surprises.
+  - Handle wrappers are mostly non-owning unless `UniqueHandle` paths are used; lifetime bugs remain possible.
+  - Extension/platform/beta guarded symbols may compile out silently depending on flags.
+  - Large template surface can increase compile times and make diagnostics noisy.
+- **Study notes**:
+  - This chunk is primarily declarations/wrappers, not algorithmic logic.
+  - To understand runtime behavior, follow where these wrappers are defined/inlined and how dispatcher function pointers are initialized.
+  - The chunk ends mid-declaration (`createFramebuffer`), so full method coverage for `Device` continues in later chunks.

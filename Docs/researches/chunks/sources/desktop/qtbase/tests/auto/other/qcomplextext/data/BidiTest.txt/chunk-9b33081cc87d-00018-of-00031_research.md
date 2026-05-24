@@ -1,0 +1,25 @@
+## File: `sources/desktop/qtbase/tests/auto/other/qcomplextext/data/BidiTest.txt` (chunk `9b33081cc87d-00018-of-00031`)
+
+- **Purpose:** Conformance test data for bidirectional text resolution in Qt’s complex text stack (`qcomplextext` tests). This chunk is an exhaustive matrix of bidi-class sequences and expected outcomes, not executable code.
+- **Chunk scope:** Mid-file blocks covering many combinations around neutral/weak types (`ES`, `ET`, `CS`, `NSM`, `S`, `WS`, `ON`) plus explicit formatting and isolate controls (`LRE/RLE/LRO/RLO/PDF/BN/LRI/RLI/FSI/PDI`), then later large `AN`-focused matrices.
+- **Data model observed:**  
+  - Test lines look like `TYPE TYPE ...; N`.  
+  - Group headers like `@Levels:` and `@Reorder:` set expected resolved embedding levels and visual reorder mapping for following lines.  
+  - `#Count:` marks number of cases in each group.  
+  - `N` is a paragraph-level bitset selector (commonly interpreted as auto/LTR/RTL flags).
+- **Important symbols/configuration:**  
+  - **Bidi classes:** `L`, `R`, `AL`, `EN`, `AN`, `ES`, `ET`, `CS`, `NSM`, `ON`, `WS`, `S`, `B`, `BN`.  
+  - **Formatting controls:** `LRE`, `RLE`, `LRO`, `RLO`, `PDF`.  
+  - **Isolates:** `LRI`, `RLI`, `FSI`, `PDI`.  
+  - **Expected-output controls:** `@Levels`, `@Reorder`, `#Count`.
+- **Dependencies:** Depends on Unicode Bidirectional Algorithm semantics (UAX #9 test-file conventions). Qt test harness must parse this grammar and map symbolic classes to algorithm behavior.
+- **Integration role:** Acts as golden input/output for regression testing; validates that Qt’s bidi implementation keeps expected level resolution and reordering across explicit embeddings, overrides, and isolates.
+- **Risks:**  
+  - Manual edits are high-risk due to huge combinatorial structure and strict group-state semantics.  
+  - Parser fragility risk if whitespace/comments/header handling is incomplete.  
+  - Unicode-version drift can make expected levels/reorder stale.  
+  - Misinterpreting bitset flags or `@Reorder` semantics can produce widespread false failures.
+- **Study notes:**  
+  - Treat file as a stateful stream: header state (`@Levels/@Reorder`) + many data lines.  
+  - Validate `#Count` against parsed case count per block.  
+  - Focus review on transitions where controls change (`PDF` vs `BN`, embedding vs isolate paths), since those encode most edge-case behavior.

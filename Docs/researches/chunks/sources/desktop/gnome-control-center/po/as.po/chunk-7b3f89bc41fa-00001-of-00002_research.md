@@ -1,0 +1,26 @@
+## `sources/desktop/gnome-control-center/po/as.po` (chunk 1/2)
+
+- **Purpose:** Assamese (`as`) GNU gettext catalog for GNOME Control Center UI strings, covering many panels (background, color, datetime, display, network, privacy, users, printers, sound, wacom, shell, etc.).
+- **Key symbols/config:**
+  - PO header metadata: `Project-Id-Version`, bug-report URL, `POT-Creation-Date`/`PO-Revision-Date` (both 2014), translator/team, UTF-8 encoding.
+  - `Plural-Forms: nplurals=2; plural=(n!=1)` defines Assamese plural selection.
+  - Uses `msgctxt` to disambiguate identical English strings by context.
+  - Uses `msgid_plural` + indexed `msgstr[0]/[1]`.
+  - Many `#, c-format` entries with placeholders (`%s`, `%d`, `%i`, `%b %e`, `%R`, etc.) that must remain structurally compatible.
+  - UI mnemonics via `_` (e.g., `_Cancel`), and embedded markup/links (`<a href=...>`, `<b>...</b>`), plus URI/protocol text (`ssh`, `vnc`, `dav`).
+- **Dependencies:**
+  - Gettext tooling/runtime (`msgfmt`, `gettext`, locale loading).
+  - GNOME Control Center source references (`#: ../panels/...`) indicate extraction from C/UI files and desktop/policy templates.
+  - GLib/GTK formatting expectations for time/date and accelerator keys.
+- **Integration role:**
+  - Localization layer for `gnome-control-center`; this PO is compiled into an `.mo` and loaded at runtime when locale is Assamese.
+  - Cross-panel consistency matters because the same terms appear in multiple subsystems (network/security/power/accounts).
+- **Risks observed in this chunk:**
+  - **Age/staleness risk:** revision date is 2014; terminology may lag newer UI/features.
+  - **Format integrity risk:** placeholder, markup, and mnemonic mistakes can cause runtime UI defects or broken labels.
+  - **Consistency risk:** duplicated concepts translated differently across panels (e.g., security/state labels).
+  - **Partial-chunk limitation:** this chunk ends mid-obsolete section (`#~` entries, truncated line), so full-file validation needs chunk 2.
+- **Study notes:**
+  - Treat `msgctxt`, format specifiers, and markup as non-negotiable structure.
+  - Validate with strict checks (`msgfmt --check --check-format`) after edits.
+  - Prioritize consistency audits for high-frequency UI terms (`On/Off`, `Automatic`, `None`, network/security/auth prompts).

@@ -1,0 +1,15 @@
+### `sources/security/gnutls/tests/data/long.pem` (chunk `00005/00007`)
+- **Purpose (observed):** Large X.509 revocation data fixture. This chunk is mostly CRL content: many `Serial Number (hex)` + `Revoked at` records, followed by a `-----BEGIN X509 CRL-----` PEM block with very long base64 payload.
+- **Important symbols/structure:**
+  - Human-readable CRL-style fields: `Serial Number (hex)`, `Revoked at`, `Signature Algorithm: RSA-SHA1`.
+  - PEM delimiter: `-----BEGIN X509 CRL-----` (DER-as-base64 body).
+  - Issuer text in the preamble references **COMODO High-Assurance Secure Server CA**.
+- **Dependencies:** Consumed by tooling/tests that parse PEM/DER X.509 CRLs (ASN.1 decoding, CRL entry iteration, signature metadata handling).
+- **Integration role:** Likely a stress/robustness fixture for GnuTLS test paths that import and process unusually large CRLs and many revoked entries.
+- **Risks/edge cases:**
+  - Very large size can expose parser memory/time regressions.
+  - Mixed text preamble + PEM payload can break parsers that assume only clean PEM blocks.
+  - Legacy `RSA-SHA1` metadata may trigger policy/path differences in strict validation logic.
+- **Study notes:**
+  - Treat this as **test corpus data**, not runtime trust material.
+  - For deeper analysis, decode with CRL tooling and count revoked entries; verify whether file contains multiple CRLs or one oversized CRL with auxiliary text.

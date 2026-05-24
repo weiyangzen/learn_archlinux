@@ -1,0 +1,26 @@
+### CHUNK Notes — `sources/security/gnutls/tests/nist-pkits/PKITS_data.zip` (bytes `1310720-1572864`)
+
+- **Purpose (inferred from visible paths):** Binary test-fixture archive for GnuTLS PKITS/NIST-style certificate path validation tests.
+- **What is visible in this chunk:**
+  - ZIP local-file signatures (`PK\x03\x04`) and many embedded member names.
+  - Two main fixture groups:
+    - `pkcs12/*.p12` (e.g., `ValidSelfIssued...`, `InvalidDSASignature...`, `WrongCRLCACert.p12`)
+    - `smime/*.eml` (e.g., `SignedInvalid...`, `SignedDifferentPolicies...`, `SignedInvaliddeltaCRL...`)
+  - Naming convention encodes expected outcomes and scenario categories (`Valid*` vs `Invalid*`).
+- **Important symbols/configuration patterns:**
+  - Test dimensions seen in names: `nameConstraints`, `policyMapping`, `inhibitAnyPolicy`, `deltaCRL`, `keyUsage`, `cAFalse`, `notBefore/notAfter`, `signature`, `serial number`, `distributionPoint`.
+  - `EE` suffix likely indicates end-entity test artifacts.
+- **Dependencies implied:**
+  - ZIP extraction/fixture loader.
+  - X.509 path validation engine (policy processing, name constraints, CRL/delta CRL, key usage/basic constraints).
+  - PKCS#12 and S/MIME/CMS parsing in test flow.
+- **Integration role in repo:**
+  - Data source for automated security/path-validation regression tests; likely consumed by PKITS test harness scripts in `gnutls/tests/nist-pkits`.
+- **Risks / caveats:**
+  - Opaque binary fixture bundle (hard to review in diffs).
+  - Partial chunk only; cannot confirm archive integrity/central directory from this slice alone.
+  - High coupling to filename-based expectations can make tests brittle if members are renamed/missing.
+- **Study notes / next steps:**
+  - Run archive listing and hash verification on full ZIP.
+  - Map each fixture filename to corresponding PKITS test case in harness code.
+  - Check for explicit expected-result tables keyed by these names.

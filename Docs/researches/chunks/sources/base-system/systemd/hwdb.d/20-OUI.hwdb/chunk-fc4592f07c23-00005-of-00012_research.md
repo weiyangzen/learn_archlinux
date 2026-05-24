@@ -1,0 +1,22 @@
+### `sources/base-system/systemd/hwdb.d/20-OUI.hwdb` (chunk `chunk-fc4592f07c23-00005-of-00012`)
+
+- **Purpose**: This chunk is part of systemd’s hardware database mapping MAC address prefixes (OUIs and longer vendor blocks) to vendor names via `ID_OUI_FROM_DATABASE`.
+- **Key symbols/format**:
+  - Match lines: `OUI:<hex-prefix>*`
+  - Property lines: `ID_OUI_FROM_DATABASE=<vendor>`
+  - Repeated two-line record structure with blank-line separators.
+  - Prefix lengths vary (e.g., classic 24-bit OUI and longer blocks like `28B77C0*`), indicating support for multiple IEEE assignment granularities.
+- **Chunk boundary note**: Starts mid-record (`M_DATABASE=Smartmatic Corp`), so this slice is not a clean logical start; preceding match key is missing from view.
+- **Dependencies**:
+  - systemd hwdb tooling/parsing (`systemd-hwdb`/udev property import path).
+  - Upstream vendor-prefix authority data (IEEE and related assignment feeds) used to generate/update this file.
+- **Integration role**:
+  - Enriches network device metadata during udev processing so tools can expose vendor/manufacturer from MAC prefixes.
+  - Primarily data-driven; no executable logic here, but downstream behavior depends on lookup correctness.
+- **Risks / quality issues visible in chunk**:
+  - Inconsistent vendor naming/casing/spelling (`zte corporation` vs uppercase variants, typos, encoding artifacts like `R&amp;M`).
+  - `Private` placeholders and ambiguous names reduce attribution quality.
+  - Potential staleness as ownership changes over time; duplicated/similar entries can create normalization issues for consumers.
+- **Study notes**:
+  - Treat this file as generated reference data; prefer upstream regeneration over manual edits.
+  - For audits, focus on parser assumptions: wildcard semantics, variable prefix length handling, and duplicate/conflicting prefix precedence.

@@ -1,0 +1,11 @@
+## `sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt` (chunk `be7d2c80cadf-00066`)
+- **Purpose:** This chunk is a large set of EVP test vectors for **SLH-DSA SHA2-192s** signature verification, mixing expected-fail and expected-pass cases.
+- **Key symbols/fields:** Repeated test-record fields include `FIPSversion = >=3.5.0`, `Verify-Message-Public`, `Input` (message), `Output` (signature), `PublicKeyRaw`, `Ctrl = hextest-entropy`, `Ctrl = message-encoding:0`, and optional `Result = VERIFY_ERROR`.
+- **Case patterns present:**  
+  - Negative tests tagged by comments like `# modified signature - SIGFORS` and `# modified signature - R`, with `Result = VERIFY_ERROR`.  
+  - Positive tests tagged `# valid signature and message - signature should verify successfully` (no error result marker).  
+  - Structural negative test appears (`# invalid signature - too small`), aimed at length/bounds handling.
+- **Dependencies:** Depends on OpenSSL EVP test harness parsing this recipe format and on provider support for algorithm identifiers like `SLH-DSA-SHA2-192s` / `SLH_DSA_SHA2_192s_*`; FIPS gating indicates behavior is only asserted for versions meeting `>=3.5.0`.
+- **Integration role:** Acts as regression coverage for `EVP_PKEY_verify` path for post-quantum SLH-DSA, validating both correctness (accept valid vectors) and robustness (reject mutated or malformed signatures).
+- **Risks/maintenance concerns:** Very large hex blobs are fragile to accidental edit/line corruption; algorithm-name/version mismatches can silently skip or misroute tests; large corpus size can make failures hard to localize without tooling.
+- **Study notes:** The sequence index (`..._438` to `..._443`) suggests this is a generated/ordered corpus segment; `hextest-entropy` likely enforces deterministic harness behavior, useful when reproducing failures across providers/builds.

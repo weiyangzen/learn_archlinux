@@ -1,0 +1,27 @@
+## CHUNK Research Notes: `sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_siggen.txt`
+
+- **Purpose:** This chunk is test-vector data for EVP PKEY signature generation using `SLH-DSA-SHAKE-192f` in OpenSSL’s `evp_test` recipe suite.
+- **What this chunk contains:** Repeated siggen cases with large hex fixtures plus control fields:
+  - `Ctrl = deterministic:1`
+  - `Ctrl = message-encoding:0`
+  - `PrivateKeyRaw = <case-id>:SLH-DSA-SHAKE-192f:<hex>`
+  - `FIPSversion = >=3.5.0`
+  - `Sign-Message = SLH-DSA-SHAKE-192f:<case-id>`
+  - `Extended-Test = 1`
+  - `Input = <hex message>`
+  - `Output = <hex signature>`
+- **Important symbols/configuration:**
+  - Case IDs observed: `SLH_DSA_SHAKE_192f_145`, `_146`, `_147`.
+  - `FIPSversion >=3.5.0` gates execution to newer FIPS-capable builds/providers.
+  - `deterministic:1` implies fixed/reproducible signature outputs for these vectors.
+  - `message-encoding:0` indicates raw hex message handling (no alternate text encoding in these cases).
+- **Dependencies:** Requires OpenSSL EVP test harness parsing this format, provider/keymgmt/signature implementations for `SLH-DSA-SHAKE-192f`, and (for gated rows) an environment satisfying FIPS version constraints.
+- **Integration role:** Acts as a regression/compatibility corpus ensuring EVP-level SLH-DSA siggen behavior (key import + sign output) remains stable across provider/FIPS changes.
+- **Risks in this data style:**
+  - Extremely large hex blobs are error-prone to manual edits (single-character corruption breaks vectors).
+  - Deterministic expected outputs can become fragile if implementation/domain-separation details change.
+  - File size can increase test runtime and review difficulty.
+- **Study notes:**
+  - Treat each `PrivateKeyRaw` + `Input` + `Output` block as an atomic vector.
+  - If investigating failures, first check parser handling of `Ctrl` flags and FIPS gating before debugging crypto math.
+  - Given huge signature outputs, automated validation/hash-based fixture checks are preferable to manual diffing.

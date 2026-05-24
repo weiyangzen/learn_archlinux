@@ -1,0 +1,22 @@
+### CHUNK: `sources/desktop/gtk/gtk/emoji/hu.data` (bytes 0-262144)
+
+- **Purpose**: Binary locale data for GTK emoji lookup in Hungarian (`hu`). It maps emoji entries to display names plus Hungarian/English search keywords.
+- **Observed structure**: NUL-separated UTF-8 strings embedded in a binary container with many non-text control/offset bytes. Repeated pattern appears to be: emoji label, localized label, keyword list(s), then numeric index/offset metadata.
+- **Important symbols/configuration**:
+  - Locale is clearly Hungarian (`hu`) via translations like `nevető arc`, `zászló: ...`, etc.
+  - Includes broad emoji domains: faces, gestures, people/roles, animals, food, travel, symbols, zodiac, and country flags.
+  - Contains alias-like region tokens near flags (`gbeng`, `gbsct`, `gbwls`) indicating support for subregion flag names.
+- **Dependencies (inferred from content)**:
+  - GTK emoji chooser/search path that consumes this binary format.
+  - Unicode emoji set + localized annotation source (likely generated from upstream locale annotation data).
+  - Locale selection/i18n layer that picks `hu.data` at runtime.
+- **Integration role**: Search/index backend for Hungarian emoji UX. User-entered Hungarian (and some English) terms resolve to emoji candidates; localized names are used for display/accessibility/search relevance.
+- **Risks**:
+  - **Manual edits are high-risk**: binary record boundaries and offsets can break if bytes shift.
+  - **Encoding sensitivity**: Hungarian accents and NUL separators must remain exact.
+  - **Data quality drift**: visible lexical inconsistencies/typos in keyword text can reduce search quality.
+  - **Partial-view caveat**: this is chunk `1/2`; full validation requires cross-checking the second chunk and generator/build path.
+- **Study notes**:
+  - Treat this as generated artifact first; find generator/source annotations before changing content.
+  - If behavior debugging is needed, test Hungarian emoji search terms against this file rather than editing directly.
+  - Verify whether ranking uses embedded keyword order/offset tables, since ordering looks meaningful.

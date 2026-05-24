@@ -1,0 +1,22 @@
+### `sources/multimedia/gstreamer/subprojects/gst-integration-testsuites/media_info/mxf/1080p_xavc_audio_conforming_accuracy.mxf.media_info` (chunk `00007`)
+- **Purpose (from this chunk):** Captures a reference snapshot of MXF structure and decoded stream timing/checksums for a conformance test asset (`1080p_xavc_audio_conforming_accuracy`). It looks like ground-truth data used by GStreamer integration tests.
+- **Important symbols/config seen:**
+  - **MXF structural metadata:** `source-package`, `timeline-track`, `sequence`, `source-clip`, `timecode-component`, many UL/UID fields.
+  - **Edit/timing base:** repeated `edit-rate=(fraction)60000/1001`, `duration=3012`, `origin=0`, drop-frame timecode (`rounded-timecode-base=60`, `drop-frame=true`).
+  - **Video descriptor:** CDCI picture essence with `stored-height=1088`, `sampled/display-height=1080`, `1920x1080`, `aspect-ratio=16/9`, `component-depth=10`, `horizontal-subsampling=2`, `vertical-subsampling=1` (10-bit 4:2:2 style profile).
+  - **Audio descriptors:** multiple `aes3-audio-essence-descriptor` entries linked to track IDs (3–6), each `48000 Hz`, `24-bit`, `channel-count=1`, `avg-bps=144000`.
+  - **Operational/container IDs:** operational pattern and essence container ULs plus `index-sid=1`, `body-sid=2`.
+  - **Per-frame oracle data:** `<stream type="audio"... id="/004">` with many `<frame ... checksum="...">` entries and alternating durations `16683333/16683334` ns.
+- **Dependencies and ecosystem role:**
+  - Depends on MXF parsing/demux behavior and raw audio caps mapping in GStreamer.
+  - Likely consumed by gst-validate/integration harness as expected metadata + frame-checksum baseline.
+- **Integration role in test suite:**
+  - Acts as a deterministic reference for validating **audio conforming accuracy** (timing cadence, frame boundaries, decoded content integrity) against actual pipeline output.
+- **Risks / fragility:**
+  - Extremely brittle to muxing/decoder/timestamp policy changes; tiny timing or sample-packaging differences will invalidate checksum sequences.
+  - Escaped/serialized metadata format is noisy; easy to misread UL fields or structural nesting.
+  - This is a **partial chunk**; full file context (headers/trailers, stream count completeness) is not visible here.
+- **Study notes:**
+  - Alternating `16683333/16683334` strongly reflects 60000/1001 cadence handling.
+  - `dts`/offset fields often set to max-uint placeholders, so PTS + running-time + checksum are the meaningful conformance signals in this segment.
+

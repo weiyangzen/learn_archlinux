@@ -1,0 +1,26 @@
+### `sources/base-system/glibc/localedata/charmaps/GBK` (chunk `00003-of-00003`)
+
+- **Purpose**: Final segment of the GBK charmap, defining byte-to-Unicode mappings for the high extension region and ending the file with `END CHARMAP` plus display-width rules.
+- **Key structure**: Repeated entries like `<UXXXX> /xHH/xHH <CJK>` map a Unicode code point to a 2-byte GBK code.
+- **Important symbols/config**:
+  - `END CHARMAP` closes mapping definitions.
+  - `WIDTH` block sets `"<U4E02>...<UFA29> 2"`, making this large CJK range double-width for locale character width logic.
+  - `% <UE815> ...` commented lines indicate reserved/disabled mappings (not active).
+- **Coverage in this chunk**:
+  - Dense mapping pages in upper byte ranges (`0xDD` through `0xFE` second-byte grids).
+  - Includes CJK unified ideographs, compatibility ideographs (e.g., `U+F9xx`, `U+FAxx`), and many extension blocks.
+  - Ends with explicit rare mappings and disabled private-use candidates.
+- **Dependencies**:
+  - Parsed by glibc `localedef` charmap parser (syntax-sensitive).
+  - Consumed by locale/ctype generation and conversion paths that rely on GBK mapping tables and width data.
+- **Integration role**:
+  - Provides the tail of authoritative GBK mapping data used to build runtime locale artifacts.
+  - WIDTH rule directly affects terminal/text UI alignment (`wcwidth`-like behavior under this locale data).
+- **Risks**:
+  - Any manual edit can break round-trip conversion or introduce duplicate/conflicting byte mappings.
+  - Off-by-one/range mistakes near `END CHARMAP`/`WIDTH` can corrupt generated locale data.
+  - The broad `WIDTH` range is coarse; if upstream Unicode width expectations evolve, display behavior mismatches can appear.
+- **Study notes**:
+  - Treat this as a declarative table, not algorithmic code.
+  - Verify changes with charmap validation/localedef build, uniqueness checks, and round-trip tests for touched code points.
+  - Pay special attention to commented private-use lines: uncommenting would change visible charset semantics.

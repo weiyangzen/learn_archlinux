@@ -1,0 +1,28 @@
+### CHUNK Notes — `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetthunder/066.tflite` (chunk `00002/00002`)
+
+- **Purpose (from path + content):** This is the tail half of a TensorFlow Lite model asset (`movenetthunder`) used by Mesa Gallium `teflon` target tests. The chunk is mostly raw tensor payload bytes plus end-of-file FlatBuffer metadata.
+- **Observed important symbols/configuration:**
+  - `MLIR Converted.` marker (typical TFLite converter metadata).
+  - Tensor/op naming strings from the graph:
+    - `center_net_mobile_net_v2fpn_feature_extractor/.../block_16_expand_relu/Relu6`
+    - `.../block_16_expand_BN/FusedBatchNormV3`
+    - `.../block_16_depthwise_BN/FusedBatchNormV3`
+    - `.../block_16_depthwise/depthwise`
+    - `.../block_16_expand/Conv2D`
+    - `.../block_15_add/add`
+  - This indicates MobileNetV2/FPN-style subgraph pieces and fused ops consistent with MoveNet-family models.
+- **Dependencies:**
+  - Requires a TFLite-compatible runtime/interpreter to execute.
+  - In this repo context, likely consumed by Mesa’s `teflon` test harness/delegate path.
+- **Integration role:**
+  - Acts as a fixed binary test model for inference correctness/perf/regression coverage.
+  - Since this is chunk 2/2, it includes late-layer identifiers and trailing FlatBuffer structures used by loader/runtime validation.
+- **Risks / maintenance concerns:**
+  - Binary blob is opaque in diffs; accidental corruption is hard to review.
+  - Delegate/backend numerical behavior can differ across hardware/drivers, causing flaky tolerances.
+  - Model provenance/licensing/versioning must be tracked externally; the blob itself is not self-explanatory.
+  - Large embedded weight bytes inflate repo size and clone/test overhead.
+- **Study notes (practical next steps):**
+  - Inspect full `.tflite` with Netron or `flatc` (TFLite schema) to map operators/tensors precisely.
+  - Record model checksum and source URL/version to make test assets reproducible.
+  - If debugging teflon failures, focus first on listed block_15/block_16 ops (`Conv2D`, `depthwise`, `Relu6`, `FusedBatchNormV3`, `add`) seen in this tail section.

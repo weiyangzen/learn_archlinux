@@ -1,0 +1,13 @@
+## Chunk `chunk-e95b43ff8261-00013-of-00014` (`mobilenet_v2_tflite_1_0_224_quantized_v1.tflite`)
+- **Purpose:** This 256 KiB slice (bytes `3,145,728–3,407,872`) is part of a serialized TensorFlow Lite model asset, likely dominated by packed quantized tensor data rather than human-readable metadata.
+- **Important symbols/configuration observed:** The chunk is almost entirely high-entropy binary with frequent near-limit byte values, consistent with int8/uint8 quantized weights. A small structured-looking region (`00` runs and little-endian-looking integers) appears near the end of the slice, likely FlatBuffer table/vector bookkeeping.
+- **Dependencies:** Consumed by a TFLite-compatible loader/runtime in the Mesa Gallium `teflon` test pipeline. Exact operator set is not directly visible in this slice; MobileNetV2 naming implies conv/depthwise/requantized inference kernels, but that is inferred from filename, not proven by chunk contents.
+- **Integration role:** Acts as a fixed test model artifact for graphics/ML target validation; runtime code depends on binary integrity and expected tensor layout encoded in the full `.tflite`.
+- **Risks:**  
+  - Partial-view analysis: this chunk alone cannot confirm tensors, ops, or quantization scales/zero-points.  
+  - Asset corruption risk: single-byte changes can invalidate FlatBuffer offsets or silently alter inference outputs.  
+  - Version/schema mismatch risk if loader expects different TFLite schema/operator versions.
+- **Study notes:**  
+  - Use full-file FlatBuffer/TFLite inspection tools (`flatc`, `tflite_model_analyzer`) to extract operator/tensor metadata.  
+  - Verify checksum and model size in CI to catch accidental binary drift.  
+  - Keep this artifact immutable unless test baselines are intentionally regenerated.

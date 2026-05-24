@@ -1,0 +1,28 @@
+### `sources/desktop/mutter/src/tests/xcursors/default/cursors/wait.ani` (chunk `00003/00004`, bytes `524288-786432`)
+
+- **Purpose (inferred):** Binary test asset for an animated “wait” cursor in Mutter’s xcursor test theme corpus.
+- **What this chunk contains:** Mostly compressed image payloads and embedded cursor-image records, not executable code.
+- **Strong format signals in this slice:**
+  - Repeated PNG signatures: `89 50 4E 47 ...` with `IHDR/IDAT/IEND`.
+  - Repeated cursor-directory-like headers: `00 00 02 00 05 00` (CUR-type directory with 5 entries, inferred).
+  - Repeated `icon` labels near CUR blocks, consistent with ANI `icon` chunks carrying `.cur` images.
+- **Important symbols/configuration visible here (inferred from bytes):**
+  - Multiple raster sizes per image set: `0x60`, `0x40`, `0x30`, `0x20`, `0x18` (96/64/48/32/24 px).
+  - Per-size hotspot-like fields in CUR directory entries (little-endian pairs), varying by size.
+  - PNG RGBA images (`IHDR` color type consistent with 32-bit alpha imagery in cursor assets).
+- **Dependencies implied by this asset:**
+  - RIFF/ANI container parsing.
+  - CUR sub-image parsing (directory + hotspots + image offsets).
+  - PNG decode path for frame bitmaps.
+- **Integration role:**
+  - Acts as fixture data to validate cursor loading/resolution selection/hotspot handling for animated wait cursors in test runs.
+  - Likely paired with sibling files (`wait`, `.cur`, `progress.ani`) in the same test theme to exercise fallback and alias behavior.
+- **Risks / failure modes:**
+  - Single-byte corruption can invalidate offsets/chunk boundaries and break decode.
+  - Mismatch between directory metadata and PNG payload sizes/hotspots can produce wrong click point or visual jitter.
+  - Parser hardening risk: malformed ANI/CUR/PNG boundaries are a common fuzzing surface.
+  - Endianness assumptions (RIFF/CUR little-endian) must be handled consistently.
+- **Study notes / next inspection steps:**
+  - This is chunk 3/4, so container control chunks (`RIFF`, `ACON`, `anih`, `rate`, `seq`) may be outside this range.
+  - Confirm animation timing/order from earlier chunk(s), not from this slice alone.
+  - Validate full file with format tools (`file`, ANI/CUR inspector, PNG extraction) to map exact frame count/order/hotspots.

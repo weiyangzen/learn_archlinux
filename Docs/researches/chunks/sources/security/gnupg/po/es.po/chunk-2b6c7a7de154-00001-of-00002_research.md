@@ -1,0 +1,24 @@
+## `sources/security/gnupg/po/es.po` (CHUNK `chunk-2b6c7a7de154-00001-of-00002`)
+
+- **Purpose**: Spanish gettext catalog for GnuPG UI/CLI messages across multiple binaries (`gpg`, `gpg-agent`, `scdaemon`, `dirmngr`, `gpgsm`, pinentry flows, smartcard/X.509/TOFU paths).
+- **File type and mechanics**: Standard PO entries (`msgid`/`msgstr`) with metadata header, plural handling (`Plural-Forms: nplurals=2; plural=(n != 1);`), and translator flags like `fuzzy`.
+- **Important symbols/config patterns**:
+  - Format placeholders must be preserved: `%s`, `%d`, `%u`, `%lu`, `%zu`, positional/time fields.
+  - Pinentry/Assuan control tokens must stay intact: `|pinentry-label|`, `|pinentry-tt|`, `|audit-log-result|`, `%%0A`, `\x1f` separators.
+  - Prompt answer maps (`yes/no/quit`, `yY`, `nN`, etc.) are semantic controls, not just text.
+- **Dependencies**: Runtime gettext loading and `.mo` compilation (`msgfmt`); strings are consumed by many GnuPG components and pinentry frontends, so this file is coupled to upstream `msgid` stability.
+- **Integration role**: Central localization surface for security-critical prompts (key deletion, trust, revocation, passphrase/PIN entry, certificate validation). Translation quality directly affects user security decisions.
+- **Observed state in this chunk**:
+  - Mix of translated, untranslated (`msgstr ""`), and `fuzzy` entries.
+  - Contains newer feature strings (e.g., TPM2/Win32-OpenSSH/Kyber/quantum warnings) alongside old metadata (`Project-Id-Version: gnupg 2.0.9`, PO revision 2018), suggesting incremental upstream drift.
+- **Key risks**:
+  - Placeholder/token corruption can break formatting or behavior.
+  - Security wording mistranslation can mislead users on irreversible actions.
+  - `fuzzy`/empty translations can fall back to English inconsistently.
+  - Accelerator key collisions/changes may reduce usability in pinentry dialogs.
+  - Inconsistent terminology (`frase contraseña`, trust labels, warnings) can confuse operator intent.
+- **Study notes**:
+  - Prioritize audits on high-risk prompts: deletion, revocation, trust, passphrase policy, certificate/OCSP/CRL validity.
+  - Validate all `c-format` and tokenized strings with automated checks (`msgfmt --check-format`).
+  - Review untranslated/fuzzy entries as likely technical debt hotspots.
+  - Chunk ends mid-entry (`"connec...`), so completeness/consistency checks require chunk 2.

@@ -1,0 +1,14 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetthunder/movenet_single_pose_thunder_ptq.tflite` (chunk `5fbe8cb8f5b6-00018-of-00028`, bytes `4456448-4718592`)
+- **Purpose (inferred):** This is part of a TensorFlow Lite FlatBuffer model asset for MoveNet Thunder (post-training quantized), used as a test model in Gallium `teflon` target tests.
+- **What this chunk contains:** Mostly dense non-text binary payload with very high entropy and repeated byte-scale patterns, consistent with packed tensor constants (weights/bias/quantized params) rather than source-level metadata.
+- **Important symbols/configuration visible here:** No reliable human-readable op names, tensor names, or signature metadata are visible in this chunk; direct symbol extraction is not practical from this slice alone.
+- **Dependencies:** Requires a TFLite-compatible loader/runtime in the test path; integration likely depends on Mesa’s teflon test harness expecting this exact binary file and checksum/content.
+- **Integration role:** Serves as a fixed model artifact for inference/validation tests (likely golden behavior/perf/regression checks), not code logic.
+- **Risks:**
+  - Silent corruption risk (single-byte damage can break model parsing/inference).
+  - Binary bloat/churn risk in VCS and code review opacity.
+  - Potential mismatch risk if runtime expects specific quantization schema/op versions.
+- **Study notes / next inspection steps:**
+  - Use `flatc`/TFLite schema tools or Netron to inspect full-model graph, IO tensors, op set, and quantization scales/zero-points.
+  - Record hash and model metadata in adjacent docs/tests to detect accidental drift.
+  - Validate expected input/output tensor specs in harness rather than relying on binary internals.

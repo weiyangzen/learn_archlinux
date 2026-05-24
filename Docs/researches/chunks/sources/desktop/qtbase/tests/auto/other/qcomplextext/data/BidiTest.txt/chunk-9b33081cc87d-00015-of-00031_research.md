@@ -1,0 +1,23 @@
+## CHUNK Notes — `sources/desktop/qtbase/tests/auto/other/qcomplextext/data/BidiTest.txt`
+
+- **Purpose**: This chunk is conformance test data for Unicode Bidirectional Algorithm behavior, used by Qt’s `qcomplextext` auto-tests. It enumerates many bidi-class sequences and expected resolved embedding levels/reordering outcomes.
+- **Important symbols/configuration**:
+  - Bidi classes appearing heavily: `R`, `AL`, `ES`, `ET`, `CS`, `NSM`, `S`, `WS`, `ON`, `LRI`, `RLI`, `FSI`, `PDI`, plus controls like `LRE`, `RLE`, `LRO`, `RLO`, `PDF`, `BN`, and numeric classes `EN`, `AN`.
+  - Entry format in this chunk is mostly `tokens...; <expected-level>`.
+  - Block metadata markers are present: `#Count: ...`, `@Levels: ...`, `@Reorder: ...`, followed by large case tables.
+  - This chunk includes multiple metadata blocks (for example `@Levels: 1 1 2 x`, `1 1 3 x`, `1 1 4 x`, `1 1 x 0`, `1 1 x 1`) with corresponding reorder vectors.
+- **Dependencies**:
+  - Depends on a bidi-test parser in Qt test code that understands the standard BidiTest line grammar and metadata directives.
+  - Implicitly depends on Unicode UAX #9 semantics and bidi class definitions matching the version expected by Qt.
+- **Integration role**:
+  - Serves as the golden input/expected-output matrix for automated verification of Qt text layout/bidi resolution logic.
+  - The dense combinatorial cases stress interactions between separators/terminators (`ES/ET/CS`), non-spacing marks (`NSM`), whitespace/separators (`S/WS`), and isolate/embedding controls.
+- **Risks**:
+  - Extremely large and repetitive data increases risk of accidental edit corruption (single-token mistakes are hard to spot).
+  - Parser fragility risk around metadata boundaries and control tokens.
+  - Version skew risk if Qt bidi logic and this dataset target different Unicode behavior.
+  - Chunk boundary here ends mid-line (`NSM LRI BN WS;`), so this view is incomplete by construction.
+- **Study notes**:
+  - Treat this as a generated/standardized oracle dataset, not hand-maintained logic.
+  - For debugging, focus on transitions at `#Count/@Levels/@Reorder` boundaries and on classes that flip expected levels from `4` to `5`/`7`.
+  - Isolate-related permutations (`LRI/RLI/FSI/PDI`) are a major coverage theme in this segment.

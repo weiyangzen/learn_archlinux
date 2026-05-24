@@ -1,0 +1,22 @@
+## `sources/base-system/util-linux/po/ja.po` (chunk `00002/00005`)
+
+- **Purpose**: This chunk is a Japanese gettext catalog segment for util-linux, mapping English UI/help/error strings (`msgid`) to Japanese translations (`msgstr`) for many subprojects.
+- **Important symbols/configuration**:
+  - Core PO constructs: `#: source:line`, `msgid`, `msgstr`, `#, c-format`, `#, fuzzy`, plural entries.
+  - Heavy presence of format-bearing strings (`%s`, `%d`, `%ju`, `%<PRId64>`, reordered args like `%2$s`), which must stay specifier-compatible.
+  - Translator constraints appear inline (e.g., “Don’t translate `e `” classifier prefixes in libmount hook messages).
+- **Dependencies**:
+  - Depends on GNU gettext toolchain and util-linux i18n build flow (`msgfmt` validation, locale installation).
+  - Runtime dependency on locale selection (`LANG/LC_MESSAGES`) and calling code in referenced C sources.
+- **Integration role**:
+  - Provides Japanese output for a broad surface: `libfdisk` (Sun labels), `libmount`, `login-utils` (`login`, `su`, `chsh`, `chfn`, `sulogin`), and many `misc-utils`/`schedutils` commands.
+  - Acts as a cross-cutting UX layer for CLI help text, diagnostics, and safety warnings.
+- **Risks in this chunk**:
+  - `#, fuzzy` entries indicate potentially outdated/unreviewed translations.
+  - At least one empty `msgstr` is visible (untranslated string), causing fallback to English at runtime.
+  - High risk of runtime issues if format specifiers drift from `msgid` (especially complex/intl printf macros and positional args).
+  - Security/semantics risk if classifier/control tokens (`e `) or option literals are translated incorrectly.
+- **Study notes**:
+  - Prioritize QA on fuzzy/empty entries and all `c-format` messages.
+  - Verify consistency of technical terms (mount, namespace, pidfd, seccomp, scheduler policies) across modules.
+  - In adjacent chunks, check PO header metadata (encoding/plural rules) and run `msgfmt --check-format` to catch specifier mismatches.

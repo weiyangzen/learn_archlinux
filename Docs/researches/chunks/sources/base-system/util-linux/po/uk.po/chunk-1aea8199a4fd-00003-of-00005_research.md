@@ -1,0 +1,21 @@
+## `sources/base-system/util-linux/po/uk.po` (chunk `00003/00005`)
+
+- **Purpose**: Ukrainian gettext catalog segment for `util-linux`, mapping English `msgid` strings to Ukrainian `msgstr` for help text, runtime errors, status lines, and table column labels across many binaries.
+- **What this chunk covers**: Mostly `misc-utils`, `schedutils`, and `sys-utils` tools (`pipesz`, `uuidd`, `uuidgen`, `waitpid`, `wipefs`, `chrt`, `coresched`, `taskset`, `blkdiscard`, `blkzone`, `chcpu`, `chmem`, `dmesg`, `eject`, `fallocate`, `flock`, `fstrim`, `hwclock`, `ipcmk/ipcrm/ipcs/lsipc`, `irqtop/lsirq`, `lscpu`, `lsmem`, `lsns`, `losetup`, etc.).
+- **Important symbols/configuration visible in strings**:
+  - CLI/API surface: many long options (`--json`, `--output`, `--noheadings`, `--timeout`, `--force`, etc.) and usage signatures.
+  - Kernel/interface coupling surfaced in messages: `SCHED_*` policies, `CONFIG_SCHED_CORE`, `PF_NO_SETAFFINITY`, `sd_listen_fds()`, many `ioctl` families (`BLK*`, `FITRIM`, `RTC_*`).
+  - Formatting constraints: heavy use of `c-format` placeholders (`%s`, `%d`, `%ju`, `%<PRIu64>`, etc.) and plural forms (`msgid_plural` with Ukrainian plural indexes `[0..3]`).
+  - Translation state marker present: at least one `#, fuzzy` entry in `blkpr` text.
+- **Dependencies/integration role**:
+  - This file is consumed by gettext/libintl at runtime or install-time MO compilation; source references (`#: path:line`) tie strings back to C files.
+  - It is a cross-cutting UX layer for nearly all util-linux command families; translation correctness directly affects CLI usability, scripting diagnostics, and operator troubleshooting.
+- **Risks in this chunk**:
+  - Placeholder mismatch or reordered format tokens can break output or cause runtime formatting issues.
+  - `fuzzy`/stale translations can drift from current behavior/options.
+  - Terminology inconsistency across related tools (`trim/discard`, scheduler and IPC terms) may confuse users.
+  - Minor linguistic/typo quality issues are visible in some entries; they can reduce trust/readability.
+- **Study notes**:
+  - Validate `msgfmt --check-format` and plural-rule correctness early.
+  - Prioritize review of safety-critical/destructive command wording (`wipefs`, `blkdiscard`, `fallocate`) and scheduling/system-control tools.
+  - Track entries with kernel-feature gating text (`unsupported`, `not configured`) since they encode important operational expectations.

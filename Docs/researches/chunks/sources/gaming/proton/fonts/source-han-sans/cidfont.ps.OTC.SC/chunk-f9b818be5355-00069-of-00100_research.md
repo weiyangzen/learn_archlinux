@@ -1,0 +1,14 @@
+### CHUNK: `sources/gaming/proton/fonts/source-han-sans/cidfont.ps.OTC.SC` (bytes `17,825,792–18,087,936`)
+- **Purpose (inferred from path/name):** Simplified Chinese (`SC`) CID/PostScript font payload for Source Han Sans used in Proton’s bundled font stack (likely for CJK fallback/rendering).
+- **What this chunk contains:** High-entropy binary/encoded data; no readable PostScript directives, glyph names, or metadata are visible in this slice. Repeating byte motifs suggest compressed/serialized glyph/program data rather than hand-edited source text.
+- **Important symbols/config in this chunk:** None extractable from the provided bytes. No stable identifiers, table names, or tuning constants are human-readable here.
+- **Dependencies / toolchain role:** Likely consumed by font build/packaging tools and runtime text rendering stacks (FreeType/fontconfig/Wine/Proton font fallback). This file is probably an input artifact, not logic-bearing code.
+- **Integration role:** Supplies large glyph coverage for Chinese UI/app text in Proton environments; removing/corrupting it risks missing glyphs (tofu), fallback regressions, or broken locale rendering.
+- **Risks noted from this partial view:**
+  - Opaque binary segment is hard to review/diff semantically.
+  - Corruption is difficult to detect without checksum/tool validation.
+  - Large binary blobs increase repo/storage and complicate merges.
+- **Study notes / next verification steps:**
+  - Run binary introspection (`file`, `strings`, checksum) on full file.
+  - Validate against upstream Source Han Sans artifact/version and hash.
+  - If provenance matters, map this artifact to build script inputs and licensing records rather than byte-level manual review.

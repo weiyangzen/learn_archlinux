@@ -1,0 +1,13 @@
+## `sources/desktop/kscreen/hdrcalibrator/graz.avif` (chunk `262144-524288` of `6`)
+- **Purpose (inferred from path):** Binary AVIF image asset used by the KScreen HDR calibrator flow, likely as a calibration/reference scene (`graz`).
+- **Important symbols/configuration:** This chunk is high-entropy binary payload only; no readable constants, code symbols, or config keys are visible in this slice.
+- **Dependencies:** Runtime depends on AVIF decode support in the desktop stack (e.g., Qt/KImageFormats/libavif + AV1 codec support) to load/render the asset.
+- **Integration role:** Non-code media resource bundled with HDR calibrator sources; consumed by UI/tooling rather than compiled logic.
+- **Risks:**
+  - Binary corruption in any chunk can make decode fail or produce subtle visual artifacts.
+  - Metadata correctness (bit depth, color primaries, transfer characteristics, ICC/CICP) cannot be validated from this partial chunk.
+  - Licensing/provenance risk if asset attribution is not tracked elsewhere.
+- **Study notes:**
+  - Validate full file, not chunk, with `file`, `exiftool`, and `avifdec --info`.
+  - Check HDR-relevant metadata (PQ/HLG transfer, primaries, mastering/CLL if present).
+  - Keep a checksum for regression detection in repository-wide runs.

@@ -1,0 +1,29 @@
+## Chunk Notes: `sources/base-system/glibc/math/libm-test-compat_fromfpx.inc` (`chunk-7ef1bd2a5983-00004-of-00006`)
+
+- **Purpose**: This chunk is a large test-vector matrix for `fromfpx`, validating float-to-integer conversion behavior across rounding modes, width constraints, signs, and precision regimes.
+- **What is being tested**: Each `TEST_fiu_M(fromfpx, x, round_mode, width, expected, flags)` row checks returned integer value plus side effects (`errno` and FP exceptions).
+- **Key symbols/macros in this chunk**:
+  - `TEST_fiu_M`: test harness macro for `fromfpx` cases returning signed integer results.
+  - Rounding controls: `FP_INT_UPWARD`, `FP_INT_DOWNWARD`, `FP_INT_TOWARDZERO`, `FP_INT_TONEARESTFROMZERO`, `FP_INT_TONEAREST`.
+  - Result/behavior markers: `IGNORE`, `INEXACT_EXCEPTION`, `NO_INEXACT_EXCEPTION`, `INVALID_EXCEPTION`, `ERRNO_EDOM`, `ERRNO_UNCHANGED`.
+  - Config gates: `#if MANT_DIG >= 106`, `#if MANT_DIG >= 113`, and later `#if MANT_DIG >= 53`.
+  - Width sentinel: `UINT_MAX` (tests “very wide” width case).
+- **Observed behavioral pattern**:
+  - Small `width` values frequently produce `INVALID_EXCEPTION | ERRNO_EDOM` with `IGNORE` result.
+  - Once width is sufficient, conversion returns rounded integer and usually `INEXACT_EXCEPTION` for non-integral inputs.
+  - Positive/negative symmetry is explicitly checked, with sign-sensitive differences for upward/downward rounding.
+  - Tie/near-tie neighborhoods are heavily exercised via hex literals just above/below half and integer boundaries.
+- **Precision coverage in this chunk**:
+  - Extended literals under `MANT_DIG >= 106` and `>= 113` indicate explicit testing for higher-precision formats (e.g., long double / quad-like mantissas).
+  - Later block (`/* 31, 32, 33 fractional bits. */`) stress-tests bit-boundary behavior using values like `0x200000.7ffffffep0`, `0x200000.8p0`, `0x200000.80000002p0`.
+- **Dependencies / integration role**:
+  - Depends on glibc libm test framework macros/types and FP/errno flag definitions from surrounding test infrastructure.
+  - Serves as compatibility regression data: protects `fromfpx` semantics across architectures/ABIs with different mantissa widths.
+- **Risks / maintenance concerns**:
+  - Very high-volume table is error-prone to edit manually; one typo can silently skew expected semantics.
+  - Behavior depends on `MANT_DIG` gating, so missing/incorrect guards can cause false failures on targets with different FP formats.
+  - Chunk is partial (starts/ends mid-sequence), so full intent for some case groups is outside this view.
+- **Study notes**:
+  - Read rows as a 5D matrix: input value × sign × rounding mode × width × expected flags.
+  - Focus review on transition widths (where invalid flips to valid) and boundary literals near integer/half-integer cutoffs.
+  - Compare `FP_INT_TONEAREST` vs `FP_INT_TONEARESTFROMZERO` specifically on midpoint-adjacent inputs; this is a core semantic differentiator repeatedly covered here.

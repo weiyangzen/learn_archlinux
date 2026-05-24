@@ -1,0 +1,25 @@
+## CHUNK Notes — `sources/virtualization-containers/qemu/target/xtensa/core-test_kc705_be/xtensa-modules.c.inc` (bytes `786432-1048576`)
+
+- **Purpose (in this chunk):** Defines a large generated mapping layer from Xtensa instruction forms to internal opcode IDs, plus encode/decode dispatch data for base Xtensa and AE/DSP-style extensions.
+- **Primary structures shown:**
+  - `Opcode_*_encode_fns[]`: per-opcode encode-dispatch tables (mostly one active encoder plus `0` placeholders; some use AE slot-specific encoders like `Slot_ae_slot0/1`).
+  - `Opcode_*_funcUnit_uses[]`: per-opcode functional-unit usage metadata (e.g., `FUNCUNIT_ae_add32`, `FUNCUNIT_ae_shift32x4`) with cycle-like integer annotations.
+  - `opcodes[]` (`xtensa_opcode_internal`): canonical opcode registry tying mnemonic string + `ICLASS_*` + flags (`XTENSA_OPCODE_IS_BRANCH/CALL/JUMP/LOOP`) + encode table + optional func-unit data.
+  - `enum xtensa_opcode_id`: numeric IDs used by decoders; ordering is tightly coupled to table generation.
+  - Decode routines: `Slot_inst_decode`, `Slot_inst16b_decode`, `Slot_inst16a_decode`, and start of `Slot_ae_slot0_decode`.
+- **Important decoding behavior:**
+  - `Slot_inst_decode` is a deep decision tree over extracted fields (`Field_op0_*`, `Field_op1_*`, `Field_sr_*`, etc.), returning `OPCODE_*` or `XTENSA_UNDEFINED`.
+  - Special-register access (`RSR/WSR/XSR`) is hard-mapped via numeric SR IDs (e.g., `230`, `234`, `240`...).
+  - AE opcodes are interleaved in the same decode path (`op0 == 4`) with many field-pattern checks.
+- **Dependencies visible here:**
+  - Field extractor helpers (`Field_*_get`), opcode/class enums (`OPCODE_*`, `ICLASS_*`), encode function symbols, func-unit constants, and Xtensa core types (`xtensa_insnbuf`, `xtensa_opcode_encode_fn`, `xtensa_opcode_internal`).
+- **Integration role:**
+  - Central glue between binary instruction bits, assembler/disassembler mnemonic handling, and CPU model execution metadata for this Xtensa core configuration (`core-test_kc705_be`).
+- **Risks / maintenance concerns:**
+  - Strong **ordering coupling** between `opcodes[]`, `enum xtensa_opcode_id`, and decoder returns; any manual edit can desynchronize behavior.
+  - Heavy use of magic numeric field values for SR/AE decoding reduces readability and reviewability.
+  - Large if-chain decode logic can hide precedence bugs when encodings overlap.
+  - This appears generated; manual patching is fragile unless generation inputs are updated.
+- **Study notes:**
+  - For any opcode, trace in this order: `opcodes[]` entry → `OPCODE_*` enum constant → decode return path in `Slot_*_decode` → corresponding `Opcode_*_encode_fns`.
+  - AE/compressed forms often rely on slot-specific encoders/decoders; do not assume base `Slot_inst` coverage is sufficient.

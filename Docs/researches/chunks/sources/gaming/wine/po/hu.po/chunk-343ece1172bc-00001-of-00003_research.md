@@ -1,0 +1,27 @@
+## `sources/gaming/wine/po/hu.po` (chunk 1/3, bytes 0–262144)
+
+- **Purpose**: Hungarian gettext catalog for Wine UI/resources and error text. It localizes strings from many modules (`*.rc`, `*.mc`, `*.ver`) into `hu`.
+- **Important symbols/config**:
+  - PO header metadata: `Language: hu`, `Content-Type: text/plain; charset=UTF-8`, auto-generated translator marker.
+  - Core units are `msgid`/`msgstr`, with frequent source refs (`#: dlls/...`).
+  - `#, fuzzy` flags mark uncertain/stale translations.
+  - `msgctxt` used for disambiguation (e.g., object states, hotkeys, units).
+  - Format placeholders appear in multiple styles: `%s`, `%d`, `%1!u!`, `%1!d!`, etc.
+  - UI accelerator markers (`&`) are widely used in translated labels.
+- **Dependencies**:
+  - Consumes source strings from many Wine components: control panel applets, shell dialogs, Crypto UI, MSI installer, JScript/VBScript/MSXML errors, kernel/winerror messages, printing stack, joystick/game controller UI, etc.
+  - Depends on gettext/PO tooling and Wine resource loading conventions for context, placeholders, and accelerator keys.
+- **Integration role**:
+  - Central localization layer for Hungarian across system dialogs, installer flows, networking/auth prompts, certificate management, and low-level error messaging.
+  - Influences both UX clarity and diagnostic quality for Hungarian users.
+- **Risks observed in this chunk**:
+  - Many `fuzzy` entries and some empty `msgstr` values imply incomplete coverage.
+  - High placeholder density creates runtime-format risk if tokens/order change or mismatch.
+  - Accelerator conflicts (`&`) can cause duplicate mnemonics in dialogs.
+  - Security-/installer-critical text (certificates, passwords, policy/errors) is present; mistranslation here can mislead users.
+  - Mixed translation quality/terminology consistency issues are visible in some entries.
+- **Study notes**:
+  - Prioritize QA on `fuzzy` + empty translations first.
+  - Validate placeholder fidelity (`msgid` vs `msgstr`) with PO lint/check tools.
+  - Run UI checks for accelerator uniqueness in key dialogs (installers, cert UI, file dialogs).
+  - Standardize glossary for security, installer, and networking terms before chunk 2/3 review.

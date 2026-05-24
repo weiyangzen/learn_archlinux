@@ -1,0 +1,25 @@
+### CHUNK Notes: `sources/desktop/qtbase/tests/auto/corelib/text/qtextboundaryfinder/data/LineBreakTest.txt` (bytes 524288–786432)
+
+- **Purpose**: This chunk is part of Qt’s conformance test data for Unicode line breaking in `QTextBoundaryFinder`. It encodes expected break/no-break decisions for many code point pairs/sequences.
+- **Important symbols/configuration**:
+  - `×` = no line break allowed at that boundary.
+  - `÷` = line break allowed at that boundary.
+  - Bracketed rule ids like `[13.02]`, `[18.0]`, `[999.0]` indicate which line-break rule produced the decision.
+  - Pattern is highly systematic: base class pair + variants with `SPACE (0020)` and `COMBINING DIAERESIS (0308)`.
+  - Classes heavily exercised here include `BK`, `CB`, `CL`, `CP`, `CM*`, `GL`, `ID`, `IN`, `IS`, `NU`, `OP`, `PO`, `PR`, `QU`, `RI`, `EB`, `EM`, `ZW`, `ZWJ`, Hangul (`JL/JV/JT/H2/H3`), Thai/Myanmar `SA_*`, and several reserved/ext-pictographic buckets.
+- **Dependencies**:
+  - Unicode Line Breaking Algorithm data model (UAX #14 semantics).
+  - Unicode code point property classification used by Qt’s test parser/runtime.
+  - Qt test harness that reads this plain-text format and compares `QTextBoundaryFinder` output.
+- **Integration role**:
+  - Acts as expected-results ground truth for auto tests under `qtbase/tests/auto/corelib/text/qtextboundaryfinder`.
+  - Guards behavior across scripts, punctuation classes, combining marks, control chars, and emoji-related properties.
+- **Risks**:
+  - File is large, repetitive, and likely generated; manual edits are error-prone.
+  - Unicode-version drift can cause broad failures if engine data and this fixture diverge.
+  - Non-obvious class labels (`CMorigmEastAsian`, `IDmEastAsianmExtPictUnassigned`, etc.) imply custom normalization/mapping in tooling; mismatches there can silently invalidate assumptions.
+  - Chunk begins/ends mid-stream, so local interpretation is partial and should not be treated as complete coverage logic.
+- **Study notes**:
+  - This segment focuses on cross-product-style cases around leading classes such as `BK/CB/CL/CP/CM` and many target classes.
+  - Repeated “with/without space” and “with/without combining mark” variants are key to regression triage.
+  - For debugging failures, the most useful anchors are the explicit rule tags and Unicode class annotations in trailing comments.

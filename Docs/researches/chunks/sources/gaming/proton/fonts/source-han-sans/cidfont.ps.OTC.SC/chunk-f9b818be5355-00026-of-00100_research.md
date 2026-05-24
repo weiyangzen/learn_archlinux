@@ -1,0 +1,14 @@
+## File: `sources/gaming/proton/fonts/source-han-sans/cidfont.ps.OTC.SC` (chunk `chunk-f9b818be5355-00026-of-00100`)
+- **Purpose (inferred):** This appears to be a large font program asset for Source Han Sans (SC), likely part of Proton’s font fallback/rendering bundle. Inference is from the file path/name, not from readable content.
+- **What this chunk contains:** The byte range is effectively non-human-readable binary/high-entropy data. No stable PostScript directives, CID map entries, or table labels are visible in this slice.
+- **Important symbols/configuration:** None can be reliably extracted from this chunk. There are no clear textual identifiers (e.g., `CIDFontName`, `FDArray`, `FontBBox`, encoding maps) in the provided bytes.
+- **Dependencies:** Consumed by font tooling/renderers (FreeType/fontconfig/harfbuzz stack in typical Linux/Proton paths). This file is data-level dependency, not code-level logic.
+- **Integration role:** Supplies glyph/outline and related font internals for Simplified Chinese text rendering in games/runtime UI where Source Han Sans fallback is used.
+- **Risks:**
+  - Binary asset corruption is hard to detect in review and can silently break glyph rendering.
+  - Large static asset size affects repository/storage footprint.
+  - Modifying/normalizing this file without proper font pipeline can invalidate offsets/checksums/metadata.
+- **Study notes / next steps:**
+  - Inspect with font-specific tools (`otfinfo`, `ttx`, `fonttools`) instead of raw chunk reads.
+  - Verify integrity via checksums and load tests in FreeType.
+  - If research needs semantic fields, extract full structured tables from the complete file rather than chunk-level binary slices.

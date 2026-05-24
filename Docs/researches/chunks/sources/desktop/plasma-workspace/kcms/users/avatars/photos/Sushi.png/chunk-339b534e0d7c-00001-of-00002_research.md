@@ -1,0 +1,27 @@
+### CHUNK Research Notes — `sources/desktop/plasma-workspace/kcms/users/avatars/photos/Sushi.png` (chunk `00001/00002`)
+
+- **Purpose**: Binary PNG asset used as a selectable user avatar image (`Sushi`) in Plasma’s Users KCM photo set.
+- **Observed structure (from this chunk)**:
+  - PNG signature is valid.
+  - `IHDR` indicates **512×512**, **8-bit**, **color type 2 (RGB, no alpha)**.
+  - `pHYs` is present with `2834 x 2834` pixels/meter (about **72 DPI**).
+  - `iCCP` exists with profile name **“Photoshop ICC profile”** (embedded ICC color profile).
+  - `cHRM` chunk is present.
+  - `IDAT` starts in this chunk; image payload is compressed binary.
+- **Important symbols/configuration**:
+  - PNG chunk metadata (`IHDR`, `pHYs`, `iCCP`, `cHRM`, `IDAT`) is the key “configuration” for rendering behavior.
+  - No code symbols/functions (asset file only).
+- **Dependencies**:
+  - Runtime decoding via PNG-capable image stack (Qt/KImageFormats/libpng path in KDE runtime).
+  - No direct compile-time logic dependency beyond packaging/install rules for avatar assets.
+- **Integration role**:
+  - Lives in the `kcms/users/avatars/photos/` asset pool and is likely surfaced in avatar picker UI.
+  - File name drives identity in UI lists/catalogs.
+- **Risks / maintenance concerns**:
+  - This is **chunk 1 of 2** only; full integrity cannot be confirmed here (missing tail, likely `IEND` in next chunk).
+  - Embedded ICC profile may increase file size and can produce slight cross-platform color differences.
+  - Asset provenance/license cannot be inferred from binary dump; should be checked separately.
+- **Study notes**:
+  - Validate full file with `pngcheck -v Sushi.png` once both chunks are available.
+  - Use `exiftool`/`identify -verbose` to confirm full chunk map, color space, and metadata.
+  - If optimization is needed, test stripping ancillary metadata (ICC/chromaticity) and compare visual output in Plasma picker.

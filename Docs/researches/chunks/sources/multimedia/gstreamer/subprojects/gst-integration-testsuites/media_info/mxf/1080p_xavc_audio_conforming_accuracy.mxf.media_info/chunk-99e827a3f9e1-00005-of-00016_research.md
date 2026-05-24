@@ -1,0 +1,22 @@
+### CHUNK Notes — `sources/multimedia/gstreamer/subprojects/gst-integration-testsuites/media_info/mxf/1080p_xavc_audio_conforming_accuracy.mxf.media_info` (chunk `00005/00016`)
+
+- **Purpose (observed in this chunk):** A long XML-style per-frame manifest segment used as reference metadata for an MXF test asset, listing deterministic timing and checksum data for frame-level validation.
+- **Important symbols/fields:**
+  - `<frame .../>` records with `id` ~`981` to `2051` (partial at end).
+  - `duration` alternates `16683333` / `16683334` (ns), indicating 60000/1001-style frame cadence (~59.94 fps).
+  - `pts` and `running-time` are equal and strictly increasing by frame duration.
+  - `is-keyframe="true"` on every listed frame in this segment.
+  - `checksum` is present per frame (hex digest), likely golden-content verification.
+  - `offset`, `offset-end`, `dts` are `18446744073709551615` (uint64 max sentinel / “unknown or N/A”).
+- **Dependencies:** Any consumer must parse this as structured XML-like metadata and correctly handle nanosecond timestamps, sentinel uint64 values, and per-frame checksum comparison logic.
+- **Integration role:** Serves as ground truth for integration/conformance tests (timing accuracy + payload identity) in GStreamer MXF/XAVC media-info validation flows.
+- **Risks/fragility:**
+  - Misinterpreting sentinel `18446744073709551615` as real offset/DTS data.
+  - Floating-point conversion/rounding drift if durations are not handled as integers.
+  - Assuming GOP structure from this chunk alone (all-keyframe here may be test-specific).
+  - Large golden files can be expensive to diff/maintain and sensitive to benign encoder changes.
+- **Study notes:**
+  - Verify frame-to-frame invariant: `next_pts = pts + duration`.
+  - Confirm alternating duration pattern is preserved across chunk boundaries.
+  - Treat checksums as authoritative for regression detection; investigate any single-frame mismatch as potential decode or parser regression.
+  - Do not infer audio behavior from this chunk alone despite filename containing `audio_conforming_accuracy`.

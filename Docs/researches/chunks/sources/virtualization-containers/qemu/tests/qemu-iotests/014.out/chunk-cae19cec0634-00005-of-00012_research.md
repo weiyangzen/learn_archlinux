@@ -1,0 +1,24 @@
+### CHUNK Notes — `sources/virtualization-containers/qemu/tests/qemu-iotests/014.out` (chunk `00005/00012`)
+
+- **Purpose:** This chunk is golden-output data from a QEMU iotest run, capturing deterministic I/O traces (operation type, size, offset) rather than performance numbers.
+- **Observed structure:** Repeating blocks labeled `=== IO: pattern N` (`0`, `2`, `4`, `244`) followed by long sequences of `read`/`wrote` lines plus normalized throughput lines (`X ops`, `XX:XX:XX.X` placeholders).
+- **Important symbols/configuration in output format:**
+  - Pattern markers: `=== IO: pattern <id>`
+  - I/O records: `<read|wrote> <done>/<requested> bytes at offset <offset>`
+  - Size summaries: `2 KiB`, `4 KiB`, `8 KiB`, `12 KiB`
+  - Normalized timing placeholders indicate filtering of nondeterministic timing fields.
+- **Key data behavior in this chunk:**
+  - Heavy focus on offsets around and above `4294967296` (`2^32`), indicating >4GiB boundary coverage.
+  - Multiple passes over similar regions with read-after-write and write-after-read style ordering.
+  - Mixed block sizes and non-uniform strides (e.g., 2KiB ops at +4096 offsets, 8KiB ops with larger stride), suggesting patterned sparse/strided test vectors.
+- **Dependencies/integration role:**
+  - Depends on iotests harness normalization and `qemu-io`-style textual output stability.
+  - Serves as an expected-output oracle for test `014`; CI compares actual run output against this file.
+- **Risks:**
+  - Extremely brittle to formatting changes in tool output (wording, spacing, units, ordering).
+  - Large repetitive fixtures are hard to review manually; accidental drift is easy to miss.
+  - Chunk is truncated mid-line (`...XXX ops/sec a`), so full sequence validation needs adjacent chunks/full file.
+- **Study notes:**
+  - Correlate these pattern IDs and offset progressions with the generator logic in test `014` script/input.
+  - Confirm why patterns `4` and `244` use larger transfer sizes and distinct spacing.
+  - Treat throughput lines as non-semantic for correctness; operation/size/offset tuples are the semantic core.

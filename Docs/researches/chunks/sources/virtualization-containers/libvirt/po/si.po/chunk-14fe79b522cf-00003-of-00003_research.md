@@ -1,0 +1,25 @@
+## `sources/virtualization-containers/libvirt/po/si.po` (chunk `14fe79b522cf-00003-of-00003`)
+
+- **Purpose**: GNU gettext PO catalog segment for libvirt Sinhala locale (`si`), mapping English UI/runtime strings (`msgid`) to localized output (`msgstr`) for virsh commands, daemon logs, and driver error paths.
+- **What this chunk contains**: Late-file alphabetic block (`g`→`z`) with a very large set of operational strings:
+  - virsh command help/options (`list`, `migrate`, `snapshot`, `set`, `show`, `wait`, etc.)
+  - runtime and validation errors (`invalid`, `missing`, `unsupported`, `unknown`, `unable to`, `unexpected`)
+  - subsystem-specific diagnostics (QEMU/QMP, migration, storage pools/volumes, network, node devices, security labels, vCPU/memory hotplug).
+- **Important symbols/configuration patterns**:
+  - `msgid` / `msgstr` pairs; most `msgstr` are empty in this slice (untranslated).
+  - `#, c-format` marks format-string messages requiring exact placeholder preservation (`%1$s`, `%2$d`, `%zu`, etc.).
+  - Many strings encode API/CLI contract semantics (flag constraints, required fields, supported backends).
+- **Dependencies**:
+  - gettext/libintl tooling (`xgettext`, `msgfmt`, runtime locale loading).
+  - libvirt source call sites that reference these message IDs across drivers (qemu, network, storage, remote, xen, lxc, vz, etc.).
+- **Integration role**:
+  - Directly affects user-facing localization quality for `virsh`, `libvirtd` logs, and API error reporting.
+  - Serves as stable i18n surface for operations and troubleshooting; placeholder compatibility is critical to avoid runtime formatting faults.
+- **Risks observed in this chunk**:
+  - High untranslated volume (`msgstr ""`) means fallback-to-English behavior for most strings.
+  - Any translator edit that changes/removes format specifiers in `c-format` entries can cause broken/interpreted output.
+  - Inconsistent terminology across many domains (migration/storage/network) can reduce usability if later translated without glossary control.
+- **Study notes**:
+  - Prioritize translation QA on high-frequency operational paths: `invalid/missing/unsupported/unable to`.
+  - Validate all `c-format` entries with `msgfmt --check-format`.
+  - Build a terminology sheet for repeated concepts (`domain`, `pool`, `snapshot`, `migration`, `hostdev`, `vCPU`) before bulk translation.

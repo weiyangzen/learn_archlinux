@@ -1,0 +1,13 @@
+### CHUNK Work: `favicons.sqlite` (bytes `4,980,736–5,242,880`)
+- **Purpose (inferred from path)**: Binary SQLite fixture in a Firefox test profile used by Plasma bookmarks runner autotests (`sources/desktop/plasma-workspace/.../autotests/firefox/.../favicons.sqlite`), likely to provide realistic Firefox favicon data during test execution.
+- **Observed content in this chunk**: The entire provided slice is `0x00` bytes (NUL-filled). No readable SQL, table names, page headers, or strings are visible here.
+- **Important symbols/configuration**: None observable in this chunk. No extractable schema objects, PRAGMA values, or metadata from this partial view.
+- **Dependencies**: SQLite file format; Firefox profile DB conventions (favicon storage). Test harness likely depends on SQLite-compatible readers.
+- **Integration role**: Acts as static test data rather than executable source. This tail region likely represents unused/zeroed pages or padded space in the DB file.
+- **Risks**:
+  - Opaque binary fixture is hard to review/diff.
+  - Schema/data may be tightly coupled to specific Firefox/SQLite versions.
+  - Zero-filled tail can mask accidental truncation/padding issues if integrity is not checked.
+- **Study notes**:
+  - This chunk alone cannot validate schema or records.
+  - Next useful checks: `sqlite3 favicons.sqlite ".schema"`, `PRAGMA integrity_check;`, and page-level inspection to confirm whether this is freelist/unused space.

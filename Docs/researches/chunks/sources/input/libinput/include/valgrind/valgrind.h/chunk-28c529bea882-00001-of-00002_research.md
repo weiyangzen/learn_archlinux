@@ -1,0 +1,23 @@
+### `sources/input/libinput/include/valgrind/valgrind.h` (chunk `00001-of-00002`)
+
+- **Purpose**: Public Valgrind client header for embedding Valgrind-aware control points in normal binaries. It lets code issue “client requests,” fetch original function context for wrappers, and call wrapped functions through non-redirected call paths while still running outside Valgrind.
+- **License/Version signals**: This file alone is BSD-style licensed (explicitly called out), while the rest of Valgrind is GPLv2. Exposes `__VALGRIND_MAJOR__=3` and `__VALGRIND_MINOR__=18` for conditional compilation.
+- **Core configuration path**: Large platform-detection matrix (`PLAT_*`) keyed on compiler/OS/arch predefined macros. If target is unsupported, it forcibly defines `NVALGRIND` so client request macros compile to no-ops/default-return behavior.
+- **Important symbols/macros**:
+  - `VALGRIND_DO_CLIENT_REQUEST`, `_STMT`, `_EXPR`: central request interface.
+  - `VALGRIND_GET_NR_CONTEXT` / `VALGRIND_GET_ORIG_FN`: capture original call target metadata.
+  - `OrigFn`: per-arch structure holding at least `nraddr`; PPC64 variants also carry `r2` (TOC pointer).
+  - `VALGRIND_CALL_NOREDIR_*` and `VALGRIND_BRANCH_AND_LINK_TO_NOREDIR_*`: arch-specific no-redirection call markers.
+  - Wrapper call families: `CALL_FN_W_*` and `CALL_FN_v_*` for multiple arities (shown up to 12 args in this chunk).
+- **Architecture/compiler coverage in this chunk**: x86, amd64, ppc32, ppc64be/le, arm, arm64, s390x, mips32/64, nanomips; mixed GCC inline asm and MSVC x86 support; explicit unsupported paths (e.g., some Win64 non-GNU cases).
+- **Dependencies**: Minimal C include (`<stdarg.h>`), heavy dependence on compiler inline asm support, ABI calling conventions, register/clobber rules, and predefined target macros.
+- **Integration role**: Acts as a portability/ABI bridge between instrumented client code (or wrapper shims) and Valgrind runtime semantics. In a repo like `libinput`, this is likely vendored compatibility infrastructure rather than project logic.
+- **Key risks**:
+  - Fragile inline assembly: small ABI/compiler changes can break correctness.
+  - High maintenance burden across many architectures/ABIs.
+  - Unwinding/stack-safety complexity (notably amd64 redzone + CFI handling via `__builtin_dwarf_cfa`).
+  - Silent behavior shifts under `NVALGRIND` (requests become defaults/no-ops), which can mask instrumentation assumptions.
+- **Study notes**:
+  - Read this header as ABI glue, not business logic.
+  - Focus first on request macros + `OrigFn` + call wrapper families; per-arch blocks mostly repeat the same intent.
+  - This chunk is **partial** (ends mid-`arm64` `CALL_FN_W_6W`), so remaining wrapper variants and trailing definitions are in chunk 2.

@@ -1,0 +1,25 @@
+## CHUNK Notes: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/inception/065.tflite` (bytes `262144-463680`)
+
+- **Purpose:** Tail segment of a TensorFlow Lite (`.tflite`) model asset used in Mesa Gallium `teflon` tests. This chunk is mostly raw tensor data plus end-of-file FlatBuffer metadata.
+- **Important symbols/configuration observed:**
+  - `MLIR Converted.`
+  - Subgraph name: `main`
+  - Inception node/tensor paths such as:
+    - `InceptionV1/.../Mixed_5b/Branch_1/Conv2d_0a_1x1/...`
+    - `InceptionV1/.../Mixed_5b/Branch_1/Conv2d_0b_3x3/...`
+  - Fold/quantization-related names:
+    - `BatchNorm_Fold/bias`
+    - `Conv2D_Fold`
+    - `weights_quant/FakeQuantWithMinMaxVars`
+- **Dependencies:**
+  - TensorFlow Lite FlatBuffer schema/runtime compatibility.
+  - Test harness code that loads this exact binary fixture from `targets/teflon/tests/models/inception/`.
+- **Integration role:**
+  - Acts as a fixed inference model fixture for graphics/ML backend validation; this slice specifically shows quantized/folded Inception branch artifacts and associated metadata.
+- **Risks:**
+  - Opaque binary: manual edits are high-risk and likely to corrupt offsets/tables.
+  - Converter/runtime version drift (`MLIR Converted`) can break parsing or produce subtle behavior changes.
+  - Hard to diff semantically in code review; corruption may only surface at runtime.
+- **Study notes:**
+  - Use `strings`/`rg` for symbol extraction, and Netron or `flatc` + TFLite schema for full graph/tensor inspection.
+  - Correlate with chunk `00001-of-00002` to reconstruct complete model structure and quantization parameters.

@@ -1,0 +1,26 @@
+## CHUNK: `ssdlite_mobiledet_coco_qat_postprocess.tflite` (bytes `3407872-3670016`)
+
+- **Purpose (observed):** This slice is a **late-file parameter region** of a TFLite SSD-MobileDet model, not executable source. It contains serialized tensor metadata + tensor payload bytes for detection head layers.
+- **Key symbols in this chunk:**
+  - `BoxPredictor_1/ClassPredictor/Conv2D_bias` (offset ~`3603076`)
+  - `BoxPredictor_2/BoxEncodingPredictor/weights_quant/FakeQuantWithMinMaxVars` (offset ~`3605388`)
+  - Nearby in-window symbols (same chunk range): `BoxPredictor_2/BoxEncodingPredictor/Conv2D_bias`, `BoxPredictor_2/ClassPredictor/weights_quant/FakeQuantWithMinMaxVars`
+- **Important configuration hints:**
+  - Presence of `FakeQuantWithMinMaxVars` confirms **QAT-derived quantization metadata** is embedded.
+  - Immediately after one FakeQuant block, little-endian floats decode to approximately:
+    - `0.0021077849`
+    - `0.29088148`
+    - `-0.24449588`
+  - These are likely quantization parameters/statistics tied to that tensor record (inference from placement, not schema-decoded).
+- **Dependencies / runtime expectations:**
+  - Depends on a TFLite runtime that can consume quantized Conv/DepthwiseConv parameter tensors.
+  - Model-level dependency on SSD head semantics (`BoxEncodingPredictor`, `ClassPredictor`) is visible from tensor names.
+- **Integration role in repo:**
+  - Acts as a **frozen test model asset** under Gallium/Teflon test data; this chunk specifically contributes predictor head weights/biases used during inference validation.
+- **Risks:**
+  - Any byte-level corruption here can silently alter detections (box regression/class scores) while file still looks structurally valid.
+  - Re-exporting/converting quantized models can rename/reorder tensors and break test expectations that rely on stable artifact contents.
+  - Partial binary diffs are hard to review; small metadata changes (quant params) can cause large accuracy shifts.
+- **Study notes:**
+  - For this file type, use `strings -a -t d` + `xxd` to map symbol names to byte offsets before deeper FlatBuffer decoding.
+  - If deeper attribution is needed, decode full FlatBuffer schema (`Model->SubGraph->Tensor/Buffer`) to map these offsets to exact tensor indices and consuming ops.

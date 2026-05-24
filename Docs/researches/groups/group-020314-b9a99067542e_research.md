@@ -1,0 +1,28 @@
+### FILE: `sources/gaming/wine/nls/c_20932.nls`
+
+- **Purpose**: Binary NLS codepage mapping data file for codepage id `20932` (inferred from filename and header word `0x51c4`).
+- **Format cues from file bytes**:
+  - First 16-bit word is `0x000d`, which matches `hdr_size` usage in Wine’s NLS loader.
+  - Early words include `0x51c4` (`20932`), then table-like sequential values (`0x0001, 0x0002, ...`) consistent with lookup sections.
+  - File size is `180,770` bytes, so it is a full mapping dataset, not a stub.
+- **Important symbols/configuration (consumer-side, not inside this binary)**:
+  - `tools/wrc/utils.c`:
+    - `struct nls_info`
+    - `init_nls_info()` expects header fields at fixed offsets (`ptr[0]`, `ptr[1]`, `ptr[4]`, `ptr[6]`)
+    - `cp2uni` 256-entry table
+    - optional glyph table (`if (*ptr++) ptr += 256`)
+    - optional `dbcs_offsets` table
+  - `get_nls_info()` resolves `c_%03u.nls` from `nlsdirs[]`.
+- **Dependencies**:
+  - Loaded by Wine resource compiler tooling path logic (`tools/wrc/utils.c`).
+  - Packaged via `nls/Makefile.in` and installed via `[NlsFiles]` in `loader/wine.inf.in` (explicit `c_20932.nls` entry).
+- **Integration role**:
+  - Enables codepage validation (`is_valid_codepage`) and byte-to-Unicode conversion (`codepage_to_unicode`) for non-UTF8 resource/text paths.
+  - Part of the broader Wine NLS data bundle used by runtime/tooling locale/codepage features.
+- **Risks**:
+  - Corruption or truncation can break conversion for this codepage and may surface as unsupported-codepage or conversion failures.
+  - Loader-side parsing in `wrc` relies on expected layout and trusted data; malformed binaries could cause bad pointer arithmetic if size/layout checks are insufficient.
+  - Filename/codepage-id mismatch would silently load wrong mappings for that codepage.
+- **Study notes**:
+  - This file should be treated as generated/reference binary data; avoid manual edits.
+  - For deeper reverse-structure study, compare with neighboring `c_*.nls` files and the parser assumptions in `init_nls_info()` to map exact table boundaries.

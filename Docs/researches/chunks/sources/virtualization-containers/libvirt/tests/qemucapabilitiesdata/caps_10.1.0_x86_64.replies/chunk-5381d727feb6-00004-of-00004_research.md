@@ -1,0 +1,21 @@
+## `sources/virtualization-containers/libvirt/tests/qemucapabilitiesdata/caps_10.1.0_x86_64.replies` (chunk `5381d727feb6-00004-of-00004`)
+
+- **Purpose:** Fixture data for libvirt’s QEMU capability parsing tests, encoded as QMP command/response exchanges. This chunk focuses on CPU model expansion, CPU definition catalogs, and machine-type catalogs for x86_64 on QEMU 10.1.0.
+- **Important symbols/configuration:**
+- QMP calls: `qmp_capabilities`, `query-cpu-definitions`, `query-cpu-model-expansion` (`static`/`full`), `query-machines`.
+- Request IDs (`libvirt-50`..`libvirt-6`) are stable anchors for test matching.
+- Host CPU expansion (`name: host`) shows AMD host (`vendor: AuthenticAMD`, Ryzen 9 3900X), `svm: true`, `vmx: false`, many AVX-512/AMX features disabled.
+- Critical variant: `host` with props `{migratable:false, hv-passthrough:true}` flips many `hv-*` flags on, sets `hv-vendor-id: "Linux KVM Hv"`, changes `hv-spinlocks`, `x-hv-max-vps`, and exposes a less migration-safe feature set.
+- `query-cpu-definitions` returns a large CPU-model matrix with `alias-of`, `unavailable-features`, `migration-safe`, `deprecated`.
+- `query-machines` lists many pc/q35/i440fx versions; defaults indicate `pc-i440fx-10.1` (`alias: pc`) and `pc-q35-10.1` (`alias: q35`), with newer q35 supporting high `cpu-max` (4096).
+- **Dependencies:** Depends on QEMU’s QMP schema/behavior, accelerator/backend behavior (KVM vs TCG traits appear in returned props), and host CPU exposure. Consumed by libvirt test code that validates capability parsing and normalization.
+- **Integration role:** Acts as a golden snapshot for regression tests of libvirt capability detection, CPU feature translation, migration-safety logic, and machine-type handling.
+- **Risks:**
+- Highly environment/version-sensitive (`host` expansion is especially fragile across hardware/kernel/QEMU changes).
+- Feature-name duplication conventions (`foo`, `foo_bar`, `foo-bar`) can cause parser/normalizer edge cases.
+- `migratable`/`hv-passthrough` deltas are easy to regress and directly impact live-migration compatibility.
+- Large CPU definition tables are prone to churn (new models, deprecations, unavailable feature changes).
+- **Study notes:**
+- Best comparison target in this chunk is `libvirt-51` vs `libvirt-52` to understand Hyper-V passthrough and migration tradeoffs.
+- Distinguish `static` vs `full` expansion semantics (`max` static resolves to a base-style feature set; `full` includes richer runtime props).
+- Use `query-cpu-definitions` as the authoritative compatibility matrix in tests, not ad-hoc model assumptions.

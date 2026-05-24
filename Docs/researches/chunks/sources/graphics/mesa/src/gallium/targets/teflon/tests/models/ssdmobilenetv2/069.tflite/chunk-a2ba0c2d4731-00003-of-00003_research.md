@@ -1,0 +1,29 @@
+**Chunk Research Notes: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/069.tflite` (bytes 524288–702576)**
+
+- **Purpose (inferred from chunk + path):** This is the tail of a binary `.tflite` SSD MobileNetV2 test model used by Gallium/Teflon test assets. Most of this chunk is raw model payload (likely quantized weights/activations metadata), not human-readable source.
+- **What is clearly visible in this chunk:**
+  - FlatBuffer/model marker: `MLIR Converted.`
+  - Entry/subgraph marker: `main`
+  - Detection custom op name: `TFLite_Detection_PostProcess`
+  - Tensor/op-origin strings referencing SSD heads and feature extractor, e.g.:
+    - `BoxPredictor_1/ClassPredictor/...`
+    - `FeatureExtractor/MobilenetV2/Conv_1/...`
+    - `...weights_quant/FakeQuantWithMinMaxVars`
+- **Important symbols/configuration cues:**
+  - Presence of `TFLite_Detection_PostProcess` implies this model depends on TensorFlow Lite custom detection postprocessing (NMS/box decode path), not only builtin ops.
+  - `FakeQuantWithMinMaxVars` naming indicates quantization-aware training/conversion artifacts are preserved in tensor naming lineage.
+  - `MLIR Converted.` indicates conversion via the MLIR-based TFLite pipeline.
+- **Dependencies and runtime implications:**
+  - Requires a TFLite-compatible runtime that supports the custom detection postprocess op (or delegate/plugin equivalent).
+  - Test harness likely assumes stable tensor ordering/names produced by this exact converted model blob.
+- **Integration role in repository:**
+  - Functions as a golden model artifact for graphics/ML inference testing under `gallium/targets/teflon/tests/models/...`.
+  - Not intended for manual editing; consumed as binary input by automated tests.
+- **Risks / maintenance concerns:**
+  - Binary opacity: difficult to diff/review semantically in Git.
+  - Custom-op coupling: tests can fail if runtime/op registry changes.
+  - Reproducibility risk if model is regenerated with a different converter/runtime version (metadata/order may shift).
+- **Study notes / next inspection steps:**
+  - Use Netron or `flatc`/TFLite model analyzer to extract full operator list, tensor shapes, quant params, and custom-op options.
+  - Record converter version + postprocess parameters in adjacent docs to reduce future drift/debug cost.
+  - Since this is only chunk `00003/00003`, full structural conclusions (exact graph, thresholds, anchors) require parsing the complete file.

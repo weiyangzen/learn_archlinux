@@ -1,0 +1,24 @@
+## `sources/base-system/glibc/math/auto-libm-test-out-compoundn` (chunk `00004-of-00004`)
+
+- **Purpose**: This is generated oracle output for `compoundn` libm tests, enumerating expected results across floating formats and rounding modes for many edge-case inputs.
+- **What this chunk covers**: Late-file stress cases around very small `x` (`~2^-60` to `~2^-50`) combined with huge signed integer exponents (`INT64_MAX`, `INT64_MIN`) plus patterned integer literals (`0x7654321076543210`, `0x76543210`, `0x765432100123`, `0x7654`).
+- **Important symbols/configuration**:
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`.
+  - FP formats: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Result qualifiers: `inexact-ok`, `overflow`, `underflow`, `errno-erange`, `errno-erange-ok`.
+  - Known expected failures: `xfail:ibm128-libgcc` (notably on extreme overflow/underflow boundaries).
+- **Dependencies implied by content**:
+  - Glibc/libm test harness that consumes this golden output.
+  - Platform/toolchain support for multiple long-double/quad formats.
+  - Correct FP environment handling (`fesetround` semantics, errno behavior).
+- **Integration role**:
+  - Acts as regression baseline for `compoundn` correctness and IEEE-754 behavior across architectures/toolchains.
+  - Encodes both numeric expectations and error/exception policy expectations.
+- **Observed risk areas**:
+  - `ibm128` behavior divergence is explicitly tolerated in places (`xfail`), which can mask new regressions if scope drifts.
+  - Boundary sensitivity is high: tiny input deltas (`0x1p-56` vs `0x1.000002p-56`) flip outcomes between finite, `0x0p+0`, and `plus_infty`.
+  - Dual validation (value + errno/overflow/underflow policy) increases fragility across runtime/libgcc changes.
+- **Study notes**:
+  - Read each block as: one `compoundn x n` header followed by per-format/per-rounding expected lines.
+  - The dataset is highly symmetric over sign flips of `x` and `n`; use that symmetry to detect anomalies quickly.
+  - Key validation theme in this chunk is threshold behavior (underflow/overflow cutovers) and rounding-direction effects at representability limits.

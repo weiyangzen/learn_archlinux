@@ -1,0 +1,28 @@
+## CHUNK Notes — `sources/desktop/gnome-control-center/po/mr.po` (chunk `31c55dd244b6-00001-of-00002`)
+
+- **Purpose**: Marathi (`mr`) localization catalog for GNOME Control Center UI strings, covering many panels (Background, Color, Network, Power, Users, etc.) plus desktop metadata keywords.
+- **Important symbols/config**:
+  - PO header defines translation metadata and workflow fields: `Project-Id-Version`, `POT-Creation-Date (2014-09-21)`, `PO-Revision-Date`, `Last-Translator`, `Language: mr`.
+  - `Plural-Forms: nplurals=2; plural=(n!=1);` controls plural selection.
+  - Uses `msgctxt` to disambiguate same English text in different contexts (e.g., background style, signal strength, proxy method).
+  - Uses `#, c-format` entries with placeholders (`%s`, `%d`, `%i`) and translated markup-bearing strings (`<a href=...>`).
+  - Includes obsolete historical strings prefixed by `#~`.
+- **Dependencies**:
+  - GNU gettext toolchain (`msgid`/`msgstr`, plural blocks, context handling).
+  - GNOME Control Center source references (`#:`) to C files and generated `.ui.h`/`.desktop.in.in.h` strings.
+  - Runtime locale selection and panel loading in GNOME shell/control-center.
+- **Integration role**:
+  - Provides end-user Marathi text across nearly all Settings panels.
+  - Supports search discoverability via translated keyword lists in `.desktop` entries.
+  - Contributes to accessibility/security UX clarity (auth errors, password hints, network warnings).
+- **Risks observed in this chunk**:
+  - **Staleness risk**: header dates are from 2014; likely drift against modern strings/features.
+  - **Quality/consistency risk**: visible mistranslation/odd mapping in some entries (e.g., `Day` mapped to unrelated text, duplicate/awkward phrasing in multiple places).
+  - **Format safety risk**: many placeholder/markup strings; any placeholder mismatch can break runtime formatting.
+  - **Mnemonic risk**: underscore accelerators (`_`) may conflict or be missing in translated labels.
+  - **Chunk-boundary risk**: this chunk ends mid-content; final integrity cannot be judged yet.
+- **Study notes / next checks**:
+  - Validate full file after chunk 2: encoding completeness, unmatched quotes, and final entry closure.
+  - Run gettext validation (`msgfmt --check --check-format`) on the complete file.
+  - Audit high-impact strings first: auth dialogs, destructive confirmations, networking/security prompts, and date/time labels.
+  - Compare `#~` obsolete entries with current upstream to decide cleanup vs retention strategy.

@@ -1,0 +1,21 @@
+## CHUNK Notes — `sources/gaming/wine/nls/icudtl.dat` (bytes `9699328-9961472`)
+
+- **Purpose:** This chunk is part of ICU’s compiled data blob (`icudtl.dat`) and appears to hold **locale/currency display resources** (localized currency names, plurals, legacy currency names, and locale mappings).
+- **Important symbols/configuration observed:**
+  - Repeated ICU resource-bundle headers like `ResB`.
+  - Locale tables: `InstalledLocales`, `AliasLocales`.
+  - Many BCP-47/CLDR locale IDs (for example `en_*`, `es_*`, `zh_*`, `sr_*`, `ff_*`, etc.).
+  - Large multilingual currency name sets (UTF-16-like strings) including current and historical forms.
+  - Historical currency annotations with date ranges, e.g. patterns like `(1993–2006)`, `(2008–2018)`, etc.
+  - Special monetary units/codes appear (e.g., `XBC`, `XBD`, regional CFA variants).
+- **Dependencies:** This data is consumed by ICU runtime APIs (number/currency formatting, locale display names, resource lookup). It is data-only; behavior depends on the linked ICU implementation.
+- **Integration role in repo:** Under `wine/nls`, this likely supplies Wine’s internationalization layer with precompiled ICU locale/currency metadata for UI/text formatting consistency across many languages.
+- **Risks:**
+  - Binary blob is opaque and hard to review/diff manually.
+  - Corruption risk if edited as text; encoding-sensitive.
+  - Potential staleness risk for locale/currency naming/history if ICU snapshot is old.
+  - Size/perf footprint for packaging/loading.
+- **Study notes:**
+  - Treat as immutable generated/vendor artifact unless regenerating from ICU sources.
+  - For analysis, use ICU tooling (`icupkg`, `genrb` ecosystem) or structured extractors rather than raw text editing.
+  - If validating updates, compare ICU/CLDR version metadata and run locale/currency formatting regression checks.

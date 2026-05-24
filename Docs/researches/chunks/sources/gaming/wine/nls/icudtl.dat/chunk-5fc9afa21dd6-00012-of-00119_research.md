@@ -1,0 +1,7 @@
+### `sources/gaming/wine/nls/icudtl.dat` (chunk `2,883,584-3,145,728`)
+- **Purpose:** This chunk is part of a binary ICU data bundle (`icudtl.dat`), not source code. It stores locale/text-processing tables used at runtime (normalization, collation, segmentation, Unicode properties, etc.).
+- **Visible symbols/config clues:** The chunk is mostly non-text binary, but includes ICU/Unicode copyright text and marker-like strings such as `Dict`, which suggests embedded dictionary/table payloads (likely break-iterator/dictionary data).
+- **Dependencies:** The content depends on a matching ICU data format/version expected by the runtime loader. It is consumed by ICU-enabled components in Wine/NLS paths rather than compiled directly as code.
+- **Integration role:** This file is a third-party runtime asset under `nls/`; integration is via file presence/loading path, not function calls in this chunk. Behavior changes come from replacing the whole data file, not editing bytes manually.
+- **Risks:** Opaque binary (hard to review), version mismatch with ICU runtime, tampering/provenance risk, and poor diffability. Small byte edits can silently corrupt runtime text behavior.
+- **Study notes:** Treat as generated/vendor artifact. For deeper inspection, use ICU tooling (`icupkg -l`, `icuinfo`) plus `strings` and checksums to identify bundled resources and verify provenance/version compatibility.

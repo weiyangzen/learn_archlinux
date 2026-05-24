@@ -1,0 +1,40 @@
+# Folder Research: sources/gaming/wine/dlls/msftedit
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 3
+- Recursive files: 5
+- Direct child folders: 1
+
+## Direct Child Folders
+
+- `sources/gaming/wine/dlls/msftedit/tests`
+
+## Direct File Signals
+
+### `sources/gaming/wine/dlls/msftedit/Makefile.in`
+
+- Status: `OK`
+- Source group: `group-019072-36412f5f43ea`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/gaming/wine/dlls/msftedit/msftedit.spec`
+
+- Status: `OK`
+- Source group: `group-019072-36412f5f43ea`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/gaming/wine/dlls/msftedit/msftedit_main.c`
+
+- Status: `OK`
+- Source group: `group-019072-36412f5f43ea`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

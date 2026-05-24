@@ -1,0 +1,24 @@
+## CHUNK Research Notes — `movenet_single_pose_thunder_ptq.tflite` (bytes `2359296-2621440`)
+
+- **What this chunk is:** A mid-file binary slice of a TFLite FlatBuffer model; this region is non-text/high-entropy data and is most consistent with packed tensor buffers (weights/activations tables), not metadata.
+- **File-level purpose (from path + embedded strings):** Test model asset for Teflon Gallium target; likely a post-training-quantized MoveNet Thunder single-pose model.
+- **Confirmed container/signature facts:**
+  - FlatBuffer/TFLite marker present: `TFL3` at byte offset `4`.
+  - File size: `7,126,768` bytes (~6.8 MiB).
+  - Embedded signature/output strings: `serving_default`, `serving_default_input:0`, `output_0`.
+- **Important symbols/configuration visible in binary strings:**
+  - Multiple quantization op symbols: `tfl.quantize`, `tfl.quantize1..6`, `tfl.dequantize`, `tfl.dequantize1`.
+  - This strongly indicates quantization/dequantization boundaries are part of the graph.
+- **Dependencies:**
+  - Requires a TensorFlow Lite interpreter/runtime that can load `TFL3` FlatBuffer models.
+  - Requires operator resolver support for the quantize/dequantize ops present.
+- **Integration role in repo:**
+  - Data fixture used by `gallium/targets/teflon/tests/...` for runtime/operator-path validation and inference behavior checks on a real model artifact.
+- **Risks / maintenance concerns:**
+  - Opaque binary: diffs are not human-reviewable; corruption is hard to diagnose without tooling.
+  - Runtime/op compatibility risk if Teflon test runtime lacks required quantization ops or expected quantization behavior.
+  - Large binary fixture can increase repo/test I/O and CI artifact handling cost.
+- **Study notes (next useful inspection steps):**
+  - Use TFLite/FlatBuffer tooling (`flatc`, Netron, or `tflite_analyzer`) to extract full subgraph/tensor/op inventory.
+  - Track this file with checksum/version metadata to detect accidental drift.
+  - Because this chunk is tensor-data-heavy, structural understanding should come from parsing the full model header/subgraphs, not from raw byte inspection alone.

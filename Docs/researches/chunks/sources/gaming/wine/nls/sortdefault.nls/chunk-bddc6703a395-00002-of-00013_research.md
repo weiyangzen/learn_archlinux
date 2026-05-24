@@ -1,0 +1,21 @@
+## CHUNK: `sources/gaming/wine/nls/sortdefault.nls` (bytes `262144-524288`)
+
+- **Purpose**: This chunk is clearly **binary locale collation data**, not source code. It appears to encode character sort weights and mapping tables used for default Unicode sorting behavior.
+- **Important symbols/configuration observed**:
+  - No human-readable identifiers or structs are visible in this slice.
+  - Repeating byte-pattern blocks (for example recurring sequences like `03 06 02 02 ...`, repeated long table runs, and many fixed-size numeric entries) suggest multiple indexed tables and possibly duplicated sections for different sort modes/versions.
+  - Large monotonic value runs and repeated remap blocks indicate lookup-table driven logic rather than algorithmic code.
+- **Dependencies**:
+  - Depends on a runtime/parser in Wine’s NLS subsystem that knows this exact binary layout.
+  - Likely consumed by APIs implementing Windows collation semantics (for example sort-key generation / string compare paths), but this chunk alone does not expose callsites.
+- **Integration role**:
+  - Acts as a **data asset** for NLS behavior, likely a default/fallback sort dataset.
+  - Runtime correctness depends on strict byte-level compatibility (offsets, record widths, endian expectations).
+- **Risks**:
+  - Any byte corruption or offset shift can silently break sorting results.
+  - Hard to review manually; regressions may only show up as locale-specific compare/order bugs.
+  - If loader expectations and file version diverge, failures may be non-obvious (wrong sort order instead of hard crash).
+- **Study notes**:
+  - Treat as generated/binary authoritative data; avoid manual edits.
+  - To understand format, correlate with adjacent chunks and the loader/parser code in Wine NLS.
+  - Use binary tools (`xxd`, `hexdump`, scripted stride analysis) to infer record boundaries and repeated-table structure.

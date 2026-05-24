@@ -1,0 +1,26 @@
+### `sources/base-system/glibc/math/auto-libm-test-out-compoundn` (CHUNK 1/4)
+
+- **Purpose**: Auto-generated libm conformance/output baseline for `compoundn`, covering many `(x, n)` inputs, rounding modes, and floating-point formats. This chunk is expected-results data, not implementation code.
+- **What `compoundn` appears to represent (inferred from data)**: behavior matches `(1 + x)^n` for integer `n` (`n=0 -> 1`, `n=1 -> 1+x`, `n=-1 -> 1/(1+x)`), including hard boundary cases near `x=-1`, tiny values, and maxima.
+- **Key output grammar**:
+  - Case header: `compoundn <input-x> <input-n> [xfail:...]`
+  - Per-mode expected line: `= compoundn <rounding> <format> <x> <nLL> : <expected> : <status flags>`
+- **Important symbols/config tokens**:
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`
+  - FP formats/ABIs: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`
+  - Special constants/tokens: `min`, `min_subnorm`, `max`, `plus_infty`, signed zero (`-0x0p+0`)
+  - Status expectations: `inexact-ok`, `overflow`, `underflow`, `errno-erange`, `xfail:ibm128-libgcc`
+- **Dependencies implied**:
+  - glibc libm test harness/parser for this text format
+  - platform-specific floating ABI support (especially `long double` variants and `ibm128`)
+  - IEEE-754 rounding-mode control and exception/errno validation
+- **Integration role**: Serves as a golden-output oracle in math regression tests. Runtime test tools compare live `compoundn` results/flags against these lines per mode and type.
+- **Observed risk areas in this chunk**:
+  - **Platform divergence**: explicit `xfail:ibm128-libgcc` indicates known architecture/toolchain mismatch points.
+  - **Rounding-sensitive boundaries**: many adjacent hex cases differ by 1 ulp; fragile if parser/runner mishandles precision.
+  - **Exception semantics coupling**: correctness includes errno/overflow/underflow flags, not just numeric value.
+  - **Partial-view limitation**: chunk ends mid-record (`inexact-o`), so full-case continuity and later scenarios are outside this slice.
+- **Study notes**:
+  - Focus first on around-`-1` inputs and `n=-1`/`n=1` since they expose most ulp/exception behavior.
+  - Track differences between `binary128` and `ibm128` expectations; they frequently diverge in least-significant digits and xfail behavior.
+  - Treat this file as generated artifact; edits should usually happen in generator/test source, not by hand here.

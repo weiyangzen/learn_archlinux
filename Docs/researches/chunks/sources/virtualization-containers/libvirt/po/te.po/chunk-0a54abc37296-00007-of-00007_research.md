@@ -1,0 +1,21 @@
+### CHUNK Research Notes — [sources/virtualization-containers/libvirt/po/te.po](/home/sansha/Github/learn_archlinux/sources/virtualization-containers/libvirt/po/te.po)
+
+- **Purpose (this chunk):** Telugu localization catalog content for libvirt/virsh messages, heavily focused on virtualization error/reporting text. This tail chunk is dominated by **obsolete** (`#~`) and **fuzzy** entries, indicating translation history and pending/uncertain mappings rather than clean active strings.
+- **Important symbols/configuration:**
+  - `msgid` / `msgstr`: source English string and Telugu translation.
+  - `#~`: obsolete message (kept for translator reference, not normally active).
+  - `#, fuzzy`: translation marked uncertain.
+  - `#, c-format`: printf-style placeholders must match (`%s`, `%d`, `%1$s`, `%llu`, etc.).
+- **Subsystems visible in message set:** QEMU capability gating (`"...not supported by this QEMU binary"`), domain lifecycle, snapshot/checkpoint/migration, XML schema/attribute validation, CPU/NUMA topology, disk/network/device hotplug paths, TPM/smartcard/virtio options, DBus/dnsmasq/iptables, xen/libxenlight, VirtualBox driver, monitor/agent protocol parsing.
+- **Dependencies implied:**
+  - GNU gettext PO workflow (extraction, merge, compile to `.mo`).
+  - Runtime libvirt components that emit these msgids (qemu driver, network driver, storage, virsh CLI, remote/driver backends).
+  - External tools/services referenced in strings: `dnsmasq`, DBus, QEMU monitor/guest-agent, swtpm, slirp.
+- **Integration role:** Provides localized operator-facing diagnostics. Even when not executable logic, message quality affects troubleshooting and support. Obsolete/fuzzy entries show historical API/feature evolution across libvirt/QEMU.
+- **Risks:**
+  - Placeholder drift in translated `c-format` strings can break formatting at runtime.
+  - Fuzzy/obsolete accumulation may hide untranslated or outdated wording during maintenance.
+  - Inconsistent terminology across subsystems can confuse incident/debug workflows.
+- **Study notes:**
+  - This chunk is useful as a **feature/error taxonomy** of libvirt (especially capability checks and XML validation failures).
+  - For active coverage, compare against non-`#~` entries and run gettext validation (`msgfmt --check-format`) before relying on translation quality metrics.

@@ -1,0 +1,28 @@
+## `sources/desktop/qtbase/util/unicode/data/UnicodeData.txt` (chunk `ebfd9fb5c1ef-00005-of-00009`)
+
+- **Purpose**: This chunk is part of the canonical Unicode character property table (semicolon-delimited records). It defines per-code-point metadata used to build Unicode behavior in Qt (classification, case mapping, bidi, numeric parsing, normalization/canonical composition logic inputs).
+- **What this chunk covers**: Mostly SMP scripts from roughly `U+1084E` through `U+13141`, including many historic scripts (Imperial Aramaic, Palmyrene, Kharoshthi, Old Turkic, Old Hungarian, Sogdian, Brahmi-family scripts, Cuneiform, Egyptian Hieroglyphs, etc.), plus digits/numbers, punctuation, combining marks, and some newer script blocks (e.g., Garay, Sunuwar, Kawi, Cypro-Minoan).
+- **Important fields/symbols visible here**:
+  - `General_Category` (`Lo`, `Mn`, `Mc`, `Nd`, `No`, `Po`, `Lu`, `Ll`, etc.).
+  - `Canonical_Combining_Class` (notably `0`, `7`, `9`, `220`, `230` for combining behavior).
+  - `Bidi_Class` (`R`, `AL`, `L`, `AN`, `ON`, `NSM`) showing RTL/LTR and Arabic-number behavior.
+  - Numeric columns (decimal/digit/numeric values) for many script-specific digits/fractions.
+  - Decomposition mappings for some composites (multi-code-point sequences present in the decomposition field).
+  - Case mappings in later columns (clear in Old Hungarian / Garay / Warang Citi uppercase-lowercase pairs).
+- **Dependencies / consumers**:
+  - Unicode data generators/parsers in Qt tooling (`qtbase/util/unicode/...`).
+  - Downstream Qt runtime tables for `QChar` properties, case conversion, numeric value lookup, bidi classification, and normalization.
+- **Integration role**:
+  - Acts as source-of-truth input, not hand-authored business logic.
+  - This specific chunk is high-impact for non-Latin and historic-script correctness, especially RTL handling, combining mark ordering, and script-native digits/fractions.
+- **Risks**:
+  - Chunk boundary truncation: first/last lines can be partial (this chunk starts mid-entry), so parsing must occur on full file, not isolated chunk text.
+  - Misinterpreting empty fields in semicolon format can shift columns and corrupt properties.
+  - Decomposition and numeric fields include multi-token values/fractions; parsers must preserve exact tokenization.
+  - RTL/AL/AN misclassification would cause rendering/input issues for affected scripts.
+- **Study notes**:
+  - Useful checkpoints when auditing parser correctness:  
+    - case-paired scripts (`Lu`/`Ll`) with explicit mappings,  
+    - combining marks with nonzero CCC (`220/230/9`),  
+    - script-specific digit sets (`Nd`) vs numeral symbols (`No`/`Nl`),  
+    - bidi transitions across `R/AL/L/AN/ON/NSM` in adjacent blocks.

@@ -1,0 +1,28 @@
+### `sources/security/openssl/test/recipes/30-test_evp_data/evpkdf_ssh.txt` (chunk `00001/00002`)
+
+- **Purpose**: Test-vector dataset for OpenSSL EVP KDF tests of `SSHKDF`, sourced from “NIST CAVS 14.1” per header comment. It validates deterministic SSH key-derivation outputs across many parameter sets.
+- **Format/Symbols**:
+  - `KDF = SSHKDF`: selects the SSH KDF implementation in the EVP test harness.
+  - `Ctrl.digest = digest:<ALG>`: hash function selector (`SHA1`, `SHA224`, `SHA256`, and start of `SHA384` in this chunk).
+  - `Ctrl.hexkey`: shared secret `K` (hex-encoded, variable length).
+  - `Ctrl.hexxcghash`: exchange hash `H` (hex).
+  - `Ctrl.hexsession_id`: SSH session ID (hex; often equals `H`, sometimes different).
+  - `Ctrl.type = type:A..F`: SSH key-expansion label class (`A`..`F`) used by the KDF.
+  - `Output = ...`: expected derived bytes; output length varies by case.
+- **Dependencies**:
+  - OpenSSL EVP test parser/runner (`30-test_evp_data` recipe path).
+  - Provider KDF implementation exposing `SSHKDF`.
+  - Digest implementations for listed hashes.
+- **Integration Role**:
+  - Regression oracle for EVP/provider behavior.
+  - Confirms control parsing (`Ctrl.*`) and label-dependent derivation (`A`..`F`).
+  - Covers multiple digest families and diverse input/output sizes, helping detect cross-provider drift.
+- **Risks / Gaps (from this chunk view)**:
+  - Pure positive-vector file; no malformed/negative cases visible.
+  - Large repetitive hex blocks are edit-fragile (high typo risk).
+  - Comment says first test uses `md` alias, but visible entries use `Ctrl.digest`; possible stale comment or alias handled outside visible lines.
+  - Chunk ends mid-record (`Ctrl.hexsession_id = hexsession_id:a397...`), so this partial view is not self-complete.
+- **Study Notes**:
+  - This file is data, not algorithm logic; behavior is defined in KDF code + EVP test framework.
+  - `type:A..F` mapping aligns with SSH transport key-material expansion classes; verify exact mapping in implementation/tests consuming this file.
+  - When auditing failures, first check hex field widths/encodings and expected output length consistency per case.

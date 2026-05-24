@@ -1,0 +1,27 @@
+## `sources/graphics/mesa/src/compiler/spirv/spirv.core.grammar.json` (CHUNK 1/3)
+
+- **Purpose**: Machine-readable SPIR-V instruction grammar used as a source-of-truth table for opcode metadata (names, numeric opcodes, operands, capabilities, extensions, version gating).
+- **Key structure in this chunk**:
+  - Header metadata: `magic_number: 0x07230203`, `major_version: 1`, `minor_version: 6`, `revision: 7`, Khronos copyright/license.
+  - `instruction_printing_class`: category taxonomy (`Debug`, `Type-Declaration`, `Memory`, `Non-Uniform`, `Tensor`, `Graph`, `Reserved`, `@exclude`, etc.).
+  - `instructions[]` entries define fields like `opname`, `opcode`, `class`, `operands`, plus optional `capabilities`, `extensions`, `version`, `lastVersion`, `aliases`, `provisional`.
+  - Operand schema patterns are explicit (`IdResultType`, `IdResult`, `IdRef`, `Literal*`, pair kinds) with quantifiers (`?`, `*`) for optional/repeated operands.
+- **Coverage visible in this chunk**:
+  - Core SPIR-V ops from early opcodes (`OpNop`, `OpType*`, memory/control-flow/arithmetic/etc.) through many modern/extension/vendor ops.
+  - Includes KHR/EXT/NV/AMD/INTEL/QCOM/ARM/AMDX domains, plus `version: "None"` extension-defined instructions and `provisional: true` items.
+  - Includes compatibility/deprecation signals (`aliases`, `lastVersion`).
+- **Dependencies and assumptions**:
+  - Likely consumed by Mesa/SPIR-V codegen/decoder/validator table generators.
+  - Depends on shared operand/enumerant vocab (`IdScope`, `IdMemorySemantics`, `Decoration`, etc.) that is typically defined in companion grammar files (not shown in this chunk).
+- **Integration role**:
+  - Central data file for keeping parser/validator/disassembler behavior aligned with SPIR-V spec revisions and extension ecosystems.
+  - Enables feature gating by capability/extension/version instead of hardcoding rules per opcode.
+- **Risks / maintenance concerns**:
+  - Spec drift risk if locally edited; header explicitly warns modified files may diverge from Khronos normative registry.
+  - `version: "None"` and provisional instructions require careful policy in tooling (accept/reject depending on enabled extension set).
+  - Alias/deprecation handling (`aliases`, `lastVersion`) can cause subtle compatibility bugs if generators ignore those fields.
+  - Chunk is partial and truncated mid-entry (`OpSu...`), so this is not a complete grammar view.
+- **Study notes (next pass)**:
+  - Inspect remaining chunks for completion and validate JSON continuity at truncation boundary.
+  - Cross-check how Mesa ingests this file (generator scripts / parser tables) and whether all optional fields are honored.
+  - Verify handling of `@exclude` class and `Reserved` class in downstream emit/print/validate paths.

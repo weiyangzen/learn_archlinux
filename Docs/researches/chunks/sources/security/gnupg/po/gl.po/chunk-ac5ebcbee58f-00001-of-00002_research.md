@@ -1,0 +1,27 @@
+## `sources/security/gnupg/po/gl.po` (chunk 1/2)
+
+- **Purpose**: Galician (`gl`) gettext catalog for GnuPG user-facing text (CLI, agent, smartcard, keyserver, trust/TOFU, X.509, dirmngr, pinentry prompts, warnings, and errors).
+- **Key structures/symbols**:
+  - PO header metadata (`Project-Id-Version`, `PO-Revision-Date`, `Language`, charset UTF-8).
+  - Standard gettext entries: `msgid`/`msgstr`, `msgid_plural` + `msgstr[n]`, and `#, fuzzy` markers.
+  - Special translation control prefixes/tokens that must be preserved exactly, e.g. `|pinentry-label|`, `|pinentry-tt|`, `|audit-log-result|`, `@GPG@`, `@GPG_AGENT@`, `@EMAIL@`.
+  - Format placeholders and escaped sequences: `%s`, `%d`, `%u`, `%lu`, `%zu`, `%0A`, `%%`.
+- **Configuration/behavior implications**:
+  - Many entries are empty or fuzzy, indicating incomplete/stale localization coverage.
+  - Translator comments define strict UI behavior (accelerator underscores, button labels, pinentry formatting).
+  - Contains plural-sensitive strings; correctness depends on proper plural handling in the full file.
+- **Dependencies**:
+  - GNU gettext toolchain (`msgfmt`, PO parsing).
+  - GnuPG components consuming these strings (`gpg`, `gpg-agent`, `scdaemon`, `dirmngr`, `gpgsm`, related tools).
+  - Pinentry UI for interactive passphrase/PIN dialogs.
+- **Integration role**:
+  - Compiled into locale catalogs (`.gmo`) used at runtime when `LANG/LC_MESSAGES` selects Galician.
+  - Affects security-critical UX text (passphrase prompts, trust warnings, key deletion/revocation confirmations).
+- **Risks**:
+  - Placeholder/token mismatch can cause runtime formatting errors or broken prompts.
+  - Fuzzy/outdated translations can invert meaning in high-risk actions (delete/revoke/trust decisions).
+  - Untranslated strings degrade UX consistency and may increase operator error in security workflows.
+- **Study notes**:
+  - Treat this as a localization asset, not logic code; validation focus should be on token fidelity and semantic accuracy.
+  - High-priority review areas: destructive prompts, trust/cert validation messages, pinentry labels/tooltips, and plural forms.
+  - This chunk appears to be a partial file view; final QA should include whole-file checks (syntax, plural rules, and msgfmt validation).

@@ -1,0 +1,21 @@
+### `sources/desktop/qtbase/tests/manual/emojisequences/emoji-test.txt` (chunk `53b61f0d72f5-00002-of-00002`)
+
+- **Purpose:** Data-driven reference list of Unicode emoji sequences used by Qt’s manual `emojisequences` test; this chunk covers the latter half of the file (end of *Travel & Places*, full *Activities*, *Objects*, *Symbols*, *Flags*, then `#EOF`).
+- **Format/Symbols:** Each record follows `codepoints ; qualification-status # rendered-glyph name`, where qualification is mainly `fully-qualified` vs `non-fully-qualified`.
+- **Important configuration semantics:**  
+  - `FE0F` marks emoji-style presentation variation selector.  
+  - `200D` (ZWJ) composes multi-codepoint emoji (e.g., rainbow flag, pirate flag).  
+  - Regional indicator pairs (`1F1E6..1F1FF`) encode country flags.  
+  - Tag sequences (`E0067...E007F`) encode subdivision flags (England/Scotland/Wales).  
+  - Group/subgroup headers and per-group subtotals are metadata that test tooling may rely on for categorization/coverage counts.
+- **Dependencies:** Unicode emoji data model and naming conventions; renderer/font support for variation selectors, ZWJ composition, regional indicators, and tag-based flags.
+- **Integration role:** Serves as canonical input corpus for manual verification of emoji shaping/rendering behavior in Qt text stack, especially qualification handling and complex sequences.
+- **Risks:**  
+  - Unicode version drift can make this dataset stale versus current emoji standards.  
+  - Incorrect handling of `FE0F` or `ZWJ` yields fallback glyphs or broken clusters.  
+  - Flag/tag sequences are easy to regress in shaping engines and fonts.  
+  - Locale/political naming in comments is informational only but can age.
+- **Study notes:**  
+  - This chunk starts mid-entry (`globe showing Europe-Africa` line tail), confirming it is a partial view.  
+  - Subtotals present here: Travel & Places `249`, Activities `87`, Objects `227`, Symbols `286`, Flags `271` (all also repeated as “w/o modifiers”).  
+  - Useful parser rule of thumb: treat comment labels as non-authoritative display text; codepoint sequences are the source of truth.

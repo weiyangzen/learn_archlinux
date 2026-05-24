@@ -1,0 +1,9 @@
+### `sources/gaming/wine/po/it.po` (CHUNK `00003-of-00003`)
+
+- **Purpose:** Italian localization catalog for Wine program resources (`*.rc`) across many built-in tools (e.g., `winecfg`, `winefile`, `wordpad`, `xcopy`, `wmic`, `winedbg`, `winemine`).
+- **Important symbols/configuration:** Uses GNU gettext PO primitives (`msgid`, `msgstr`, `msgctxt`, `#, fuzzy`, source refs like `#: programs/...rc:line`). This chunk contains many UI/menu strings, help text blocks, runtime error messages, and accelerator-marked labels (`&File`, `\tCtrl+N`, etc.).
+- **Formatting-sensitive content:** Contains positional/typed placeholders (`%s`, `%1`, `%1!d!`, `%2`, `%3!d!`), escaped newlines/tabs, and context-qualified keys (`msgctxt "Drive letter"`, accelerator contexts). These must stay structurally identical to source English strings.
+- **Dependencies:** Tied to Wine resource scripts under `programs/*/*.rc`; consumed by localization tooling (gettext/msgfmt pipeline) and Wine UI/message rendering at runtime.
+- **Integration role:** Provides locale text for command-line help, dialog labels, warnings, and menu accelerators; directly affects UX correctness for Italian users across many Wine subprograms.
+- **Risks observed in this chunk:** Multiple `msgstr ""` untranslated entries; many `#, fuzzy` entries suggest stale or uncertain translations; potential drift where upstream `msgid` changed (e.g., punctuation/wording/options such as `xcopy` help adding `/K`) while Italian text may lag; accelerator collisions or placeholder mismatches could cause broken shortcuts or malformed output.
+- **Study notes:** Prioritize QA on fuzzy/untranslated lines, verify placeholder parity and accelerator uniqueness, and re-check long technical help blocks (`xcopy`, `uninstaller`, `winecfg`) where minor upstream edits frequently desync translations.

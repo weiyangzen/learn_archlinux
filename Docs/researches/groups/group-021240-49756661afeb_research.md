@@ -1,0 +1,44 @@
+## `045.tflite`
+- **Purpose**: Large TFLite fixture model (~223 KB) for `teflon` target tests under EfficientDet; appears to contain a substantive graph slice including EfficientNet-Lite backbone ops plus detection postprocess.
+- **Important symbols/configuration observed**:
+  - FlatBuffer/TFLite magic: `TFL3`
+  - Converter marker: `MLIR Converted.`
+  - Layer-name strings:  
+    `efficientnet-lite0/blocks_12/...`, `blocks_14/conv2d_1/Conv2D`, `Relu6_1`, `depthwise_conv2d/depthwise`, `FusedBatchNormV3`
+  - Custom postprocess op symbol: `TFLite_Detection_PostProcess`
+- **Dependencies**:
+  - TFLite FlatBuffer interpreter/runtime.
+  - Custom-op registration support for `TFLite_Detection_PostProcess`.
+  - Toolchain provenance suggests MLIR-based TFLite export path.
+- **Integration role**:
+  - Acts as a realistic binary test asset for GPU/driver-side model handling in Mesa Gallium `teflon` tests.
+  - Exercises conv/depthwise/batchnorm/relu patterns and detection postprocess hookup.
+- **Risks**:
+  - Binary fixture opacity: hard to review semantic changes in diffs without specialized tooling.
+  - Runtime fragility if custom op registration/config mismatches test harness.
+  - Potential silent drift if model bytes change without metadata/checksums.
+- **Study notes**:
+  - Best next inspection is FlatBuffer schema-level decode (`flatc` + TFLite schema) or Netron.
+  - Track fixture integrity via hash in test docs/CI to detect accidental mutation.
+  - If debugging failures, confirm operator list and custom-op options first.
+
+## `046.tflite`
+- **Purpose**: Very small TFLite fixture (~1.3 KB), likely a minimal/trimmed graph fragment companion to nearby EfficientDet fixtures.
+- **Important symbols/configuration observed**:
+  - `TFL3`, `MLIR Converted.`
+  - Embedded names include:
+    - `efficientnet-lite0/blocks_12/Add`
+    - `.../FusedBatchNormV3`
+    - `.../Conv2D`
+    - `TFLite_Detection_PostProcess`
+- **Dependencies**:
+  - Same core TFLite runtime expectations as `045`, including custom postprocess op support.
+- **Integration role**:
+  - Likely a lightweight regression/input fixture to validate parsing/operator wiring paths with minimal payload size.
+  - Useful for fast-path tests and edge-case coverage around tiny FlatBuffer assets.
+- **Risks**:
+  - Because it is tiny, it may not represent full execution characteristics of larger EfficientDet models.
+  - If assumed to be full-model-equivalent in tests, coverage gaps can appear.
+- **Study notes**:
+  - Compare operator/subgraph counts against `045` via schema decode to clarify intended test scope.
+  - Keep clear naming/docs in test harness so this is used for structural checks, not performance fidelity.

@@ -1,0 +1,21 @@
+## CHUNK Notes: `sources/desktop/kscreen/hdrcalibrator/graz.avif` (bytes `1310720-1463302`)
+
+- **Purpose (inferred):** This is a binary **AVIF image asset** used by `kscreen/hdrcalibrator`, likely as a calibration/reference image in the HDR calibration flow.
+- **What this chunk contains:** The provided range is opaque compressed binary payload (tail chunk of the file). It does not expose readable source-level logic or stable identifiers in plain text.
+- **Important symbols/configuration:**  
+  - No code symbols, constants, or config keys are visible in this chunk.  
+  - Any HDR-relevant metadata (color primaries, transfer characteristics, mastering info, ICC/CICP) cannot be confirmed from this raw excerpt alone.
+- **Dependencies:**  
+  - Runtime/tooling must support AVIF decoding (typically `libavif`/image stack support in Qt/KDE pipeline).
+  - Build/package/runtime environments without AVIF support may fail to display/load this asset.
+- **Integration role:**  
+  - Non-code resource dependency for HDR calibrator UX/tests/reference rendering.
+  - Likely loaded by path; filename stability matters for resource lookup.
+- **Risks:**  
+  - Asset corruption/truncation is hard to detect in text diffs.  
+  - Decoder compatibility/performance differences across platforms.  
+  - If HDR metadata is required but missing/incorrect, calibration visuals may be misleading.
+- **Study notes / next verification steps:**  
+  - Inspect container/metadata with `exiftool`, `mediainfo`, `avifdec --info`, or `ffprobe`.  
+  - Verify dimensions, bit depth, color profile, transfer function, and HDR metadata explicitly.  
+  - Confirm where this file is referenced in code/resource manifests and add checksum/integrity checks if missing.

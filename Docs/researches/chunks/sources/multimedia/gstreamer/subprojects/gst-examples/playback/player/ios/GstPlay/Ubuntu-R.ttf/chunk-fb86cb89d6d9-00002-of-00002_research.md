@@ -1,0 +1,22 @@
+### `sources/multimedia/gstreamer/subprojects/gst-examples/playback/player/ios/GstPlay/Ubuntu-R.ttf` (chunk `262144-353824`)
+
+- **Purpose (from chunk evidence)**: Binary TrueType/OpenType font asset used by the iOS `GstPlay` example UI. This chunk is deep in the file and contains font layout/signing metadata, not app source code.
+- **Important symbols/config observed**:
+  - OpenType feature tags appear in clear text: `case`, `dnom`, `frac`, `liga`, `locl`, `numr`, `ordn`, `pnum`, `salt`, `sinf`, `ss01`, `subs`, `sups`, `tnum`.
+  - Script/language coverage markers appear: `cyrl`, `grek`, `latn`, plus language tags such as `BGR`, `MKD`, `SRB`, `AZE`, `MOL`, `ROM`, `TRK`.
+  - Large glyph/range/index tables are present (dense numeric mapping blocks), consistent with `cmap`/layout lookup data.
+  - Embedded certificate/signature material is present (readable CA/subject strings including GoDaddy/Starfield and Dalton Maag), consistent with an OpenType `DSIG`/PKCS#7-style signature block.
+- **Dependencies**:
+  - Consumed by iOS/CoreText/font renderer at runtime.
+  - Build/runtime dependency is asset packaging only (no compile-time code dependency in this chunk).
+- **Integration role**:
+  - Provides typography and shaping behavior for the playback example app.
+  - Likely bundled in app resources and loaded by UI text rendering paths.
+- **Risks**:
+  - Binary asset drift/corruption is hard to review in diffs.
+  - Signature/certificate blobs may age; if any validation tooling checks them, expired chains could cause warnings.
+  - Licensing/compliance risk if redistributed without matching font license terms.
+  - File size impact on app bundle.
+- **Study notes**:
+  - Treat this as data, not logic: research should map where/how the app loads this font rather than trying to “read” all bytes.
+  - If deeper inspection is needed, use `ttx`/`otfinfo`/`fonttools` to dump named tables (`GSUB`, `GPOS`, `cmap`, `name`, `OS/2`, `DSIG`) and verify feature/script coverage.

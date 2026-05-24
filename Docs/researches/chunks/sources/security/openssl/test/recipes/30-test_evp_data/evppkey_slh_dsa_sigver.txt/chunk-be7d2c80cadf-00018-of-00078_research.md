@@ -1,0 +1,32 @@
+## CHUNK — `sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt` (partial)
+
+- **Purpose:** Data-driven EVP_PKEY verification tests for SLH-DSA (SHAKE-192f), with this chunk focused on **negative verification cases** (`Result = VERIFY_ERROR`) using intentionally modified signatures.
+- **What appears in this chunk:**
+  - Very large hex blobs for `Input` and `Output` (test message/signature material).
+  - `PublicKeyRaw` aliases like `SLH_DSA_SHAKE_192f_121/122/123`.
+  - Verification operation lines: `Verify-Message-Public = SLH-DSA-SHAKE-192f:<key-id>`.
+  - Control parameters:
+    - `Ctrl = hextest-entropy:<hex>`
+    - `Ctrl = message-encoding:1`
+    - `Ctrl = hexcontext-string:<hex>`
+  - `FIPSversion = >=3.5.0` gating.
+  - Mutation labels in comments (e.g., `# modified signature - SIGFORS`, `# modified signature - R`), indicating which signature component was tampered.
+- **Important symbols/configuration role:**
+  - `FIPSversion` restricts these vectors to newer FIPS-capable builds.
+  - `Ctrl` lines configure signing/verification context inputs (entropy/context/message encoding) and are part of reproducibility/coverage.
+  - `Result = VERIFY_ERROR` is the expected oracle for rejection behavior.
+- **Dependencies:**
+  - OpenSSL `evp_test`-style parser/executor.
+  - SLH-DSA implementation and parameter set support (`SLH-DSA-SHAKE-192f`) in loaded providers.
+  - FIPS provider/version behavior for gated cases.
+- **Integration role in test suite:**
+  - Strengthens robustness checks by ensuring malformed/bit-flipped signatures are rejected across multiple keys and modified fields.
+  - Contributes to recipe-level regression coverage under `30-test_evp_data`.
+- **Risks / maintenance concerns:**
+  - Extremely large inline vectors are hard to audit manually and easy to corrupt with whitespace/line-wrap mistakes.
+  - Parser fragility: minor formatting errors can invalidate whole records.
+  - Version gating can silently reduce exercised coverage on older or non-FIPS configs.
+- **Study notes / follow-up:**
+  - Confirm record boundaries and exact `Input`/`Output` semantics against other parts of the same file (positive cases likely nearby).
+  - Build a mutation coverage map from comment tags (`SIGFORS`, `R`, etc.) to ensure all major SLH-DSA signature components are exercised.
+  - Verify whether `message-encoding:1` and `hexcontext-string` are consistently paired across all negative vectors.

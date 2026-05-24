@@ -1,0 +1,26 @@
+## `sources/base-system/systemd/hwdb.d/ma-large.txt` (chunk `e6173c2fbf63-00014-of-00025`)
+
+- **Purpose**: This chunk is part of a large MAC/OUI vendor registry dataset (IEEE-style assignments) used as source data for hardware database lookups.
+- **Important symbols / structure**:
+  - Repeating record pattern: `XX-XX-XX (hex)` and `XXXXXX (base 16)`, followed by organization name and postal lines.
+  - Includes special labels like `Private` and `IEEE Registration Authority`.
+  - Contains both legacy and modern assignments (old OUIs like `00-00-05 Xerox` and newer prefixes like Apple/Huawei/Xiaomi/Espressif/Silicon Labs).
+- **Configuration/data characteristics**:
+  - Plain text, line-oriented, but each logical record is multi-line.
+  - Country/address metadata is embedded and inconsistent in formatting (spacing, casing, punctuation, some non-ASCII characters).
+  - Multiple OUIs map to the same vendor; same vendor appears many times across decades.
+- **Dependencies**:
+  - Depends on downstream parser/generator logic that can detect record starts and join continuation lines.
+  - Depends on systemd hwdb update/build workflow that ingests this source into runtime lookup artifacts.
+- **Integration role**:
+  - Serves as authoritative-ish raw input layer for mapping MAC prefixes to vendor names in system inventory/udev-facing metadata paths.
+- **Risks**:
+  - **Parsing fragility**: chunk starts/ends mid-record (`ctrum...`, trailing truncated `Zh`), so consumers must parse full file, not chunked text.
+  - **Data quality noise**: typos (`corperation`, odd country codes), stale company names, inconsistent geography fields.
+  - **Ambiguity**: duplicate/renamed entities and `Private` entries reduce lookup precision.
+  - **Encoding issues**: occasional accented/special characters may break strict ASCII-only tooling.
+- **Study notes**:
+  - Use regex anchored on `^[0-9A-F]{2}-[0-9A-F]{2}-[0-9A-F]{2}\s+\(hex\)` as record boundary.
+  - Treat `base 16` line as canonical key confirmation.
+  - Preserve raw text for traceability; normalize only in derived artifacts.
+  - Validate parser against malformed/partial entries and repeated-vendor scenarios.

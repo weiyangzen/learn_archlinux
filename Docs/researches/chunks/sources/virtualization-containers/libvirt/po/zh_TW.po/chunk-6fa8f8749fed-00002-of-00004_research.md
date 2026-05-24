@@ -1,0 +1,23 @@
+## FILE: `sources/virtualization-containers/libvirt/po/zh_TW.po` (CHUNK `chunk-6fa8f8749fed-00002-of-00004`)
+
+- **Purpose**: Traditional Chinese gettext catalog segment for libvirt/virsh/libvirtd messages. This chunk is a mid-file alphabetical slice (roughly `No...` through `domain...`) containing error text, command help text, and status strings.
+- **Important symbols/configuration**:
+  - `msgid` = source English key, `msgstr` = zh_TW translation.
+  - Format markers like `#, c-format` and `#, sh-format` indicate positional/typed placeholders (`%1$s`, `%1$d`, etc.) that must be preserved exactly.
+  - `#, fuzzy` marks uncertain/outdated translations requiring review.
+  - Many entries still have empty `msgstr ""`, indicating untranslated strings in this slice.
+- **Dependency surface**:
+  - Depends on gettext PO tooling and libvirt i18n build pipeline.
+  - Strings reference many subsystems: QEMU, Xen, storage pools/volumes, network, node devices, migration, TLS/certs, ACL/authorization, cgroups, snapshots/checkpoints.
+- **Integration role**:
+  - Supplies localized runtime output across daemon logs, API errors, and virsh CLI help.
+  - Serves as a cross-component UX layer: same PO file unifies terminology for virtualization operations and failure modes.
+- **Risks**:
+  - Placeholder mismatch risk in formatted strings can break runtime formatting or produce wrong diagnostics.
+  - Large number of untranslated/fuzzy entries causes mixed-language UX and weaker operability.
+  - Security/ops-critical messages (TLS, auth, permissions, migration safety) need precise translation; ambiguity can mislead incident handling.
+  - Consistency risk: repeated terms (domain/pool/device/state verbs) may diverge if fuzzy entries are accepted without glossary control.
+- **Study notes**:
+  - Prioritize review by severity domain: auth/TLS/authorization, destructive ops (`destroy`, `undefine`, `delete`), migration/snapshot recovery.
+  - Verify all `%n$` placeholders and plural-sensitive messages before translation completion.
+  - Build a terminology pass for recurring nouns/verbs (`domain`, `pool`, `volume`, `node device`, `suspend/resume`, `managed save`) to reduce drift across adjacent chunks.

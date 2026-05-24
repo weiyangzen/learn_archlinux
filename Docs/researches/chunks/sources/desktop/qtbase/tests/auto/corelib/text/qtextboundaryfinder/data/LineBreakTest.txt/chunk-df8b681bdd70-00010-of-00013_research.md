@@ -1,0 +1,25 @@
+## `sources/desktop/qtbase/tests/auto/corelib/text/qtextboundaryfinder/data/LineBreakTest.txt` (chunk `chunk-df8b681bdd70-00010-of-00013`)
+
+- **Purpose**: Generated conformance data for Unicode line-breaking behavior, used by Qt’s `QTextBoundaryFinder` tests to verify exact break/no-break decisions.
+- **Key syntax and symbols**:
+  - `×` = no line break at that boundary.
+  - `÷` = line break opportunity at that boundary.
+  - Code points are hex (`0E01`, `FEFF`, `1F8FF`, etc.).
+  - Trailing comments encode Unicode names, line-break classes (`SP`, `SY`, `WJ`, `VF`, `VI`, `SA`, `RI`, `EB`, etc.), and rule/index tags like `[7.01]`, `[18.0]`, `[999.0]`.
+- **What this chunk specifically stresses**:
+  - Repeated matrix-style combinations for leading classes including Thai `SA`, `SP`, `SY`, `VF`, `VI`, `WJ`, and unassigned/ext-pict buckets (`XX_ExtPictUnassigned`).
+  - Rule-precedence checks with inserted combining mark `0308` and optional `0020` space, to ensure combining/space handling does not override higher-priority break rules incorrectly.
+  - Coverage across punctuation, brackets, quotes, controls (`CR/LF/NL/BK`), Hangul classes, Hebrew classes, emoji-related classes, and reserved code points.
+- **Dependencies**:
+  - Unicode UAX #14 line break class assignments and rule ordering.
+  - Qt’s test parser for this canonical `LineBreakTest.txt` format.
+  - Unicode version alignment between test data and Qt’s internal break-property tables.
+- **Integration role**:
+  - Acts as authoritative regression input for `qtbase` auto tests under `corelib/text/qtextboundaryfinder`; failures here usually indicate boundary algorithm/property-table regressions, not app-level code issues.
+- **Risks / maintenance concerns**:
+  - **Unicode-version drift** can produce mass failures when properties/rules evolve.
+  - **Parser fragility**: this file is huge and structurally strict; minor format corruption breaks broad test coverage.
+  - **Interpretation risk**: numeric tags (for example `999.0`) appear generator-specific and should not be treated as standalone Unicode rule numbers without generator context.
+- **Study notes**:
+  - Treat this as generated truth data; debug by class/rule pattern, not by isolated lines.
+  - The repeated “base + `0308` + optional space + target” motifs are intentional to catch precedence edge cases around LB9/LB18-style behavior.

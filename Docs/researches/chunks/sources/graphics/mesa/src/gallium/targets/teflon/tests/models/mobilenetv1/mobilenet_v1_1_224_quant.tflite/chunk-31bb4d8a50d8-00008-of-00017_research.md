@@ -1,0 +1,13 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobilenetv1/mobilenet_v1_1_224_quant.tflite` (chunk `1835008-2097152`)
+- **Purpose (from path/context):** Binary TensorFlow Lite model artifact (`mobilenet_v1_1_224_quant`) used by Gallium `teflon` target tests.
+- **What this chunk contains:** This slice is overwhelmingly non-text binary payload with high-entropy/repetitive byte patterns and no readable FlatBuffer field names or operator strings. It likely sits in tensor buffer/data-heavy tail region rather than metadata/header.
+- **Important symbols/config visible here:** None reliably extractable from this chunk alone. No stable ASCII identifiers, op names, tensor names, or schema keys are visible in this range.
+- **Dependencies:** Consumed by test code/tools that can deserialize `.tflite` FlatBuffers (TensorFlow Lite-compatible loader/runtime in Mesa test flow). Not human-edited source.
+- **Integration role:** Acts as a fixed test input/model fixture for inference/validation in teflon test coverage.
+- **Risks:**
+  - Opaque binary changes are hard to review in diffs.
+  - Possible silent corruption/truncation risk when moved/edited (this chunk reaches the file end boundary shown at `2097152`).
+  - Provenance/licensing/version drift cannot be validated from this chunk alone.
+- **Study notes:**
+  - Inspect full file with TFLite tooling (`flatc` + TFLite schema, Netron, or TensorFlow Lite metadata dump) to recover operators, tensor shapes, quantization params, and IO signatures.
+  - Pair with earlier chunks (header/table regions) for meaningful symbol/config extraction.

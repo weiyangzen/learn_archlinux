@@ -1,0 +1,17 @@
+## `sources/virtualization-containers/qemu/pc-bios/edk2-i386-code.fd.bz2` (chunk `524288-786432`)
+- **Purpose**: This chunk is a mid-file slice of a compressed firmware blob (`.fd.bz2`) used by QEMU’s `pc-bios` assets. Based on path/name, it represents IA-32 EDK2 UEFI firmware **code** content, not source code.
+- **Observed symbols/configuration**: No readable symbols, strings, or structured constants are visible in this chunk; byte pattern is high-entropy binary data consistent with compressed firmware payload. No direct config keys can be extracted from this partial view.
+- **Dependencies**:
+  - QEMU firmware loading path (`pc-bios` assets at runtime/install time).
+  - EDK2-produced firmware image content (upstream artifact dependency).
+  - bzip2-compressed storage format (`.bz2`) for packaging/distribution.
+- **Integration role**: Acts as a bundled binary asset in the virtualization stack, enabling UEFI boot support for x86/i386 guests when selected by QEMU/libvirt workflows.
+- **Risks**:
+  - **Auditability gap**: opaque binary; code review and semantic diffing are difficult from chunk/raw bytes.
+  - **Supply-chain/provenance risk**: correctness and trust rely on upstream artifact provenance and update discipline.
+  - **Patch lag risk**: firmware security fixes are easy to miss if blob refresh process is not tracked.
+  - **Corruption sensitivity**: any byte damage in compressed blob can break decompression or runtime firmware behavior.
+- **Study notes**:
+  - Treat this as **artifact-level** evidence, not analyzable logic.
+  - Next step for meaningful reverse/verification: decompress full file, then inspect with `file`, `strings`, `uefitool`/`binwalk`, and compare hashes/version metadata against known EDK2/QEMU release artifacts.
+  - Also inspect sibling firmware files (for example vars/template counterparts) to understand full pflash pairing behavior in deployment.

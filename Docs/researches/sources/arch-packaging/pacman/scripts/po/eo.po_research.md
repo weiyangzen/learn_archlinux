@@ -1,39 +1,67 @@
 # Research: sources/arch-packaging/pacman/scripts/po/eo.po
 
-## Purpose
-Esperanto (`Language: eo`) gettext catalog for pacman script-layer UX strings (makepkg, pacman-key, repo-add, pacman-db-upgrade, and libmakepkg helpers). It localizes CLI status, warnings, and errors emitted by shell scripts.
+Source group: `group-000543-bfa848be3b4a`
 
-## Important Symbols / Config
-- File type: GNU gettext `.po`, UTF-8 text.
-- Header metadata:
-  - `Project-Id-Version: Arch Linux Pacman package manager`
-  - `POT-Creation-Date: 2025-11-01 20:25+1000`
-  - `Language-Team: Esperanto (.../language/eo/)`
-  - `Plural-Forms: nplurals=2; plural=(n != 1);`
-- Uses translator flags like `#, sh-printf-format` heavily (format-string safety relevance).
-- Entry structure includes `msgid`, `msgstr`, and plural sections (`msgid_plural`, `msgstr[0..]`).
+This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
 
-## Dependencies
-- Runtime dependency is GNU gettext loading locale catalogs for pacman scripts.
-- Semantic dependency on source strings extracted from script templates such as:
-  - `scripts/makepkg.sh.in` (largest reference set)
-  - `scripts/pacman-key.sh.in`
-  - `scripts/repo-add.sh.in`
-  - `scripts/libmakepkg/...`
+## `sources/arch-packaging/pacman/scripts/po/eo.po`
 
-## Integration Role
-- Acts as localization data, not executable logic.
-- Maintains message parity with the POT/template set generated from script sources.
-- Integrated via locale selection when users run pacman-related scripts under Esperanto locale.
+- **Purpose**: Esperanto localization catalog for pacman shell scripts (`makepkg.sh.in`, `pacman-key.sh.in`, `repo-add.sh.in`, `pacman-db-upgrade.sh.in`, and `libmakepkg/*`).
+- **Important symbols/config**:
+  - Standard PO headers plus `Language: eo`.
+  - `Plural-Forms: nplurals=2; plural=(n != 1);` (must match all pluralized entries).
+  - Extensive `#, sh-printf-format` markers: `%s/%i` placeholders must stay structurally identical.
+- **Dependencies**:
+  - Gettext PO/MO workflow (`msgid` source from script templates).
+  - Upstream script message keys and line references.
+  - Transifex-based translation maintenance metadata in header.
+- **Integration role**:
+  - Provides runtime/user-facing text for script diagnostics, help text, dependency checks, signing, VCS/source retrieval, linting, and packaging stages.
+- **Risks**:
+  - Multiple untranslated entries (`msgstr ""`) indicate partial coverage.
+  - Some wording/typo drift (example: `pkgvr` vs `pkgver`) can reduce clarity.
+  - Any placeholder mismatch would break formatted output at runtime.
+- **Study notes**:
+  - Compare against current POT and run `msgfmt -c` to validate format/plurals.
+  - Prioritize untranslated security/verification messages and option help strings first.
 
-## Risks
-- Coverage lag: statistics show notable untranslated content (`321 translated`, `56 untranslated` from `msgfmt --statistics`; parsed untranslated set is also materially non-zero).
-- Stale metadata risk: header `PO-Revision-Date` is old relative to `POT-Creation-Date`.
-- Format-string risk if `%` placeholders diverge from `msgid` in translated entries marked `sh-printf-format`.
-- Inconsistency risk in terminology across newer makepkg/repo-add options that remain untranslated.
+## `sources/arch-packaging/pacman/scripts/po/es.po`
 
-## Study Notes
-- Size/shape: 63,278 bytes, 1,932 lines.
-- No fuzzy entries detected in this snapshot.
-- High concentration of messages belongs to packaging workflows (`makepkg`, keyring operations, repository DB manipulation).
-- Representative untranslated areas include newer operational/help text (e.g., in-use pacman lock messaging and some option help lines), indicating update backlog rather than structural defects.
+- **Purpose**: Main Spanish localization for pacman scripts (same script families as above).
+- **Important symbols/config**:
+  - `Language: es`.
+  - `Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;`.
+  - Rich plural coverage (`msgid_plural` + 3 forms) and many `sh-printf-format` entries.
+- **Dependencies**:
+  - Gettext parsing/format checks.
+  - Script-side stable msgids and placeholder contracts.
+  - Ongoing translator updates (header shows recent maintainer activity through 2025).
+- **Integration role**:
+  - High-coverage locale likely used as a mature reference for script UX wording and option/help consistency.
+- **Risks**:
+  - A few empty/untranslated entries still present, but coverage is generally high.
+  - Formatting consistency risks remain around spacing/alignment in CLI help text.
+- **Study notes**:
+  - Treat this as baseline quality when reviewing other Spanish variants.
+  - Validate with `msgfmt -c` and diff against `es_419.po` for divergence triage.
+
+## `sources/arch-packaging/pacman/scripts/po/es_419.po`
+
+- **Purpose**: Latin American Spanish variant (`es_419`) for pacman scripts.
+- **Important symbols/config**:
+  - `Language: es_419`.
+  - Same 3-form plural rule as `es.po`.
+  - Uses many Unicode ellipses (`…`) and variant terminology (`llavero`, etc.).
+- **Dependencies**:
+  - Same gettext/tooling and upstream msgid contracts.
+  - Likely branched historically from `es.po` then independently edited.
+- **Integration role**:
+  - Regionalized Spanish output for packaging/key/repo workflows.
+- **Risks**:
+  - Noticeably more untranslated strings (`msgstr ""`) than `es.po`.
+  - Apparently incorrect semantic translations in some entries (example: armored-signature error text mapped to unrelated package-removal meaning).
+  - Inconsistent option/help formatting and occasional spacing anomalies can hurt CLI readability.
+- **Study notes**:
+  - High-priority cleanup file: fill empty entries, fix mistranslations, then normalize with `es.po` where regional wording is not needed.
+  - Run strict format checks (`msgfmt -c`) after edits to catch placeholder/plural regressions.
+

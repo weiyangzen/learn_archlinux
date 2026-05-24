@@ -1,0 +1,24 @@
+## Chunk Notes: `sources/virtualization-containers/libvirt/po/nb.po` (chunk 2/4)
+
+- **Purpose**: This chunk is part of libvirt’s Norwegian Bokmål gettext catalog. It maps English `msgid` runtime/user-facing text to `msgstr` translations for CLI output, error handling, and help text across libvirt tools and drivers.
+- **Scope in this chunk**: Heavy concentration of operational/error strings from `Only...` through `event ...`, covering domain lifecycle, migration, storage pools/volumes, network, device hotplug, auth/TLS/SASL/polkit, QEMU capability checks, and command usage/help.
+- **Important symbols/config patterns**:
+  - `#, c-format` and positional placeholders like `%1$s`, `%2$d`, `%1$llu` indicate strict format-argument ordering requirements.
+  - `#, sh-format` entries use shell-style variables like `$name`, `$uri`.
+  - Many entries are `msgstr ""` (not translated yet), while some are `#, fuzzy` (tentative/outdated translations).
+  - Multiline help/usage text appears with embedded `\n`, requiring preserved line structure.
+- **Dependencies**:
+  - GNU gettext PO processing (`msgid`/`msgstr`, format flags).
+  - Runtime callers across libvirt components (virsh, virt-admin, drivers like QEMU/Xen/VZ/VirtualBox paths inferred by message content).
+- **Integration role**:
+  - Acts as localization data consumed at runtime when locale is `nb`.
+  - Provides operator-facing diagnostics and command help; quality directly affects usability and troubleshooting accuracy.
+- **Risks**:
+  - Placeholder mismatch in translated strings can cause formatting errors or misleading output.
+  - Untranslated/fuzzy strings lead to mixed-language UX and inconsistent operator experience.
+  - Security/authorization/TLS guidance text must remain semantically exact; mistranslation could mislead incident handling.
+  - Partial-chunk review means message grouping/context is visible, but not full-file metadata/history.
+- **Study notes**:
+  - Prioritize auditing `c-format`/`sh-format` entries for placeholder parity before language polishing.
+  - Treat high-impact domains first: auth/TLS, migration, storage integrity, and destructive operations.
+  - Track recurring message families (`Unable to...`, `Unsupported...`, `cannot...`) to enforce consistent terminology in Norwegian.

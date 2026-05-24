@@ -1,0 +1,59 @@
+# Research: sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/LICENSE.txt
+
+Source group: `group-032989-66c7a2457443`
+
+This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/CHANGELOG.md`
+- **Purpose**: Release history for `aws-sdk-go-v2/internal/configsources`; mainly dependency cadence and compatibility signals.
+- **Important symbols/configuration**: Not code symbols, but version milestones:
+  - `v1.4.23` (2026-04-29): smithy-go `v1.25.1`.
+  - `v1.4.0`: HTTP interceptor support added.
+  - `v1.1.0`: FIPS/DualStack config support introduced.
+  - Multiple minimum Go version bumps: 1.19 (`v1.2.0`), 1.20 (`v1.3.0`), 1.21 (`v1.3.16`), 1.22 (`v1.3.33`), 1.23 (`v1.4.10`), 1.24 (`v1.4.19`).
+- **Dependencies**: Heavy coupling to `smithy-go` and “latest SDK module versions”; frequent synchronized vendor updates.
+- **Integration role**: Helps downstream vendored consumers (here, Moby) understand behavioral shifts from dependency bumps even when local source diffs are small.
+- **Risks**: Silent behavior/perf changes from dependency-only releases; Go toolchain floor keeps rising and can break older build environments.
+- **Study notes**: Most entries are routine bumps; focus review effort on feature/breaking points and Go version transitions.
+
+### `sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/LICENSE.txt`
+- **Purpose**: Apache License 2.0 terms governing this vendored module.
+- **Important symbols/configuration**: Legal conditions, especially redistribution requirements (include license, preserve notices, mark modifications) and patent-termination clause on patent litigation.
+- **Dependencies**: Legal dependency, not code dependency.
+- **Integration role**: Defines compliance obligations for shipping Moby with this vendored AWS SDK component.
+- **Risks**: Packaging/compliance risk if NOTICE/license propagation is incomplete in derivative distributions.
+- **Study notes**: Standard Apache-2.0 text; no project-specific amendments shown in this file.
+
+### `sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/config.go`
+- **Purpose**: Resolve endpoint-related config values from heterogeneous `[]any` config sources via provider interfaces.
+- **Important symbols/configuration**:
+  - Interfaces: `EnableEndpointDiscoveryProvider`, `UseDualStackEndpointProvider`, `UseFIPSEndpointProvider`.
+  - Resolvers: `ResolveEnableEndpointDiscovery`, `ResolveUseDualStackEndpoint`, `ResolveUseFIPSEndpoint`.
+  - Resolution pattern: iterate configs in order, call provider, stop on `err != nil` or `found == true`.
+- **Dependencies**: `context`, `github.com/aws/aws-sdk-go-v2/aws` state types (`EndpointDiscoveryEnableState`, `DualStackEndpointState`, `FIPSEndpointState`).
+- **Integration role**: Shared internal adapter for service clients to consume env/shared-config/programmatic settings without hard-binding to concrete config structs.
+- **Risks**: Order-sensitive precedence (first provider that returns found/error wins); an early error suppresses later providers.
+- **Study notes**: Consistent resolver template suggests this file is a stable contract surface for config source composition.
+
+### `sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/endpoints.go`
+- **Purpose**: Resolve per-service base endpoints, with a feature flag to ignore configured endpoints.
+- **Important symbols/configuration**:
+  - Interfaces: `ServiceBaseEndpointProvider`, `IgnoreConfiguredEndpointsProvider`.
+  - Functions: `GetIgnoreConfiguredEndpoints`, `ResolveServiceBaseEndpoint`.
+  - Behavior: if ignore flag is found and true, resolver returns “not found” endpoint immediately.
+- **Dependencies**: `context`; comments note duplication from `aws-sdk-go-v2/config` to avoid import cycles.
+- **Integration role**: Central endpoint override gate for service packages that cannot import higher-level config package directly.
+- **Risks**:
+  - `ResolveServiceBaseEndpoint` calls provider with `context.Background()` instead of incoming `ctx`; this can bypass cancellation/deadline/trace propagation.
+  - Ignore flag lookup discards its error (`val, found, _ := ...`), potentially masking config-source failures.
+  - Same order/error short-circuiting behavior as other resolvers.
+- **Study notes**: Duplication-by-design indicates architectural layering constraints in SDK internals.
+
+### `sources/virtualization-containers/moby/vendor/github.com/aws/aws-sdk-go-v2/internal/configsources/go_module_metadata.go`
+- **Purpose**: Generated module metadata exposing current tagged version.
+- **Important symbols/configuration**: `const goModuleVersion = "1.4.23"`.
+- **Dependencies**: Generated by `internal/repotools/cmd/updatemodulemeta` (per header comment).
+- **Integration role**: Version stamp used for internal consistency/diagnostics/release alignment across SDK modules.
+- **Risks**: Drift risk only if generation/update process is skipped during vendor refresh.
+- **Study notes**: File is machine-generated and should be treated as authoritative metadata, not manually edited.
+

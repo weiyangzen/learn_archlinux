@@ -1,0 +1,14 @@
+## `sources/virtualization-containers/libvirt/po/as.po` (chunk `786432-1048576` of `1048576`)
+- **Purpose:** Assamese (`as`) gettext catalog for libvirt/virsh user-facing strings. This chunk is a dense slice of operational/error messages and CLI help text (roughly `a` through `f` message keys), including migration, snapshots/checkpoints, block jobs, storage/network/device handling, and daemon/monitor interactions.
+- **Important symbols/configuration:** Heavy use of `msgid`/`msgstr`, `#, c-format` placeholders (`%1$s`, `%2$d`, etc.), and `#, fuzzy` markers. Many entries are untranslated (`msgstr ""`) or marked fuzzy, indicating pending/uncertain localization updates.
+- **Dependencies:** Tied to libvirt source message keys and gettext tooling (`msgfmt`, merge/update workflows). Correct runtime behavior depends on placeholder parity between `msgid` and `msgstr`, and on locale loading in libvirt/virsh.
+- **Integration role:** Provides localized diagnostics/help for CLI and daemon paths. These strings directly shape operator experience when debugging VM lifecycle, migration, storage chains, checkpoints, I/O throttling, and auth/network failures.
+- **Risks observed in this chunk:**
+  - Untranslated/fuzzy strings will fall back to English or potentially stale phrasing, creating inconsistent UX.
+  - `c-format` entries are high-risk for runtime formatting issues if placeholder order/count/type diverges in translation.
+  - Sensitive operational semantics (for example, “cannot”, “unsupported”, “requires”) must stay precise; mistranslation can cause wrong remediation actions.
+  - Newer features (checkpoint APIs, vhostuser restrictions, BPF/cgroup, backup/migration modes) appear alongside older translations, suggesting translation lag versus feature growth.
+- **Study notes:**
+  - Prioritize QA on `c-format` + `fuzzy` entries first.
+  - Spot-check feature clusters in this chunk: block jobs/snapshots, checkpoint flows, migration modes, network/device mutability constraints.
+  - Run catalog validation (`msgfmt --check-format`) and consistency review against current libvirt msgids before relying on this locale for troubleshooting docs.

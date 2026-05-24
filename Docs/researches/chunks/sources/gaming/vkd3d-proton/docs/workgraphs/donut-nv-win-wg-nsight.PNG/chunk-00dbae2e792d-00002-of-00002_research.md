@@ -1,0 +1,14 @@
+## File: `sources/gaming/vkd3d-proton/docs/workgraphs/donut-nv-win-wg-nsight.PNG` (CHUNK view: tail section)
+- **Purpose**: Binary PNG documentation asset. From path/filename, it is likely a Nsight screenshot related to `vkd3d-proton` workgraphs (`donut`, `nv`, `win`, `wg`, `nsight` naming hints).
+- **Important symbols/configuration (observed)**: This chunk is compressed image payload (`IDAT`) plus PNG terminator (`IEND`). No source-code symbols, constants, or config keys are readable in this partial binary view.
+- **Dependencies**: Requires PNG-capable tooling/viewers and whatever docs page/Markdown references this asset. Semantic meaning depends on external text around the image (not present in this chunk).
+- **Integration role**: Acts as a static evidence/illustration artifact under `docs/workgraphs/`; likely supports narrative/perf/debug explanation in nearby docs.
+- **Risks**:  
+  - Binary asset is not review-friendly in diffs.  
+  - Meaning can drift if screenshot becomes stale vs current tooling/driver behavior.  
+  - Accessibility risk if docs lack alt text/caption/context.  
+  - Potential repo bloat from large PNGs.
+- **Study notes**:  
+  - Find where this image is referenced in Markdown and capture the surrounding explanation.  
+  - Validate image metadata/dimensions with `pngcheck`/`file`/`exiftool`.  
+  - If size is high, consider optimized PNG/WebP while preserving legibility for profiler UI text.

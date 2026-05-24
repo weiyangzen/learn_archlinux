@@ -1,0 +1,25 @@
+## Chunk Research Notes: `sources/desktop/gtk/demos/gtk-demo/listview_weather.txt` (chunk-c8e13a81542f-00005-of-00007)
+
+- **Purpose**: This chunk is a large time-series weather dataset used as static demo input. Rows appear to be hourly observations/forecasts.
+- **Observed row format**: `YYYY-MM-DD HH:MM,<temp>,<sky_code>,<wx_code>`.
+- **Key symbols/codes in this chunk**:
+  - Sky/coverage-like codes: `FEW`, `SCT`, `BKN`, `OVC`, `NSC`, `VV`, `M`.
+  - Weather/phenomena codes: `RA`, `-RA`, `SHRA`, `-SHRA`, `TSRA`, `-TSRA`, `DZ`, `-DZ`, `SN`, `RASN`, `RADZ`, `FZFG`, `BR`, `FG`, `MIFG`, `BCFG`, `PRFG`, `VCSH`, `VCTS`.
+  - Multi-token combinations occur (for example `BR MIFG`, `-RADZ BR`).
+- **Temporal scope in this chunk**: Roughly from 2015-09 through 2016-10, mostly hourly at `:20`.
+- **Data characteristics**:
+  - Temperature values include negatives and highs up to around low-30s (likely Celsius).
+  - Some rows use sentinel-like values such as `M` and `/////////`.
+  - At least one malformed/truncated line appears at chunk start (`9-03 04:20,10,M,M`), likely due to chunk boundary or source irregularity.
+- **Dependencies**:
+  - Requires downstream parsing logic that can handle CSV-like split, datetime parsing, signed numeric temperatures, and domain-specific weather code enums.
+  - Requires code/icon mapping for meteorological abbreviations.
+- **Integration role**:
+  - Serves as bulk backing data for UI list rendering and filtering/sorting scenarios in the GTK demo (stress-testing list model size and heterogenous weather states).
+- **Risks**:
+  - Strict parsers may fail on malformed rows, extra spaces (`VV `), or placeholder tokens (`/////////`).
+  - Enum mapping may be incomplete for rare/compound codes, causing missing icons/labels.
+  - Assumptions of fixed 1-code weather fields can break due to multi-token phenomena.
+- **Study notes**:
+  - Treat this file as domain-encoded sample data, not a clean schema-guaranteed source.
+  - Validation/normalization layer should be reviewed before model ingestion (trim, split weather token groups, tolerate unknown codes, and log bad rows).

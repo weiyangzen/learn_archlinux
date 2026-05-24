@@ -1,0 +1,21 @@
+### `sources/desktop/gtk/demos/gtk-demo/color.names.txt` (chunk `786432-1048576`)
+- **Purpose:** This chunk is part of a large color-knowledge dataset used by GTK demo assets. It enumerates named colors plus multiple color-space representations and related-name metadata.
+- **Observed record shape:** Most lines follow `id name rgb ... hex ... hsv ... xyz ... lab ... lch ... cmyk ... related_colors ... keyword_tail`.  
+- **Important symbols/configuration:**  
+  - Numeric primary key (`2375`…`3171` in this chunk).  
+  - Canonical color name (`snake_case`, sometimes punctuation like `cyan_/_aqua`).  
+  - Multi-space numeric descriptors (`rgb`, `hex`, `hsv`, `xyz`, `lab`, `lch`, `cmyk`).  
+  - Related-color list entries like `name[id][r,g,b](distance)` (appears to be nearest-match metadata).  
+  - Trailing integer + colon-delimited tokens (likely search/index keywords).
+- **Dependencies:** Pure data file; downstream code must parse tokenized text reliably. Cross-references depend on other rows in the same file via embedded IDs.
+- **Integration role:** Supports color lookup/search/demo rendering and likely fuzzy matching by synonyms/related colors in `gtk-demo`.
+- **Risks/quality notes:**  
+  - Chunk starts and ends mid-line, so standalone chunk parsing is unsafe without boundary repair.  
+  - Duplicate names map to multiple RGB values (`coral`, `cornflower`, `deep_pink`, etc.), so name alone is not a unique key.  
+  - HTML entities and punctuation appear in names (`mountain&#039;s`, `robin&#039;s_egg_blue`), which can break naive normalization.  
+  - Large dense rows and repeated aliases increase parser fragility if split by simplistic delimiters.
+- **Study notes:**  
+  - Treat `id` as stable identity, not the color name.  
+  - Build a parser with explicit field markers (`rgb`, `hex`, `hsv`, etc.) rather than fixed column offsets.  
+  - Normalize aliases carefully (entity decoding, punctuation policy) before indexing/search.  
+  - Validate cross-reference IDs and similarity-distance tuples during ingestion.

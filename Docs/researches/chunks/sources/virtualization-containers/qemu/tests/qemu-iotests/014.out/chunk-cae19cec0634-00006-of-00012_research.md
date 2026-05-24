@@ -1,0 +1,8 @@
+### CHUNK Notes: `sources/virtualization-containers/qemu/tests/qemu-iotests/014.out` (bytes `1310720-1572864`)
+
+- **Purpose**: This chunk is part of a golden/output transcript for QEMU iotest `014`, capturing deterministic I/O command logs and expected verification text (not source code logic).
+- **Important symbols/configuration seen**: Repeated `=== IO: pattern N` sections (`0`, `2`, `4`, `244`), operation lines (`read ...`, `wrote ...`), fixed block sizes (`2 KiB`, `4 KiB`, `8 KiB`, `12 KiB`), and placeholder-normalized perf fields (`X ops`, `XX:XX:XX.X`, `XXX YYY/sec`). Also includes `No errors were found on the image.` and `With snapshot test2, offset 0`.
+- **Dependencies inferred from format**: Depends on QEMU iotest harness output normalization, likely `qemu-io` style command output, and image-check tooling output format consistency.
+- **Integration role**: Acts as an expected-result oracle used by test comparison; if runtime output diverges (format/order/offset/size), the test likely fails.
+- **Risks**: Very brittle to harmless output-format changes, huge repetitive sections increase maintenance cost, and chunk boundaries are mid-stream so local interpretation can miss scenario setup/teardown. Also sensitive to normalization rules for timing/throughput placeholders.
+- **Study notes**: This segment appears to stress patterned I/O across both low offsets and >4 GiB offsets (boundary/large-file behavior), then replays writes and reads around snapshot `test2`. To fully understand semantics of each pattern ID, pair with the driving `.sh`/test script and full `014.out` context.

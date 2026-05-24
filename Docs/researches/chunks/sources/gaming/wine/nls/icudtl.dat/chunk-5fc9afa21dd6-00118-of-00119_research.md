@@ -1,0 +1,8 @@
+## CHUNK Notes — `sources/gaming/wine/nls/icudtl.dat` (bytes 30,670,848–30,932,992)
+
+- **Purpose:** This chunk is binary ICU data (not source code), mainly locale/time-zone resources used at runtime for i18n in Wine’s NLS stack.
+- **Important symbols/configuration observed:** Repeated `ResB` resource-bundle blocks; timezone model keys like `TZVersion`, `Zones`, `Rules`, `Names`, `Regions`, `links`, `typeOffsets`, `typeMap`, `trans`, `transPre32`, `transPost32`, `finalRule`, `finalRaw`, `finalYear`; many Olson/IANA IDs (`Asia/*`, `Europe/*`, `America/*`); locale IDs such as `zh_Hans_CN`, `zh_Hant_TW`, `uz_*`, `vai_Vaii_LR`; many localized city/zone display names and short forms (`GMT`, `PST`, `EET`, etc.).
+- **Dependencies:** Loaded by ICU runtime consumers (timezone/calendar/formatting code paths). Content appears derived from CLDR + tz database packing, not hand-authored logic.
+- **Integration role:** Provides lookup tables for zone aliases, transitions metadata, localized zone names, and locale-specific display strings. Application logic queries this blob rather than embedding language/timezone tables in code.
+- **Risks:** Binary corruption or truncation breaks ICU lookups; stale packed tz/locale data can cause wrong zone names/rules; difficult reviewability due to opaque binary format; duplicate aliases/translations can inflate size and hide subtle inconsistencies.
+- **Study notes:** Treat this as generated artifact. For deeper audit, inspect with ICU tooling (`icupkg`/resource dump) and verify `TZVersion` + locale coverage against expected upstream tzdb/CLDR versions. Keep modifications at source-generation level, not by editing bytes directly.

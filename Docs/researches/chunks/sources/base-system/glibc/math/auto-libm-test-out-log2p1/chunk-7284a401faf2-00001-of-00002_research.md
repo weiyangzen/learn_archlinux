@@ -1,0 +1,28 @@
+## CHUNK Notes: `sources/base-system/glibc/math/auto-libm-test-out-log2p1` (chunk 1/2)
+
+- **Purpose**: This is an auto-generated libm reference-output log for `log2p1` (`log2(1+x)`), listing expected results across many inputs, floating-point formats, and rounding modes.
+- **Data shape / symbols**:
+  - Case header lines like `log2p1 <input-label>` (examples: `0`, `-0`, `min`, `max`, `min_subnorm`, specific hex literals).
+  - Result lines like `= log2p1 <rounding> <format> <input> : <expected> : <status-flags>`.
+  - Rounding modes covered: `downward`, `tonearest`, `towardzero`, `upward`.
+  - FP formats covered: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Status markers include `inexact-ok`, plus `underflow` and `errno-erange-ok` for tiny inputs.
+- **Important behavioral coverage**:
+  - Signed zero preservation (`+0` vs `-0`).
+  - Small-`x` regime where `log2p1(x) ~ x / ln(2)` (constant pattern `0x1.715476...` appears repeatedly).
+  - Subnormal/underflow boundary behavior and directed-rounding differences.
+  - Large argument behavior up to format max and format-specific exponent limits.
+  - Many near-boundary neighbor inputs (1-ULP-separated values) for hard-to-round validation.
+- **Dependencies / assumptions**:
+  - IEEE-754 rounding-mode control and exception behavior.
+  - `errno` semantics (`ERANGE`) for underflow cases.
+  - Target-specific long-double encodings (`intel96`, `m68k96`, `ibm128`) and their distinct rounding/underflow outcomes.
+- **Integration role**:
+  - Serves as golden expected output for glibc/libm math tests of `log2p1`, enabling regression checks across architectures and FP ABIs.
+- **Risks / fragility**:
+  - Highly sensitive to FPU environment, compiler settings, and architecture-specific ABI details.
+  - Expected differences across formats are intentional; misreading them as inconsistencies is a review risk.
+  - Very large textual fixture: difficult manual diffing and easy to truncate/corrupt.
+- **Study notes**:
+  - This chunk is only a **partial view** and ends mid-record, so full case completeness requires chunk 2.
+  - Good focal areas for deeper review: underflow+`errno` cases, signed-zero handling, and cross-format discrepancies (`ibm128` vs IEEE binary128).

@@ -1,0 +1,87 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/110.tflite`
+- **Purpose**: Large TFLite (`TFL3`) test model artifact for MobileDet, centered on `BoxPredictor_3/ClassPredictor` path.
+- **Important symbols/config**:
+  - `TOCO Converted.`
+  - `BoxPredictor_3/ClassPredictor/BiasAdd`
+  - `BoxPredictor_3/ClassPredictor/Conv2D_bias`
+  - `BoxPredictor_3/ClassPredictor/weights_quant/FakeQuantWithMinMaxVars`
+  - `BoxPredictor_3/ClassPredictor_depthwise/Relu6`
+  - `TFLite_Detection_PostProcess` (custom postprocess op)
+- **Dependencies**:
+  - TFLite FlatBuffer runtime.
+  - Quantized Conv/Depthwise + activation pipeline.
+  - Custom op implementation for detection postprocessing.
+- **Integration role**:
+  - Likely a realism-heavy predictor head fixture used by Gallium/teflon inference tests.
+  - Appears to carry full weight blobs (large binary payload), unlike the smaller reshape-only companions.
+- **Risks**:
+  - Binary-only artifact: poor diffability/reviewability.
+  - Custom op availability/config mismatch can break runtime tests.
+  - Quantization constants/weight blobs are fragile; accidental regeneration changes behavior silently.
+- **Study notes**:
+  - Inspect with Netron or `flatc` to confirm tensor I/O shapes and op ordering.
+  - Pair with `111.tflite` to understand BoxPredictor_3 split between heavy-weight and reshape/postprocess paths.
+
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/111.tflite`
+- **Purpose**: Compact MobileDet TFLite fixture focused on `BoxPredictor_3` reshape/postprocess path.
+- **Important symbols/config**:
+  - `BoxPredictor_3/Reshape_1`
+  - `BoxPredictor_3/Reshape_1/shape`
+  - `BoxPredictor_3/ClassPredictor/BiasAdd`
+  - `TFLite_Detection_PostProcess`
+  - `TOCO Converted.`
+- **Dependencies**:
+  - TFLite reshape + bias add ops.
+  - Detection postprocess custom op.
+- **Integration role**:
+  - Likely a lightweight graph fragment used to validate shape handling and postprocess integration for predictor 3.
+  - Works as a smaller sibling to `110.tflite`.
+- **Risks**:
+  - Shape tensor mismatch can cause runtime failure despite small model size.
+  - If test harness assumes exact node names, graph export changes can break tests.
+- **Study notes**:
+  - Confirm expected reshape dimensions from embedded `.../shape` tensor.
+  - Compare op signature/metadata with `110.tflite` to map shared vs isolated responsibilities.
+
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/112.tflite`
+- **Purpose**: Large TFLite model artifact centered on `BoxPredictor_4/BoxEncodingPredictor` branch.
+- **Important symbols/config**:
+  - `BoxPredictor_4/BoxEncodingPredictor/BiasAdd`
+  - `BoxPredictor_4/BoxEncodingPredictor/Conv2D_bias`
+  - `BoxPredictor_4/BoxEncodingPredictor/weights_quant/FakeQuantWithMinMaxVars`
+  - `BoxPredictor_4/BoxEncodingPredictor_depthwise/Relu6`
+  - `TFLite_Detection_PostProcess`
+  - `TOCO Converted.`
+- **Dependencies**:
+  - TFLite quantized predictor ops and depthwise activation.
+  - Detection postprocess custom op.
+- **Integration role**:
+  - Predictor-4 encoding head fixture (box encoding side), likely complementing class-predictor fixtures.
+  - Provides heavy data payload for realistic backend execution/testing.
+- **Risks**:
+  - Same binary maintenance issues as `110.tflite`.
+  - Box-encoding path may be sensitive to quantization scale/zero-point drift.
+  - Backend differences in depthwise/quant kernels may surface nondeterminism.
+- **Study notes**:
+  - Validate this file’s tensor metadata against `113.tflite` reshape companion.
+  - If debugging failures, isolate pre/post `TFLite_Detection_PostProcess` outputs first.
+
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/113.tflite`
+- **Purpose**: Compact reshape/postprocess model for `BoxPredictor_4`.
+- **Important symbols/config**:
+  - `BoxPredictor_4/Reshape`
+  - `BoxPredictor_4/Reshape/shape`
+  - `BoxPredictor_4/BoxEncodingPredictor/BiasAdd`
+  - `TFLite_Detection_PostProcess`
+  - `TOCO Converted.`
+- **Dependencies**:
+  - TFLite reshape + bias add ops.
+  - Detection postprocess custom op support.
+- **Integration role**:
+  - Lightweight structural companion to `112.tflite`, likely targeting shape and postprocess correctness for predictor 4.
+- **Risks**:
+  - Hidden shape contract issues (not human-readable from raw binary) can break tests.
+  - Tight coupling to exact exported node names/ordering in test harnesses.
+- **Study notes**:
+  - Extract FlatBuffer metadata to document actual input/output tensor indices.
+  - Keep `112/113` and `110/111` paired when reasoning about predictor-head coverage.

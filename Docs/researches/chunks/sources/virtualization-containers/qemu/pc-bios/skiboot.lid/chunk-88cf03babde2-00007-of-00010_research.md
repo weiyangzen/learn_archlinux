@@ -1,0 +1,21 @@
+## CHUNK Research Notes — `sources/virtualization-containers/qemu/pc-bios/skiboot.lid` (`chunk-88cf03babde2-00007-of-00010`)
+
+- **Purpose (from this chunk only):** This region is clearly **binary metadata/table data**, not source text or straightforward machine code. It looks like a dense index/mapping area inside the firmware image.
+- **Important symbols/configuration observed:**
+  - No readable symbol names in this slice.
+  - Repeated fixed-looking record patterns appear (many entries with a recurring `... 0x3419 ...`-like field in little-endian byte order).
+  - Large monotonic offset ranges suggest structured tables (likely address/offset + attribute/type/size tuples).
+  - Later parts contain very dense pointer-like values and repeating entry blocks, consistent with relocation/symbol/address mapping sections.
+- **Dependencies implied by placement:**
+  - File path indicates this blob is part of QEMU’s bundled `pc-bios` firmware assets.
+  - This chunk likely depends on loader logic elsewhere that understands this binary format; it is not self-describing in text form.
+- **Integration role:**
+  - Acts as embedded firmware data consumed at VM boot/runtime by the Power platform firmware path (from filename/context), likely supporting symbol/relocation/address resolution or internal lookup tables.
+- **Risks:**
+  - Extremely hard to audit manually from raw bytes; corruption or truncation could be subtle but fatal at boot.
+  - Endianness/record-layout mistakes during tooling or extraction would produce misleading interpretation.
+  - No human-readable guardrails here (no comments/labels), so reverse-engineering without format knowledge is error-prone.
+- **Study notes / next steps:**
+  - Treat as a structured binary section and decode with format-aware tools (`binwalk`, `readelf`/`objdump` if ELF-wrapped, `xxd` + fixed-stride parsing).
+  - Compare adjacent chunks to find section boundaries and infer record size.
+  - Build a small parser to test hypotheses: entry stride, key/value fields, and whether the recurring `0x3419`-like field is a constant tag/version/type.

@@ -1,0 +1,64 @@
+# Folder Research: sources/desktop/kwin/cmake/modules
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 7
+- Recursive files: 7
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/desktop/kwin/cmake/modules/FindLibdrm.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/FindLibeis-1.0.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/FindXKB.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/FindXwayland.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/Findgbm.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/Findhwdata.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/cmake/modules/Findlcms2.cmake`
+
+- Status: `OK`
+- Source group: `group-010916-776e9952fa3d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

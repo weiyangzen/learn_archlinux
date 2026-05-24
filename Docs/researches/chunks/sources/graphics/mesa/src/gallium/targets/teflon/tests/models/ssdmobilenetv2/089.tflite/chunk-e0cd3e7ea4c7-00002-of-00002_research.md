@@ -1,0 +1,26 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/089.tflite` (chunk `e0cd3e7ea4c7-00002-of-00002`)
+
+- **Purpose (from visible chunk):** This is the tail portion of a TensorFlow Lite FlatBuffer model, mostly quantized tensor payload bytes plus metadata/string tables. It appears to be an SSD MobileNetV2 detection model artifact used as a test model in Mesa Gallium `teflon` targets.
+- **Important symbols/configuration observed:**
+  - `MLIR Converted.` marker, indicating conversion through TF Lite’s MLIR-based converter pipeline.
+  - Subgraph/function name `main`.
+  - Layer/tensor op names such as:
+    - `FeatureExtractor/MobilenetV2/layer_19_2_Conv2d_4_3x3_s2_256/...`
+    - `.../BatchNorm_Fold/bias`
+    - `.../weights_quant/FakeQuantWithMinMaxVars`
+  - Custom op string `TFLite_Detection_PostProcess` is present near the end, which is the SSD post-processing stage (NMS + decode pipeline).
+- **Dependencies implied by this chunk:**
+  - A TFLite runtime/parser that supports this FlatBuffer schema version used by the file.
+  - Registration/support for the custom op `TFLite_Detection_PostProcess` in the execution environment.
+  - Quantized kernel support for Conv/activation paths (seen via quantized weight naming and folded batchnorm).
+- **Integration role in repo context:**
+  - Serves as a binary test fixture model for graphics/ML inference plumbing (likely validating model load/dispatch/output path rather than training logic).
+  - Since it is under `tests/models`, it is likely consumed by automated test scenarios in the `teflon` target stack.
+- **Risks / failure modes:**
+  - **Compatibility risk:** Missing custom-op registration causes runtime failure at graph preparation/invocation.
+  - **Binary fragility:** Any byte-level corruption in this section can invalidate FlatBuffer offsets/tensors and produce hard-to-debug load errors.
+  - **Portability drift:** Runtime/schema/operator-version mismatches may appear across different TFLite revisions.
+  - **Reviewability risk:** Large quantized blobs dominate diffs; semantic model changes are hard to inspect in code review.
+- **Study notes (what this chunk gives vs. not):**
+  - This chunk confirms model identity traits (SSD + MobileNetV2 + quantized/folded conv blocks + postprocess op).
+  - Exact tensor shapes, operator indices, and postprocess option values are not reliably recoverable from this raw partial dump alone; proper FlatBuffer decoding (`flatc`/Netron/TFLite tooling) is needed for precise graph-level documentation.

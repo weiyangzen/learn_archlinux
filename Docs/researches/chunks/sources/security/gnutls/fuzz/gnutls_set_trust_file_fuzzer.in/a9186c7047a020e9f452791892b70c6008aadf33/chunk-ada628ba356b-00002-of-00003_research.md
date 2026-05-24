@@ -1,0 +1,13 @@
+### `sources/security/gnutls/fuzz/gnutls_set_trust_file_fuzzer.in` (chunk `00002/00003`)
+- **Purpose (inferred from content):** This chunk is fuzz **input corpus data**, not executable source. It is packed with PEM-like certificate/CRL text (`-----BEGIN CERTIFICATE-----`, `-----BEGIN X509 CRL-----`) plus heavy corruption and binary padding.
+- **Important symbols/configuration seen:** No code symbols, functions, or build config appear in this chunk. The only structured markers are X.509/PEM delimiters and certificate-like base64 blocks.
+- **Dependencies touched indirectly:** The data is intended to exercise GnuTLS trust-file parsing paths (PEM/X.509/CRL decoding, chain parsing, malformed input handling), likely through the `gnutls_set_trust_file` fuzz harness.
+- **Integration role:** Acts as a stress corpus for the `gnutls_set_trust_file_fuzzer` pipeline. The repeated valid-ish cert fragments mixed with invalid bytes/NUL floods are suited to parser robustness testing (format confusion, truncation, delimiter corruption).
+- **Risks / quality concerns:**
+  - Extremely repetitive content and long NUL runs may bias fuzzing toward low-coverage paths.
+  - Very large malformed blocks can overemphasize size-handling/memory paths vs semantic parsing branches.
+  - Apparent duplicate cert material suggests possible corpus bloat; deduplication may improve mutation efficiency.
+- **Study notes:**
+  - Treat this as a **seed artifact**, not as logic.
+  - Cross-check chunk `00001`/`00003` for file header/footer or generation metadata.
+  - If optimizing fuzz effectiveness, consider corpus minimization while retaining representative malformed PEM/CRL patterns.

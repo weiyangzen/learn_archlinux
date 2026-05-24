@@ -1,0 +1,30 @@
+## sources/gaming/wine/fonts/tahoma.sfd (chunk 1/3)
+
+- **Purpose:** FontForge `.sfd` source for `WineTahoma` (Tahoma-compatible font used by Wine). This chunk contains global font metadata plus a large first block of glyph outlines/metrics.
+- **Core configuration:**  
+  - Identity/metrics: `FontName: WineTahoma`, `FamilyName: Tahoma`, `Ascent: 1638`, `Descent: 410`, `TTFWeight: 400`, `OS2Vendor: 'Wine'`.  
+  - Licensing/packaging signals: copyright notice (Bitstream Vera-derived), `#pragma makedep install`, LGPL text in `LangName`.
+  - OpenType setup: GSUB/GPOS lookups for `liga`, `frac`, Arabic shaping (`init/medi/fina/rlig`), `kern`, `mark`, `mkmk`.
+  - Hinting/runtime tables present inline (`cvt`, `VDMX`, `GaspTable`, PostScript private hint values).
+- **Important symbols/patterns in glyph data:**  
+  - `StartChar`/`EndChar` blocks define glyph geometry (`SplineSet`) and metrics (`Width`, `HStem`, `VStem`).  
+  - `Kerns2` entries attach pair kerning to many glyphs.  
+  - `Ligature2` entries implement fraction/fi/fl behavior.  
+  - `Refer` entries build composites from base glyphs + accents (heavy reuse strategy).
+- **Coverage seen in this chunk:**  
+  - Basic Latin punctuation/digits/letters.  
+  - Extended Latin (accents, ligatures, symbols, fractions, currency/math signs).  
+  - Significant Cyrillic block (`afii*` glyph names) starts here.  
+  - `BeginChars: 65676 986` indicates broad total charset (full file needed for complete view).
+- **Dependencies:**  
+  - Requires FontForge SFD toolchain for editing/generation.  
+  - Depends on OpenType layout consumers for GSUB/GPOS behavior.  
+  - Wine font packaging/build scripts consume generated font artifacts.
+- **Integration role:**  
+  - Acts as editable source-of-truth for the Wine-distributed Tahoma replacement used by Windows apps/games under Wine, where metric and shaping compatibility are critical.
+- **Risks/maintenance concerns:**  
+  - High regression risk from manual outline/metric edits (kerning, line metrics, UI text fit).  
+  - Complex shaping tables (Arabic/marks) are easy to break if lookup/anchor consistency drifts.  
+  - Licensing/provenance text implies compliance constraints when redistributing/modifying.
+- **Chunk-specific note:**  
+  - This is a partial file view; chunk ends mid-glyph definition, so validation requires chunk 2/3 and 3/3 before drawing conclusions on full coverage or table completeness.

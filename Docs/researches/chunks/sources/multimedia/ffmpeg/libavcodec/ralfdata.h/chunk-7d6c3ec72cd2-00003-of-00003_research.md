@@ -1,0 +1,22 @@
+## `sources/multimedia/ffmpeg/libavcodec/ralfdata.h` (chunk `chunk-7d6c3ec72cd2-00003-of-00003`)
+
+- **Purpose**: This chunk is the tail of a very large static data definition in the RALF codec data header. It contains dense precomputed byte tables (hex literals) and then closes the aggregate initializer and include guard.
+- **Important symbols/configuration**:
+  - Visible structural markers: `}, };` followed by `#endif /* AVCODEC_RALFDATA_H */`.
+  - No functions or logic appear here; this is data-only.
+  - Data looks like fixed lookup payloads (many repeated `0x..` patterns such as `0xFF`, `0xEE`, `0x88`, with row-like endings `0x.., 0x00, 0x00, 0x00`), suggesting packed/quantized tables rather than runtime-generated values.
+- **Dependencies**:
+  - No local includes or macros are visible in this chunk beyond the include-guard close.
+  - Runtime dependency is indirect: decoder code that indexes these tables must match exact dimensions/order defined earlier in this file.
+- **Integration role**:
+  - Acts as immutable codec reference data compiled into `libavcodec`; decoder paths likely read from this table for deterministic decode behavior and speed.
+  - This chunk completes the final portion of that embedded dataset.
+- **Risks**:
+  - High fragility: a single byte/order change can silently break decoding correctness.
+  - Hard to review manually due to size/repetition; corruption is difficult to spot in diffs.
+  - Binary size / i-cache pressure from very large static tables.
+  - Potential bounds mismatch risk if consumer code assumptions (shape/stride/count) drift from this header.
+- **Study notes**:
+  - Next useful step is mapping the top-level symbol name (defined earlier in the file) to its consumers in the RALF decoder to understand semantic meaning of each table dimension.
+  - Validate declared array dimensions against all index sites.
+  - If modifying, prefer generated/regenerated source artifacts plus checksum tests rather than hand edits.

@@ -1,0 +1,70 @@
+# Folder Research: sources/base-system/util-linux/tests/ts/column/files
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 8
+- Recursive files: 8
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/base-system/util-linux/tests/ts/column/files/ansiescape`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/fivecols`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/mountinfo`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/onecolumn`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/table`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/table-empty-lines`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/table-sep`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/util-linux/tests/ts/column/files/table-sep-space`
+
+- Status: `OK`
+- Source group: `group-009411-13a126b75598`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

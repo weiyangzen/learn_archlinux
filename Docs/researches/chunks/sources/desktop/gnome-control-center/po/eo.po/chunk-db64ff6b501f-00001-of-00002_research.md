@@ -1,0 +1,27 @@
+## [sources/desktop/gnome-control-center/po/eo.po](/home/sansha/Github/learn_archlinux/sources/desktop/gnome-control-center/po/eo.po) (chunk 1/2)
+
+- **Purpose**: Esperanto localization catalog for GNOME Control Center UI text, mapping English `msgid` strings to Esperanto `msgstr` across many panels (Apps, Network, Privacy, Power, Printers, Users, etc.).
+- **Important symbols/configuration**:
+  - Standard gettext PO header fields: project/version metadata, bug URL, language/team, encoding, generator.
+  - `Plural-Forms: nplurals=2; plural=(n != 1);` defines Esperanto plural behavior.
+  - Uses `msgctxt` to disambiguate same English text in different contexts.
+  - Uses `c-format` entries with placeholders (`%s`, `%d`, `%u`, `%1$s`) that must stay structurally correct.
+  - Keeps UI semantics via accelerators (`_`), markup (`<b>`, `<a href=...>`), and entities (`&amp;`).
+  - Source references (`#:`) tie each string to `.c`, `.blp`, `.ui`, `.desktop.in`, policy files.
+- **Dependencies**:
+  - GNU gettext toolchain (`msgfmt`, PO parsing rules).
+  - GNOME Control Center build/runtime i18n loading of compiled MO files.
+  - Stability of upstream `msgid` keys in referenced source files.
+- **Integration role**:
+  - Cross-cutting translation layer for nearly all settings panels and dialogs.
+  - Affects discoverability/search via localized desktop keywords and panel descriptions.
+  - Carries security-/admin-sensitive UX text (permissions, authentication, firmware security, remote access, user management).
+- **Risks observed in this chunk**:
+  - High regression risk if format placeholders, accelerator markers, or markup are altered incorrectly.
+  - Some visible translation quality inconsistencies/typos (for example wording/orthography variants) could reduce UX clarity.
+  - Large, high-churn catalog: upstream string churn can create stale/fuzzy entries (`#|` markers appear).
+  - This chunk ends mid-entry, so validation requires chunk 2 before completeness checks.
+- **Study notes**:
+  - Treat this as data, not logic; correctness is mostly structural and linguistic.
+  - Best review workflow: run PO lint/compile checks, then targeted UI smoke tests for panels with rich formatting (Network, Privacy, Users, Printers, Remote Desktop).
+  - Pay extra attention to plural branches and `msgctxt` collisions when updating.

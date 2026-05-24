@@ -1,0 +1,14 @@
+### CHUNK Notes — [ume-ugo4.ttf](/home/sansha/Github/learn_archlinux/sources/gaming/proton/fonts/ume/ume-ugo4.ttf) (bytes `262144–524288`)
+- **Purpose (inferred):** Mid-file binary content from a TrueType font used under `sources/gaming/proton/fonts/ume/`; this is likely glyph/program/table payload rather than metadata.
+- **Important symbols/configuration:** No human-readable identifiers or table headers appear in this slice. The repeated byte-like motifs in the dump (for example recurring control-like sequences) suggest encoded font internals, but not safely mappable to named glyphs/tables from this chunk alone.
+- **Dependencies:** This asset depends on a font rasterization stack at runtime (typically FreeType/fontconfig/HarfBuzz via Proton/Wine/Linux graphics stack), not source-code symbols.
+- **Integration role:** Serves as a bundled fallback/rendering font (likely CJK-support oriented from filename/context) for game text/UI in Proton-related workflows.
+- **Risks:**
+  - Silent binary corruption is hard to detect by eye.
+  - Replacing/modifying bytes can break glyph offsets/checksums and cause missing text or crashes in strict parsers.
+  - Font parsing is historically security-sensitive; untrusted modifications increase attack surface.
+  - Licensing/compliance risk if redistributed without validating font license terms.
+- **Study notes / next inspection steps:**
+  - Validate structurally with tools like `ttx -l`, `otfinfo -i`, or `fc-scan`.
+  - Compare checksums/file hash against known-good upstream copy.
+  - Inspect full table map (`glyf`, `loca`, `cmap`, `name`, `GSUB/GPOS`) from the complete file, since this chunk alone is insufficient for precise table attribution.

@@ -1,0 +1,14 @@
+### CHUNK: `sources/gaming/proton/fonts/source-han-sans/cidfont.ps.OTC.SC` (bytes `12582912-12845056`)
+- **Purpose**: This chunk appears to be raw binary font-program data (likely compressed/encrypted glyph program content) from a Simplified Chinese Source Han Sans CID font asset used in Proton’s font bundle.
+- **Important symbols/configuration**: No readable PostScript/CID keywords, table tags, or config keys are visible in this byte range. The content is high-entropy binary; this looks like interior payload data rather than headers/metadata.
+- **Dependencies**: Interpreted by font parsers/renderers (e.g., FreeType/HarfBuzz/fontconfig stack in Linux/Proton runtime), not by project source code directly.
+- **Integration role**: Serves as a large static resource for CJK glyph coverage/fallback in game/UI text rendering under Proton.
+- **Risks**:
+  - Binary-only region is hard to review/diff semantically.
+  - Any truncation/corruption in this region can break glyph rendering or font loading.
+  - Font-parser attack surface exists if malformed data reaches vulnerable renderers.
+  - Large asset size impacts repo/storage/update costs.
+- **Study notes**:
+  - To analyze meaningfully, inspect file start/end and metadata regions (`file`, `strings`, `otfinfo`/`fonttools`) rather than mid-stream chunks.
+  - Validate integrity with checksums against upstream Source Han Sans release artifacts.
+  - If needed, extract/inspect with font tooling to map this region to glyph charstrings/subroutines.

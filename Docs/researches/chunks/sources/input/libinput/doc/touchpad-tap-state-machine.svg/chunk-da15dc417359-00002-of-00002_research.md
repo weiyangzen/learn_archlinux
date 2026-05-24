@@ -1,0 +1,23 @@
+## `sources/input/libinput/doc/touchpad-tap-state-machine.svg` (chunk 2/2)
+
+- **Purpose**: Documentation diagram for libinput touchpad tap/drag behavior, showing high-complexity state transitions for multi-finger tap, hold, drag, release, palm/thumb rejection, and physical button interaction paths.
+- **Important symbols/configuration**:
+  - Named states include `HOLD`, `TOUCH_2_HOLD`, `TOUCH_3_HOLD`, `[n]FGTAP_DRAGGING_2`, `[n]FGTAP_DRAGGING_WAIT`, `TOUCH_2_RELEASE`, `TOUCH_3_RELEASE`, `TOUCH_3_RELEASE_2`, `DEAD`, `IDLE`.
+  - Event nodes include `first/second/third/fourth finger down/up`, `any finger up`, `any finger palm`, `remaining finger palm`, `thumb`, `palm`, `phys button press`, `button [n]/button 3 press/release`, `timeout`, `move > threshold`.
+  - Decision diamonds include `drag disabled?`, `drag lock enabled?`, `finger at edge?`, and `if finger count == 0`.
+  - Embedded touch-substate labels repeatedly reference `TOUCH_IDLE`, `TOUCH_TOUCH`, `TOUCH_DEAD`, plus “that finger TOUCH_*” semantics.
+- **Dependencies**:
+  - SVG/draw.io export structure (`data-cell-id`, `foreignObject`, `switch`, `light-dark(...)` styles).
+  - Viewer/browser SVG support; includes draw.io fallback link (`Text is not SVG - cannot display`) for text rendering issues.
+- **Integration role**:
+  - Serves as a behavioral spec artifact in `doc/`, likely used to reason about and validate the corresponding tap state-machine implementation and tests.
+  - The chunk shows many edge-case branches (palm/thumb/phys-button/fourth-finger) that are critical for regression review.
+- **Risks**:
+  - **Doc-code drift**: this diagram is dense; implementation can diverge without obvious detection.
+  - **Partial-context ambiguity**: `[n]` and color semantics are not fully self-explained in this chunk alone.
+  - **Maintainability**: many long cross-diagram arrows and repeated `TOUCH_DEAD` sinks make path auditing error-prone.
+  - **Rendering portability**: `foreignObject` text may fail in some renderers.
+- **Study notes**:
+  - Treat this as the “edge cases + late transitions” half: palm/thumb rejection, multi-finger escalation, drag-lock, and forced `DEAD` exits dominate.
+  - Trace by event class (timeout, movement threshold, finger-count changes, physical button, palm/thumb) rather than by geometry; this is faster than visual arrow chasing.
+  - Cross-check each `TOUCH_*_HOLD/RELEASE` block against code paths that emit button press/release and against palm rejection handling.

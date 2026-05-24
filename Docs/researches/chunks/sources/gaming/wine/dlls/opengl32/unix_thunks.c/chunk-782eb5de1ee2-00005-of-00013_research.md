@@ -1,0 +1,31 @@
+## CHUNK Notes: `sources/gaming/wine/dlls/opengl32/unix_thunks.c` (chunk-782eb5de1ee2-00005-of-00013)
+
+- **Purpose**: This chunk is a large, repetitive thunk layer that forwards Win32-side OpenGL/WGL extension calls into Unix-side driver function pointers, one function per API entrypoint.
+- **Core pattern**: Each `ext_*` function casts `args` to a `*_params` struct, gets `const struct opengl_funcs *funcs` (usually from `params->teb->glTable`), checks `funcs->p_*`, calls it, then returns `STATUS_SUCCESS` or `STATUS_NOT_IMPLEMENTED`.
+- **State/config signaling**: Most GL thunks call `set_context_attribute(params->teb, -1 /* unsupported */, NULL, 0)` after dispatch. This looks like a generic “context touched” bookkeeping path with an unsupported attribute marker.
+- **Important symbols**:
+  - Dispatch/storage: `struct opengl_funcs`, `params->teb->glTable`, `p_gl*`, `p_wgl*`
+  - Return contract: `NTSTATUS`, `STATUS_SUCCESS`, `STATUS_NOT_IMPLEMENTED`
+  - Helpers: `set_context_attribute`, `get_unix_sync`, `get_dc_funcs`, `get_pbuffer_funcs`, `wrap_wglCreateContextAttribsARB`, `wrap_wglCreatePbufferARB`
+  - Output-by-params pattern: several APIs write return values into `params->ret` (e.g., `glUnmapBuffer`, `glVideoCaptureNV`, many `wgl*` calls).
+- **API coverage visible in this chunk**:
+  - Texture storage/subimage/view/commitment paths (`glTextureStorage*`, `glTextureSubImage*`, sparse/memory variants).
+  - Shader uniform and matrix uniform families (`glUniform*`, `glUniformMatrix*`, including ARB/NV/EXT variants).
+  - Massive vertex attribute/vertex array surface (`glVertexAttrib*`, `glVertexArray*`, packed/integer/64-bit variants).
+  - Legacy/vendor extension coverage (ATI/NV/ARB/OES/APPLE/INTEL/MESA) plus VDPAU/video capture/semaphore/wait sync interop.
+  - WGL bridging begins at the end (`wglAllocateMemoryNV`, `wglChoosePixelFormatARB`, pbuffer/context APIs).
+- **Dependencies**:
+  - Depends on prior initialization of `glTable` and per-object function lookups (`get_dc_funcs`, `get_pbuffer_funcs`).
+  - Depends on correctly generated `*_params` structs and matching function pointer signatures across hundreds of entries.
+  - Sync path depends on `get_unix_sync(params->sync)` handle translation correctness.
+- **Integration role**: This is a central ABI bridge between Wine’s exported OpenGL/WGL entrypoints and the host GL implementation; it provides capability-gated dispatch while normalizing transport/status handling.
+- **Risks / quality concerns**:
+  - High copy/paste or codegen mismatch risk due to extreme volume and signature diversity.
+  - `STATUS_SUCCESS` indicates thunk dispatch success, not GL semantic success; caller logic must still rely on GL error/state checks.
+  - Raw pointer forwarding (`params->pointer`, arrays, strings) makes correctness sensitive to marshalling/lifetime guarantees outside this file.
+  - Potential signature anomalies are visible in this chunk (example pattern: some fixed-point vertex calls appear to pass fewer coordinates than expected), worth targeted verification against GL specs and generated prototypes.
+- **Study notes (next checks)**:
+  - Verify generator templates that produce `ext_*` wrappers and `*_params` structs.
+  - Cross-check suspicious wrappers against the `opengl_funcs` declarations and official signatures.
+  - Inspect where `set_context_attribute(..., -1, ...)` is consumed to confirm its real effect.
+  - Continue from next chunk where `ext_wglGetPbufferDCARB` is cut off to validate WGL-specific dispatch differences.

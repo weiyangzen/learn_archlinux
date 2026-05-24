@@ -1,0 +1,28 @@
+### `sources/base-system/glibc/sysdeps/x86_64/fpu/multiarch/svml_d_tan2_core_sse4.S` (chunk `e1cec1bc2ff7-00002-of-00002`)
+
+- **Purpose in this chunk**: this is the data tail of the SSE4 double-precision tangent core, not executable instructions. It defines large precomputed reduction tables plus small bit-mask/scalar constants used by the tan argument-reduction path.
+- **Primary symbol**: `__svml_dtan_reduction_data_internal` (ended in this chunk), followed by `.space 512` padding and many `.FLT_*` constant vectors.
+- **Table characteristics**: the long `.quad` sequence (indices ~1362–2047 shown in comments) is highly structured and shift-like, consistent with generated high-precision limbs used in Payne–Hanek-style range reduction (expected for `tan` on large inputs).
+- **Important constants (`.FLT_17`–`.FLT_36`)**:
+  - `FLT_17`: `+Inf` bit pattern replicated in two lanes (`0x7ff00000` high word).
+  - `FLT_18`: mantissa mask (`0x000fffffffffffff` pattern split into words).
+  - `FLT_19`: implicit significand bit (`0x0010000000000000`).
+  - `FLT_21`: sign-bit mask (`0x8000000000000000`).
+  - `FLT_22`/`FLT_36`: `1.0` duplicated.
+  - `FLT_28`: full `2π` (`0x401921fb54442d18`).
+  - `FLT_29` + `FLT_30`: split/truncated `2π` + correction term pair.
+  - `FLT_23`, `FLT_24`, `FLT_26`, `FLT_33`: threshold/epsilon-like doubles used for branch/precision control in reduction.
+  - `FLT_25`, `FLT_27`, `FLT_34`, `FLT_35`, `FLT_31`, `FLT_32`: integer/bit masks for chunk extraction, sign clearing, and bit slicing.
+- **Dependencies**:
+  - Consumed by SSE4 tan kernel code in the same source file (likely via RIP-relative loads into XMM registers).
+  - Relies on x86-64 little-endian word layout and 16-byte alignment for vector loads.
+- **Integration role**:
+  - Acts as the read-only numerical backbone for deterministic, high-accuracy argument reduction before polynomial/core tan evaluation.
+  - Duplicated lane layout matches 128-bit SSE processing of two packed doubles.
+- **Risks**:
+  - Manual edits are high risk; one-bit changes can silently break accuracy in edge ranges.
+  - Misalignment or section-layout changes could hurt performance or correctness if load assumptions break.
+  - Constant meaning is mostly implicit by naming and bit pattern; maintainability depends on external generation logic/docs.
+- **Study notes**:
+  - Treat this region as generated data; verify by tracing where `__svml_dtan_reduction_data_internal` and `.FLT_*` labels are loaded in the instruction part of the file.
+  - For validation work, focus on large-magnitude inputs, near-`π/2 + kπ` singular neighborhoods, and NaN/Inf/sign-bit handling paths tied to these masks.

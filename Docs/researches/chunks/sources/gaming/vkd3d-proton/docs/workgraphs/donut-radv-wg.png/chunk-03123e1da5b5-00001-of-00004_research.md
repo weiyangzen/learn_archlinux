@@ -1,0 +1,21 @@
+### `sources/gaming/vkd3d-proton/docs/workgraphs/donut-radv-wg.png` (CHUNK: 0–262144)
+
+- **Purpose**: Binary documentation image asset for the `workgraphs` docs area; likely a captured visual result/debug/perf view for the “donut + radv + workgraph” context.
+- **Important symbols/config**:
+  - PNG header present (`IHDR`, `IDAT`, `IEND` structure implied by chunk stream).
+  - Dimensions: **2042 × 1239**.
+  - Color format: **8-bit RGBA**, non-interlaced.
+  - Embedded text metadata includes `tEXtSoftware=gnome-screenshot`.
+- **Dependencies**:
+  - No code/runtime dependency directly; consumed by Markdown/docs renderers and repository viewers.
+  - Relies on image pipeline support in Git viewers/sites (PNG decode, RGBA).
+- **Integration role**:
+  - Acts as a static evidence/illustration artifact under docs (`docs/workgraphs`).
+  - Intended to be referenced from nearby markdown or doc pages (not visible in this chunk).
+- **Risks / maintenance concerns**:
+  - Binary asset is relatively large (~782 KB), impacts repo size and diff review quality.
+  - Non-textual changes are hard to review/audit; semantic regressions in visuals are not machine-diff friendly.
+  - If documentation links are renamed/moved without updating references, image silently breaks.
+- **Study notes**:
+  - This chunk is raw compressed image payload; no reliable semantic scene interpretation from bytes alone.
+  - Best follow-up for source research is locating inbound references with `rg "donut-radv-wg.png|workgraphs"` in docs to map exact narrative usage.

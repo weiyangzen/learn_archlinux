@@ -1,0 +1,24 @@
+## `sources/graphics/mesa/src/gallium/drivers/nouveau/ci/nouveau-gm20b-fails.txt` (chunk 2/2)
+
+- **Purpose**: This chunk is a continuation of a newline-delimited failure manifest, mapping dEQP GLES 3.1 test case IDs to `Fail` for the Nouveau GM20B CI profile.
+- **Important symbols/configuration**:
+  - Line format is effectively `test_identifier,Fail`.
+  - Test namespaces are dominated by:
+    - `dEQP-GLES31.functional.tessellation.invariance.*`
+    - `dEQP-GLES31.functional.tessellation.tesscoord.*`
+    - `dEQP-GLES31.functional.tessellation.user_defined_io.*`
+    - `dEQP-GLES31.functional.tessellation_geometry_interaction.feedback.*`
+  - Repeated parameter axes in IDs: primitive type (`isolines`, `quads`, `triangles`), spacing mode (`equal`, `fractional_even`, `fractional_odd`), winding (`ccw`/`cw`), and `point_mode`.
+- **Dependencies**:
+  - Depends on dEQP GLES31 test naming conventions and a CI consumer that parses this file as expected-fail metadata.
+  - Implicit dependency on tessellation + geometry shader support behavior in Nouveau GM20B.
+- **Integration role**:
+  - Acts as a CI control artifact to classify known failing conformance cases, likely preventing these from being treated as regressions/noise during automated runs.
+- **Risks**:
+  - Large concentration of tessellation-related failures can mask real regressions in nearby functionality.
+  - If parser expectations are strict, malformed/truncated entries (this chunk begins mid-token: `riangle_set...`) can cause misclassification.
+  - Stale expected-fail entries may hide fixes and reduce pressure to re-enable tests.
+- **Study notes**:
+  - Failure clustering strongly suggests systemic issues in tessellation invariance/tesscoord correctness rather than isolated tests.
+  - Multiple `*_point_mode` and tessellation-geometry feedback failures indicate possible cross-stage interface or primitive-generation inconsistencies.
+  - Good follow-up is to diff against adjacent GPU fail lists and track which subfamilies are unique to GM20B vs shared Nouveau limitations.

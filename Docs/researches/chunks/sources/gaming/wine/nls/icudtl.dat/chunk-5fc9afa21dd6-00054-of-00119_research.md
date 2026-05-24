@@ -1,0 +1,25 @@
+### CHUNK Notes — `sources/gaming/wine/nls/icudtl.dat` (bytes `13893632-14155776`)
+
+- **Purpose (from visible content):** This chunk is binary ICU data, specifically showing many **charset conversion (`cnvt`) payloads** rather than human-editable source.
+- **What is identifiable:**
+  - Repeated ICU converter markers and metadata-like strings: `cnvt`, Unicode copyright text.
+  - Many converter IDs such as `ibm-37_P100-1995`, `ibm-420_X120-1999`, `ibm-424_P100-1995`, `ibm-437_P100-1995`, `ibm-500_P100-1995`, `ibm-5471_P100-2006`, etc.
+  - Large dense numeric tables and index-like blocks consistent with compiled mapping tables (single-byte/multi-byte codepage maps and reverse maps).
+- **Important symbols/configuration in this chunk:**
+  - Encoding/version tags embedded in converter names (`P100-1995`, `X120-1999`, etc.).
+  - Multiple table regions with repeated fixed-width patterns and long runs of zero padding, indicating internal lookup/index sections.
+- **Dependencies:**
+  - Requires ICU runtime components that know this binary format/version.
+  - Likely consumed by Wine NLS/locale/text conversion paths through ICU conversion APIs.
+- **Integration role:**
+  - Acts as a runtime data blob for legacy and international encoding conversion support.
+  - Not intended for manual editing; behavior changes come from rebuilding/replacing ICU data packages.
+- **Risks / maintenance concerns:**
+  - **Version skew risk:** mismatched ICU library vs. data bundle can break conversion lookups.
+  - **Opaque diffs:** binary changes are hard to review semantically.
+  - **Corruption sensitivity:** a single-byte corruption can invalidate multiple conversion tables.
+  - **Footprint/perf tradeoff:** broad converter coverage increases bundle size.
+- **Study notes / next steps:**
+  - Inspect with ICU tools (`icupkg -l`, `dumpconv`, `icuinfo`) to enumerate converters precisely.
+  - For regression analysis, extract converter list + checksums per entry, then compare across versions.
+  - Keep provenance/version metadata with this file to track ICU data updates and compatibility.

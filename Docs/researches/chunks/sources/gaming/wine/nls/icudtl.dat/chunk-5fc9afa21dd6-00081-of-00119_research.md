@@ -1,0 +1,17 @@
+## `sources/gaming/wine/nls/icudtl.dat` (chunk `20971520-21233664`)
+- **Purpose:** This chunk is part of ICU data (`icudtl.dat`), storing locale/CLDR resource payloads used for internationalization (localized territory/region names, locale metadata, string tables).
+- **What is visible here:** Binary resource-bundle structures with repeated `ResB` headers, index/offset tables, and many UTF-16LE text runs.
+- **Important symbols/config hints (observed):**
+  - Repeated resource markers: `ResB` (ICU resource bundle blocks).
+  - Locale-like keys/tags appear in payload (`ccp`, `doi_IN`, `ff_Latn_*`, `en_VU`, `en_ZW`, etc.).
+  - Large multilingual region-name tables (same countries/regions repeated in many languages/scripts).
+  - Region-group labels also appear (e.g., “unknown region”, macro-regions like East/West/North/South variants).
+- **Dependencies:** Consumed by ICU runtime code (resource-bundle loader); not human-edited source. Any caller using ICU locale APIs depends on this data.
+- **Integration role in this repo context:** Provides the language/region name data backing locale-sensitive UI/text behavior in Wine-distributed components that rely on ICU (including embedded browser/runtime stacks).
+- **Risks:**
+  - Byte-level edits can break bundle offsets/checks and corrupt all downstream locale lookups.
+  - Missing/corrupt entries typically cause fallback behavior, wrong display names, or runtime load failures.
+  - Size/duplication across many locales increases package footprint.
+- **Study notes:**
+  - Treat as generated binary asset; inspect with ICU tools (`icupkg`) or UTF-16LE string extraction (`strings -el`) rather than manual editing.
+  - If auditing changes, compare by extracted resource keys/locale coverage, not raw hex diffs alone.

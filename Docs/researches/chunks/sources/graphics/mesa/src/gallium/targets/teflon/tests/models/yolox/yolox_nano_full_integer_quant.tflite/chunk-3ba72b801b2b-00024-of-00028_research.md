@@ -1,0 +1,21 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/yolox/yolox_nano_full_integer_quant.tflite` (chunk `3ba72b801b2b-00024-of-00028`)
+
+- **Purpose (from this chunk):** Binary payload segment of a `.tflite` model; this region appears to be data tables/tensor buffers rather than schema/header metadata or human-readable config.
+- **Observed structure:**  
+  - Repeated little-endian integer patterns with long runs of incrementing small values (`0..n`) and fixed markers (notably bytes corresponding to `T`, later `U`, `V`).  
+  - Strongly regular/block-like layout, consistent with serialized constant tensors, index grids, or quantized parameter blocks.
+- **Important symbols/config in-chunk:**  
+  - No readable op names, tensor names, or JSON/text config in this slice.  
+  - Only low-level numeric patterns are visible; semantic labels are not recoverable from this chunk alone.
+- **Dependencies:**  
+  - Interpreted by TensorFlow Lite FlatBuffer runtime tooling/interpreter (and whatever Mesa/Teflon test harness loads this model).
+- **Integration role:**  
+  - Test asset content for YOLOX-nano full-integer quantized inference in Gallium/Teflon tests; this chunk contributes to model runtime constants used during inference.
+- **Risks / maintenance concerns:**  
+  - Opaque binary data is hard to diff/review; corruption or accidental byte changes are difficult to detect by inspection.  
+  - Chunk-only analysis cannot verify tensor meaning, quant scales/zero-points, or op compatibility.  
+  - Large repetitive blocks may hide subtle truncation/alignment issues if file integrity is compromised.
+- **Study notes / next verification steps:**  
+  - Parse full file with TFLite tooling (`flatc`/Netron/`tflite_model_analyzer`) to map this byte range to specific tensors/buffers.  
+  - Cross-check buffer indices, tensor shapes, and quantization params against expected YOLOX-nano INT8 graph.  
+  - Add checksum/size validation in test asset pipeline to guard against silent binary drift.

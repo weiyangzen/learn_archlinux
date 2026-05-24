@@ -1,0 +1,13 @@
+### CHUNK Notes: [`Inter.var.woff2`](/home/sansha/Github/learn_archlinux/sources/desktop/xdg-desktop-portal/doc/website/fonts/Inter.var.woff2) (bytes `0-262144`)
+- **Purpose**: This is a binary webfont asset (`wOF2` magic header), likely used by the xdg-desktop-portal docs website for UI/document typography.
+- **Important symbols/config visible in chunk**:  
+  - `wOF2` container signature confirms WOFF2 format.  
+  - OpenType table tags like `HVAR` and `STAT` appear in cleartext, indicating variable-font machinery (metrics/style-attribute support).  
+  - Most content is compressed binary glyph/table payload and not human-reviewable at source level.
+- **Dependencies**: Browser font stack support for WOFF2 + OpenType variable fonts; CSS `@font-face` rules elsewhere in the docs site must reference this file.
+- **Integration role**: Static frontend asset in docs build/runtime; no direct executable logic, but strongly affects text rendering, spacing consistency, and perceived visual quality.
+- **Risks**:  
+  - Large binary blob can impact page load if not subset/cached well.  
+  - Binary diffs are opaque in code review (hard to audit changes).  
+  - Potential licensing/compliance drift if font source/version changes without metadata tracking.
+- **Study notes**: For deeper analysis, decompress and inspect tables (`woff2_decompress` or `fonttools/ttx`) to confirm axes, naming tables, glyph coverage, and exact versioning; this chunk alone is insufficient for full structural verification.

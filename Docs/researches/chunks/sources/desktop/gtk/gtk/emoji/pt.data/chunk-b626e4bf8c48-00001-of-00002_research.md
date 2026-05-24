@@ -1,0 +1,25 @@
+## `sources/desktop/gtk/gtk/emoji/pt.data` (CHUNK `chunk-b626e4bf8c48-00001-of-00002`, bytes `0-262144`)
+
+- **Purpose**: Binary locale data for GTK emoji search/indexing in Portuguese (`pt`), mapping emoji entries to localized names and keyword aliases.
+- **Observed structure in this chunk**: Repeating binary records with null-delimited strings and control bytes. Each record appears to include an emoji label in English, a Portuguese display name, English keyword list, Portuguese keyword list, and compact numeric metadata (likely offsets/index tables for fast lookup).
+- **Important symbols/configuration**:
+  - Dense use of `\0` separators between fields.
+  - Repeated low-level byte blocks before/after text fields suggest fixed-format headers/record descriptors.
+  - Extensive keyword synonym coverage (emotion, objects, places, flags, etc.) indicating this file supports search relevance rather than UI rendering.
+- **Dependencies**:
+  - Consumed by GTK emoji picker/search components.
+  - Depends on UTF-8-safe handling of Portuguese strings and diacritics.
+  - Likely generated from CLDR/emoji metadata tooling rather than hand-authored.
+- **Integration role**:
+  - Runtime locale payload used when user language is Portuguese.
+  - Enables localized emoji discovery through search terms and aliases.
+  - Complements other locale `.data` files with identical schema.
+- **Risks**:
+  - Manual edits are high risk due to binary packing and index offsets.
+  - Corruption or mismatched record metadata can break lookup/search.
+  - Localization quality drift is visible risk (inconsistent synonyms, regional phrasing, occasional odd translations/typos).
+  - Emoji/version skew risk if Unicode set updates but locale payload is stale.
+- **Study notes**:
+  - Treat this as generated artifact; find generator/source tables before modifying.
+  - Compare with sibling locale files to confirm record schema and versioning.
+  - Validate with GTK emoji search tests after regeneration, especially Portuguese query matching and new emoji coverage.

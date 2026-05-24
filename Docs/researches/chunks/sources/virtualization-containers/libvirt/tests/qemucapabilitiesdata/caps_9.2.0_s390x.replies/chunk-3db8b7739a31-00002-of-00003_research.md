@@ -1,0 +1,26 @@
+## CHUNK Notes: [caps_9.2.0_s390x.replies](/home/sansha/Github/learn_archlinux/sources/virtualization-containers/libvirt/tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies)
+
+- **Purpose (this chunk):** Captures mid-file QMP reply fixtures for s390x/QEMU 9.2 capability probing: a large schema/type catalog, accelerator check, QOM type inventory, and per-device property introspection results.
+- **Important symbols/configuration:**
+  - Massive `meta-type` schema table (`enum`, `object`, `alternate`, arrays) with numeric type IDs (`450`–`796` range shown), including many feature flags (`deprecated`, `unstable`) and virtio/block/chardev/crypto/network/audio definitions.
+  - `query-kvm` reply: `enabled: true`, `present: true` (KVM usable on this target in fixture).
+  - `qom-list-types`: broad s390x-heavy object tree (many `s390-ccw-virtio-*` machines, `*-s390x-cpu` models, `virtio-*-ccw`, `vfio-*`, `iommufd`, `s390-pv-guest`, `tls-creds-*`, `secret_keyring`, etc.).
+  - `device-list-properties` snapshots for key devices:
+    - virtio block/net/scsi (`-pci` and `-ccw`) with queueing/offload/migration/iommu knobs.
+    - passthrough/storage/display (`vfio-pci`, `scsi-hd`, `usb-redir`, `usb-storage`, `virtio-gpu-pci`, `virtio-gpu-device`).
+  - Explicit negative probes: `DeviceNotFound` for `ide-hd`, `PIIX4_PM`, `kvm-pit`, `ICH9-LPC` (important architecture/machine absence signals on s390x).
+- **Dependencies shown in chunk:**
+  - QEMU QMP monitor command set (`qom-list-types`, `device-list-properties`, `query-kvm`).
+  - s390x machine model family (`s390-ccw-virtio-*`, CCW bus devices) and KVM acceleration.
+  - Libvirt test harness depends on exact reply structure/content for capability parsing.
+- **Integration role in libvirt:**
+  - Acts as golden input for `qemucapabilities` parsing tests, letting libvirt infer supported devices/properties/features for s390x and validate architecture-specific behavior (including missing x86-centric devices).
+- **Risks / fragility points:**
+  - Numeric schema IDs and large enum/property sets are highly version-coupled; minor QEMU updates can churn defaults/order and break fixtures.
+  - `x-*` properties and `unstable` markers are intentionally non-stable across releases.
+  - Deprecated fields still present (`opened`, `drive-backup`, `memory` chardev type, etc.) can create parser edge cases.
+  - Negative probes must remain architecture-aware; otherwise false regressions appear when device presence differs by target.
+- **Study notes:**
+  - Treat this chunk as a **capability surface snapshot**, not normative API docs.
+  - Group analysis by command block (`schema` → `kvm` → `qom types` → `device properties` → `errors`) to map parser expectations cleanly.
+  - Compare PCI vs CCW property sets to understand libvirt’s transport/bus-specific handling on s390x.

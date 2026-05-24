@@ -1,0 +1,23 @@
+### FILE: [ibm88v01.xml](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/valid/P88/ibm88v01.xml)
+
+- **Purpose**: Conformance input marked `valid` for IBM XML Test Suite case `P88`; it checks that the parser accepts a processing-instruction target containing many Unicode digit-range characters declared legal for spec production `88` (as referenced by the suite comment).
+- **Important symbols/configuration**:
+  - XML declaration: `version="1.0" encoding="UTF-8"`.
+  - Internal DTD subset with `<!ELEMENT book ANY>`.
+  - One PI in DTD subset: target text encodes many range markers (e.g., `30-0_39-9`, `0966-०_096F-९`, etc.) and includes literal non-ASCII digits from multiple scripts.
+  - Minimal document body: `<book/>`.
+- **Dependencies**:
+  - UTF-8 decoding correctness.
+  - XML tokenizer/parser support for PI target name-character legality per the suite’s referenced production.
+  - DTD internal subset parsing (even though content model is trivial).
+- **Integration role in Qt test tree**:
+  - Acts as a **known-good** fixture under `.../xmlconf/ibm/valid/P88/` for `qxmlstream` XML conformance runs.
+  - Likely paired with invalid P88 cases to verify accept/reject boundaries.
+- **Risks / failure modes**:
+  - Unicode handling regressions (mis-decoding multibyte chars or character-class table bugs) can cause false rejection.
+  - XML version/production-number interpretation mismatches could make results differ across parsers.
+  - Editing with non-UTF-8 tools can silently corrupt literals and invalidate the test.
+- **Study notes**:
+  - This file is structurally simple; almost all value is in the PI target character set.
+  - When debugging failures, inspect tokenizer classification of name/PI-target chars rather than element/DTD logic.
+  - Cross-check with neighboring `P88` files to map exact boundary expectations (valid vs invalid ranges).

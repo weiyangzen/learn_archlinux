@@ -1,0 +1,28 @@
+## `sources/multimedia/gstreamer/subprojects/gst-docs/symbols/symbol_index.json` (chunk `chunk-adb718851d36-00003-of-00012`)
+
+- **Purpose**: This chunk is part of a large generated symbol index (string list) for GStreamer docs, likely used for symbol lookup/search/navigation rather than runtime logic.
+- **Chunk scope**: Mid-file alphabetical span from roughly `GstK*` through `GstX264Enc*`; it is not a standalone valid JSON fragment.
+- **Important symbol patterns**:
+  - `TypeName` entries (classes/elements), e.g. `GstPad`, `GstPipeline`, `GstVideoDecoder`.
+  - Pad templates via `!`, e.g. `GstPlayBin!video_%u`.
+  - GObject properties via `:`, e.g. `GstRTSPSrc:latency`.
+  - Signals/vfunc markers via `::`, e.g. `GstWebRTCBin::create-offer`.
+  - Struct fields via `.`, e.g. `GstVideoInfo.width`.
+  - Enum members via `::value`, e.g. `GstRTSPSrcBufferMode::auto`.
+- **Key domains represented in this slice**:
+  - Core framework objects (`GstObject`, `GstPad`, `GstPlugin`, `GstTask`, `GstStructure`).
+  - Playback/high-level bins (`GstPlay*`, `GstPlayer*`, `GstURIDecodeBin*`).
+  - RTP/RTSP/WebRTC stacks (`GstRtp*`, `GstRTSP*`, `GstWebRTC*`, `GstSDP*`).
+  - Hardware/video accel backends (`GstNv*`, `GstQsv*`, `GstVa*`, `GstVulkan*`, `GstMsdk*`).
+  - Container/codec/parser ecosystem (Matroska/MP4/MPEG/OGG/VPx/H26x/etc).
+- **Dependencies implied by symbol names**: Optional plugin families and platform backends are heavily represented (NVIDIA, Intel QSV/VA, Vulkan, WASAPI, V4L2, Qt/QML, RTSP server/client), indicating the index spans many subprojects/plugins, not just `gstreamer` core.
+- **Integration role**: Acts as a cross-plugin documentation index that can unify discoverability of elements, properties, signals, and enums across the full GStreamer stack.
+- **Risks / maintenance concerns**:
+  - Very large static index can become stale vs built binaries/plugins.
+  - Parser assumptions must handle special separators (`!`, `:`, `.`, `::`) correctly.
+  - Platform-specific symbols in one global index may surface unavailable features for a given build/OS.
+  - Duplicate-looking names (`GstPlay*` vs `GstPlayer*`) can confuse consumers if not namespaced cleanly.
+- **Study notes**:
+  - Treat this file as **generated metadata** first; avoid hand edits unless generation pipeline is unavailable.
+  - For reverse lookup, parse by delimiter class (`!`, `:`, `.`, `::`) to infer symbol kind quickly.
+  - This chunk is especially useful for mapping media networking capabilities (RTP/RTSP/WebRTC) and GPU backend coverage in docs.

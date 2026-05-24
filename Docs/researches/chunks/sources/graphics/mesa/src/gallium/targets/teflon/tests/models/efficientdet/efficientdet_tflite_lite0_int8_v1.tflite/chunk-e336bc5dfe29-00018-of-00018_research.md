@@ -1,0 +1,22 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/efficientdet/efficientdet_tflite_lite0_int8_v1.tflite` (chunk `e336bc5dfe29-00018-of-00018`)
+
+- **Purpose (observed from chunk):** Tail section of a TFLite FlatBuffer model for EfficientDet Lite0 INT8 test data, containing late graph tensors/weights/metadata and serving signature strings.
+- **Important symbols/config visible:**
+  - Repeated block-layer names: `efficientnet-lite0/blocks_{0..7}/conv2d`, `conv2d_1/Conv2D`, `depthwise_conv2d/depthwise`, `tpu_batch_normalization(_1/_2)/FusedBatchNormV3`.
+  - FPN resize constants: `fpn_cells/cell_2/fnode{0..3}/resample_1_* /ResizeNearestNeighbor/size`.
+  - Shape constants: `Reshape_8/shape`, `Reshape_9/shape`.
+  - Signature/input/output-ish markers: `serving_default_images:0`, `TFLite_Detection_PostProcess`, and a `stack` buffer name.
+  - Large contiguous float/int8-like binary arrays consistent with packed parameters.
+- **Dependencies implied by symbols:**
+  - TensorFlow Lite runtime / FlatBuffer model loader.
+  - Support for builtin ops (`Conv2D`, `DepthwiseConv2D`, `ResizeNearestNeighbor`, `Reshape`) and detection postprocess op (`TFLite_Detection_PostProcess`).
+- **Integration role in repo:**
+  - Static test model artifact under Gallium `teflon` target tests; likely used to validate inference path/operator support and postprocess behavior in Mesa test runs.
+- **Risks / pitfalls:**
+  - Binary-only artifact is hard to diff/review; corruption is hard to spot without model tooling.
+  - `TFLite_Detection_PostProcess` compatibility is runtime-sensitive (custom/builtin variant differences across delegates/backends).
+  - INT8 model correctness depends on quantization params elsewhere in FlatBuffer; mismatched runtime handling can silently degrade outputs.
+- **Study notes / next checks:**
+  - Use Netron or `flatc`/TFLite schema tools to dump full operator list, tensor shapes, and quantization scales/zero-points.
+  - Verify exact postprocess options (NMS thresholds, max detections, class handling).
+  - Confirm test harness expects this model’s input/output ordering and signature names (notably `serving_default_images:0`).

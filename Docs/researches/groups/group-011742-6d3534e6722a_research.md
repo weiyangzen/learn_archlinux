@@ -1,0 +1,28 @@
+## FILE: `sources/desktop/plasma-desktop/applets/kicker/code/tools.js`
+
+- **Purpose:** QML JS helper library for Kicker action menus. It injects Favorites-related menu entries into an existing app action list and routes triggered actions either to Kicker model actions or Favorites model mutations.
+- **Key symbols:**
+  - `fillActionMenu(i18n, actionMenu, actionList, favoriteModel, favoriteId)`: lazily augments `actionList` with favorite actions, placing them before `"addToDesktop"|"addToTaskManager"|"addToPanel"` when present; otherwise appends with separator.
+  - `createFavoriteActions(...)`: builds either a single add/remove favorite action (single-activity mode) or a `"Show in Favorites"` submenu with per-activity toggles (multi-activity mode).
+  - `triggerAction(model, index, actionId, actionArgument)`: dispatches `_kicker_favorite_*` actions internally; forwards others to `model.trigger(...)` and returns its `closeRequested`.
+  - `handleFavoriteAction(actionId, actionArgument)`: executes favorite model operations (`add/remove`, `add/remove/set` per activity).
+- **Important configuration/behavior:**
+  - Uses `.pragma library` (shared JS library semantics in QML).
+  - Multi-activity path activates when `favoriteModel.activities.activities.length > 1`.
+  - Uses sentinel `":global"` for “all activities”, and `favoriteActivity: ""` for that action argument.
+  - Capacity guard for adding favorites: allowed only if `maxFavorites === -1` or `count < maxFavorites`.
+- **Dependencies/contracts:**
+  - `i18n(...)` translation function.
+  - `actionMenu.actionList` writable property.
+  - `favoriteModel` API: `enabled`, `isFavorite`, `count`, `maxFavorites`, `activities`, `linkedActivitiesFor`, `activityNameForId`, `add/removeFavorite`, `add/removeFavoriteTo/From`, `setFavoriteOn`.
+  - `model.trigger(index, actionId, actionArgument)` for non-favorite actions.
+- **Integration role:** This file is the glue between UI menu composition (Kicker/Kickoff delegate expectations) and backend favorite/activity state changes, while preserving existing app-provided action behavior.
+- **Risks / edge cases:**
+  - `triggerAction` assumes `actionId` is a string (`startsWith`); invalid/undefined `actionId` would throw.
+  - Null guard in `handleFavoriteAction` checks `=== null` but not `undefined`.
+  - Multi-activity branch assumes `favoriteModel.activities.activities` exists once `activities !== undefined`.
+  - Favorite actions return no `closeRequested`; menu-close behavior depends on caller defaults.
+- **Study notes:**
+  - Custom action IDs are all `_kicker_favorite_*`; this prefix is the dispatch boundary.
+  - Ordering logic intentionally mirrors Kickoff behavior to keep consistent UX.
+  - `Array.from(actionList)` avoids mutating original model-backed list and avoids historical Qt crash noted in comment.

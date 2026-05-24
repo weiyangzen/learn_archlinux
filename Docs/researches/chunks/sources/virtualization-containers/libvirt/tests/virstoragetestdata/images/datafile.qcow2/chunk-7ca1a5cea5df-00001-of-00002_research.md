@@ -1,0 +1,20 @@
+## `sources/virtualization-containers/libvirt/tests/virstoragetestdata/images/datafile.qcow2` (chunk `0-262144`)
+- **Purpose**: Binary QCOW2 test fixture (not source code). The path and header indicate it is used by libvirt storage tests (`virstoragetestdata`) to validate image-metadata handling.
+- **Important symbols/config seen in chunk**:
+  - QCOW2 magic: `QFI\xfb`
+  - Version marker appears to be **v3**
+  - Embedded feature/extension strings include: `dirty bit`, `corrupt bit`, `external data file`, `compression type`, `extended L2 entries`, `lazy refcounts`, `bitmaps`, `raw external data`
+  - Also contains `DATA` / `raw`, suggesting external/raw data-file linkage metadata is present.
+- **Dependencies**:
+  - QCOW2 consumers/producers in QEMU tooling (`qemu-img`, block layer metadata rules)
+  - Libvirt test code that loads/parses this fixture (likely via storage driver or helper code)
+- **Integration role**:
+  - Acts as a deterministic on-disk artifact for tests that need realistic QCOW2 metadata states (especially compatibility/feature-bit handling, and likely external data-file scenarios).
+- **Risks**:
+  - Opaque binary: hard to review in diffs; easy to accidentally corrupt.
+  - Tool-version drift: regenerating with newer `qemu-img` can alter metadata layout and break strict tests.
+  - Tests may be brittle if they assume exact offsets/byte patterns instead of semantic metadata.
+- **Study notes**:
+  - This is a **partial view** (chunk 1/2), so conclusions should stay limited to header/early metadata.
+  - Most of the shown region is zero-filled, consistent with sparse metadata space.
+  - To validate semantics, inspect with `qemu-img info --output=json datafile.qcow2` and compare with related fixtures in the same testdata tree.

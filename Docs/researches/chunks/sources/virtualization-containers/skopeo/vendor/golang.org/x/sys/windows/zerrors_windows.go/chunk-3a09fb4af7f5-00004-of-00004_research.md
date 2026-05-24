@@ -1,0 +1,13 @@
+### [zerrors_windows.go](/home/sansha/Github/learn_archlinux/sources/virtualization-containers/skopeo/vendor/golang.org/x/sys/windows/zerrors_windows.go) (chunk `786432-945502`)
+- **Purpose**: This chunk is the tail of a generated `const` table defining Windows `NTStatus` numeric codes (`STATUS_*`) for Go’s `golang.org/x/sys/windows` package.
+- **Important symbols/config**: Hundreds of `STATUS_* NTStatus = 0x...` constants, spanning domains like PnP, cloud files, graphics, BitLocker (`FVE`), firewall/WFP (`FWP`), NDIS, TPM/PCP, Hyper-V (`HV`/`VID`), VHD/VHDX, storage spaces, Secure Boot, and app execution.
+- **Data shape insight**: Hex prefixes encode severity classes in NTSTATUS patterns (`0xC...` error, `0x8...` warning, `0x4...` informational, `0x0...` success), useful when triaging raw status values.
+- **Dependencies**: Relies on `NTStatus` type and package context defined earlier in the same file/package; no runtime logic in this chunk (constant declarations only).
+- **Integration role**: Provides canonical symbolic names for low-level Windows return codes so higher-level syscall wrappers and callers can compare/branch on specific NTSTATUS values without hardcoding literals.
+- **Risks**:  
+  - Vendor snapshot can lag newer Windows SDK status codes.  
+  - Manual edits are brittle; this file is typically generated and should be updated via upstream generation flow.  
+  - Misinterpreting NTSTATUS as Win32 `ERROR_*`/`HRESULT` can cause incorrect error handling paths.
+- **Study notes**:  
+  - Treat this as a reference dictionary, not behavior-bearing code.  
+  - For debugging, map observed numeric status to these symbols first, then trace to subsystem family (`STATUS_TPM_*`, `STATUS_HV_*`, etc.) to narrow root cause quickly.

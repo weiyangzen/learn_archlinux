@@ -1,0 +1,23 @@
+## CHUNK `chunk-f61c74bee677-00003-of-00013` — [`sources/graphics/vulkan-headers/registry/vk.xml`](/home/sansha/Github/learn_archlinux/sources/graphics/vulkan-headers/registry/vk.xml)
+
+- **Purpose**: This slice is a dense registry block of Vulkan `<type>` definitions (mostly `struct`, some `union`) that describe feature toggles, property/limit query payloads, pipeline/create-info extensions, and ray tracing/acceleration-structure data models. It is metadata, not implementation code.
+- **Important symbols/configuration**: Key schema attributes here are `structextends`, `alias`, `returnedonly`, `requiredlimittype`, `limittype`, `len`, `optional`, `selector`, `featurelink`, and `noautovalidity`. These govern `pNext` chain eligibility, extension/core aliases, input vs output usage, limit semantics, and validation expectations.
+- **Major API clusters in this chunk**:
+  - Android/external format interop, conditional rendering, memory model, 8-bit/int64/atomic feature structs.
+  - Extensive NV/KHR/EXT feature/property pairs for rasterization, shading rate, mesh/task shaders, transform feedback, performance queries, diagnostics, robustness, portability, mutable descriptors, and dynamic state.
+  - Ray tracing evolution: legacy NV (`VkGeometryNV`, `VkRayTracingPipelineCreateInfoNV`) and KHR (`VkAccelerationStructure*KHR`, `VkRayTracingPipelineCreateInfoKHR`, `VkDeviceOrHostAddress*KHR`) models coexist.
+  - Core promotions aggregated in `VkPhysicalDeviceVulkan11Features/Properties` through `Vulkan14Features/Properties`.
+  - Copy command v2 family (`VkBufferCopy2`, `VkCopyBufferInfo2`, `VkBlitImageInfo2`, etc.) plus `KHR` aliases.
+- **Dependencies**: Depends heavily on previously defined Vulkan base handles/enums/flags (`VkStructureType`, `VkFormat`, `VkDeviceAddress`, `VkPipeline*`, etc.), platform types (`HMONITOR`, `GgpFrameToken`), and extension-specific enums/flags from other registry sections.
+- **Integration role**: This registry data drives generated headers and API metadata (type declarations, aliasing, validation rules, and capability query plumbing). Engine/runtime code consumes the resulting generated C interfaces and uses these structs in feature/property discovery and object creation.
+- **Risks and pitfalls**:
+  - Alias/promotion confusion (`NV`/`KHR`/`EXT`/core names) can cause wrong feature gating.
+  - `len`/count field mismatches and `noautovalidity` members require manual correctness checks.
+  - Union selector misuse (`VkAccelerationStructureGeometryDataKHR`, performance/stat unions) can corrupt interpretation.
+  - Host/device address unions (`VkDeviceOrHostAddress*KHR`) are easy to misuse across build paths.
+  - `VkAccelerationStructureInstanceKHR` includes bitfields with non-normative C layout note; serialization/ABI assumptions are risky.
+  - Chunk ends mid-struct (`VkCustomResolveCreateInfoEXT`), so this is incomplete context.
+- **Study notes**:
+  - Track extension lineage per feature: `NV -> KHR -> core Vulkan1x` to avoid duplicated handling.
+  - Build a map of `Feature struct -> Property struct -> Create/State struct` triplets for each subsystem.
+  - Treat `limittype` values (`exact`, `min`, `max`, `pot`, `bitmask`, `noauto`) as normative constraints when implementing capability checks.

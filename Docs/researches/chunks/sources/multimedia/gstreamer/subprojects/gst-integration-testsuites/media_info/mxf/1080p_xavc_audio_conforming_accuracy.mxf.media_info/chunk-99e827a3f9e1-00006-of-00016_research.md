@@ -1,0 +1,27 @@
+### `sources/multimedia/gstreamer/subprojects/gst-integration-testsuites/media_info/mxf/1080p_xavc_audio_conforming_accuracy.mxf.media_info` (chunk `00006/00016`)
+
+- **Purpose (from this chunk):** Serialized per-frame reference metadata for an MXF sample, plus embedded MXF structural tags. This chunk mostly covers frame records (`id` ~2052–3011) and then a large `tags` blob describing package/track structure.
+- **Important symbols/fields:**
+  - `frame` attributes: `id`, `duration`, `pts`, `running-time`, `checksum`, `is-keyframe`, `dts`, `offset`, `offset-end`.
+  - `duration` alternates `16683333/16683334` ns, matching ~`60000/1001` fps cadence.
+  - `dts`, `offset`, `offset-end` are often `18446744073709551615` (UINT64 max sentinel; effectively unknown/not set).
+  - Late chunk pattern: checksums converge to mostly two repeated hashes (`9c1dbef...` and `5be2800...`), suggesting long repeated visual content in this region.
+- **Configuration/metadata exposed in tags:**
+  - `audio-codec="Uncompressed 24-bit AES3 audio"`, `bitrate=1152000`.
+  - `mxf-structure` includes `preface`, `identification`, `content-storage`, `material-package`, `timeline-track`, `sequence`, `source-clip`.
+  - Identification indicates Adobe tooling (`company-name "Adobe Inc."`, `product-name "Premiere Pro"`, `version-string "14.0.3"`, `platform "win32"`), with timestamps around `2020-09-29 16:42:41.078`.
+  - Edit rate repeatedly shown as `60000/1001`; sequence durations shown as `3012`.
+- **Dependencies (implied):**
+  - Depends on GStreamer media-info/validation parsers that can consume this XML-like schema and compare `checksum`/timing fields.
+  - Relies on MXF semantic decoding for the embedded `mxf-structure` tag payload.
+- **Integration role in test suite:**
+  - Acts as a golden reference artifact for integration tests of MXF demux/decode timing and conformance (especially A/V alignment and track mapping for XAVC+AES3 content).
+  - Frame-by-frame checksums plus PTS cadence allow regression detection in decode output and timestamp generation.
+- **Risks / things to watch:**
+  - Sentinel max values for `dts/offset` can be misinterpreted as real values if parser handling is weak.
+  - Very large escaped `mxf-structure` strings are fragile for parsers and diffs.
+  - Repeated checksum region could mask subtle decode errors if only uniqueness is checked; tests should still validate timing continuity.
+- **Study notes for next chunks:**
+  - Confirm where stream boundaries begin/end and whether this repeated-checksum segment corresponds to tail padding/slate/static frames.
+  - Correlate `duration=3012 @ 60000/1001` with total frame count and final `pts` to verify exact timeline math.
+  - Track IDs 2+ appear to represent essence tracks; map each `data-definition` to video/audio roles when full file context is available.

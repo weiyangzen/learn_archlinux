@@ -1,0 +1,58 @@
+# Folder Research: sources/multimedia/ffmpeg/libswresample/arm
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 6
+- Recursive files: 6
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/multimedia/ffmpeg/libswresample/arm/Makefile`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/ffmpeg/libswresample/arm/audio_convert_init.c`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/ffmpeg/libswresample/arm/audio_convert_neon.S`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/ffmpeg/libswresample/arm/neontest.c`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/ffmpeg/libswresample/arm/resample.S`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/ffmpeg/libswresample/arm/resample_init.c`
+
+- Status: `OK`
+- Source group: `group-023606-4d869d23db95`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

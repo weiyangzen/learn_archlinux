@@ -1,0 +1,21 @@
+## CHUNK Notes — `sources/multimedia/gstreamer/subprojects/gst-integration-testsuites/media_info/mxf/1080p_xavc_audio_conforming_accuracy.mxf.media_info` (chunk-99e827a3f9e1-00002-of-00016)
+
+- **Purpose (in this chunk):** Mid-file XML-like per-frame metadata table used as deterministic reference data for an MXF/XAVC conformance test asset.
+- **Observed symbols/fields:**
+  - Repeated `<frame .../>` entries with `id`, `duration`, `pts`, `running-time`, `checksum`, plus `is-keyframe`, `offset`, `offset-end`, `dts`.
+  - `duration` alternates `16683333` / `16683334` ns, matching ~59.94 fps frame pacing (`60000/1001`).
+  - `pts` and `running-time` advance monotonically and appear equal in this segment.
+  - `is-keyframe="true"` for every visible frame (consistent with all‑I/intra encoding behavior).
+  - `dts`, `offset`, `offset-end` are frequently `18446744073709551615` (uint64 max sentinel for unknown/not-set).
+  - `checksum` is a 32-hex digest per frame (likely golden-frame validation hash).
+- **Chunk scope:** Visible IDs run roughly `1078` to `2147` (end truncated), covering about `17.98s` to `35.82s` PTS.
+- **Dependencies/integration role:** Likely consumed by GStreamer integration test tooling as a golden media-info baseline to verify decode/timestamp/checksum stability for this MXF sample.
+- **Risks/fragility:**
+  - Extremely large, repetitive golden data is brittle; tiny timestamp/hash drift can fail tests.
+  - Sentinel max-uint64 values can break consumers that use signed integers or assume valid offsets/DTS.
+  - Precision/rounding handling for alternating frame durations is critical; naive fps assumptions can introduce off-by-one-frame timing errors.
+  - Chunk/file integrity matters: this chunk ends mid-entry, so standalone parsing is impossible without full file context.
+- **Study notes:**
+  - Treat this as **reference output**, not hand-maintained logic.
+  - When debugging failures, compare first mismatch in `id/pts/checksum` to locate decode vs timestamp regression.
+  - Validate parser behavior around sentinel values and alternating frame durations before blaming codec behavior.

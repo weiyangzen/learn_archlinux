@@ -1,0 +1,26 @@
+## `sources/virtualization-containers/buildah/vendor/golang.org/x/net/idna/tables12.0.0.go` (chunk `a4260c134bab-00001-of-00002`)
+
+- **Purpose:** Generated Unicode/IDNA lookup tables and trie logic for `golang.org/x/net/idna`, specifically for Unicode **12.0.0**. This chunk is mostly data plus UTF-8 trie lookup routines.
+- **Configuration/Versioning:**  
+  - Build tag: `//go:build go1.14 && !go1.16` (toolchain-specific table variant).  
+  - `const UnicodeVersion = "12.0.0"`.
+- **Important symbols:**  
+  - `mappings`, `xorData`: compressed mapping payloads used by higher-level IDNA mapping/normalization code.  
+  - `idnaTrie` + constructors/lookup methods: `lookup`, `lookupUnsafe`, `lookupString`, `lookupStringUnsafe`, `lookupValue`.  
+  - Table data: `idnaValues` (dense blocks), `idnaIndex` (multi-byte UTF-8 trie index), `idnaSparseOffset`, `idnaSparseValues` (sparse ranges).  
+  - `lookupValue` split: `n < 125` uses dense block lookup; otherwise delegates to sparse lookup (`idnaSparse.lookup`).
+- **Dependencies (visible/inferred):**  
+  - Internal package symbols not fully shown in this chunk: `idnaSparse`, `valueRange`, and sparse lookup implementation.  
+  - Consumed by other `idna` package logic that interprets returned `uint16` class/mapping values.
+- **Integration role:**  
+  - Core low-level classifier for IDNA processing of domain labels.  
+  - Converts leading UTF-8 sequence into a trie value used by validation/mapping stages; supports both checked and unchecked fast paths.
+- **Risks/maintenance concerns:**  
+  - Large generated constants are hard to review manually; correctness depends on generator and source Unicode data.  
+  - Version pinning to Unicode 12.0.0 can diverge from newer IDNA/Unicode behavior.  
+  - `lookupUnsafe`/`lookupStringUnsafe` require valid full UTF-8 rune input; misuse can cause wrong classification.  
+  - Subtle error signaling (`(0, sz)` patterns for malformed/incomplete UTF-8) must be handled correctly by callers.
+- **Study notes:**  
+  - Focus on call sites that decode the returned `uint16` semantic bits (e.g., PVALID/disallowed/mapped behavior).  
+  - Compare this file with other versioned `tables*.go` files to understand update mechanics across Go/build tags.  
+  - Chunk is partial; trailing table/range data and possibly helper types are in chunk 2.

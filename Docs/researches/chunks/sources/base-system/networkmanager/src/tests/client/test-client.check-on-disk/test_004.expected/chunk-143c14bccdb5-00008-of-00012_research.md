@@ -1,0 +1,25 @@
+## `src/tests/client/test-client.check-on-disk/test_004.expected` (chunk `143c14bccdb5-00008-of-00012`)
+
+- **Purpose**: Golden-output fixture for `test-client.py:test_004()`, capturing expected `nmcli` stdout for many command variants (`dev show`, `device wifi list`, `dev status`, `con show`, `dev lldp list`) across `C` and `pl_PL.UTF-8` locales, with tabular/terse/multiline modes and color enabled.
+- **Important symbols/configuration**:
+  - Device/property namespaces: `GENERAL.*`, `CAPABILITIES.*`, `INTERFACE-FLAGS.*`, `WIFI-PROPERTIES.*`, `IP4.*`, `IP6.*`, `DHCP4.OPTION[*]`, `DHCP6.OPTION[*]`, `CONNECTIONS.*`.
+  - Wi-Fi AP records: `AP[n]` blocks with `SSID`, `BSSID`, `CHAN`, `BAND`, `SECURITY`, `WPA-FLAGS`, `RSN-FLAGS`, `DBUS-PATH`.
+  - Connection records: VPN (`con-vpn-1`), ethernet (`con-1`), wifi (`con-xx1`), including UUID placeholders like `UUID-con-vpn-1-REPLACED-...`.
+  - LLDP neighbor records on `eth0` (`NEIGHBOR[n].*`).
+  - Locale-sensitive tokens (`yes/no` vs `tak/nie`, `activated` vs `aktywowano`, `Mb/s` formatting with narrow spaces).
+- **Dependencies**:
+  - Depends on deterministic NetworkManager test environment with synthetic devices (`wlan0`, `eth0`, `eth1`, two `wlan1` entries on different D-Bus paths).
+  - Depends on locale data and exact `nmcli` formatting behavior, including ANSI color escape codes and field ordering.
+  - Coupled to `test-client.py` invocation matrix (locations ~594–680 in this chunk).
+- **Integration role**:
+  - Acts as the baseline for on-disk comparison in client integration tests; validates rendering and filtering (`-f ...`, `bssid ...`, per-device queries) rather than business logic alone.
+  - Confirms consistency between `dev show` and `device show`, and between terse/tabular/multiline presentations of the same underlying state.
+- **Risks/fragility**:
+  - Highly brittle to formatting changes: spacing, translated strings, Unicode thin spaces, ANSI sequences, and ordering.
+  - Duplicate interface name (`wlan1` on `/Devices/4` and `/Devices/5`) can break assumptions in parsers/tests expecting unique `DEVICE`.
+  - Placeholder/randomized network values and long snapshots make manual diff review noisy.
+  - Chunk ends mid-record (truncated), so full command block continuity must be verified in adjacent chunks.
+- **Study notes**:
+  - Treat this file as an output contract for CLI UX stability.
+  - When updating `nmcli` output formatting, expect broad fixture churn across locale + mode combinations.
+  - Pay special attention to fields that intentionally repeat under different selectors (`COMMON`, `ALL`, custom `-f` lists) and to localization boundaries (keys mostly stable, many values localized).

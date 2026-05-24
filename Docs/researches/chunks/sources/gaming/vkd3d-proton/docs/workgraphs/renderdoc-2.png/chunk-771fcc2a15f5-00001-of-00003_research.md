@@ -1,0 +1,27 @@
+### `sources/gaming/vkd3d-proton/docs/workgraphs/renderdoc-2.png` (CHUNK `00001/00003`)
+
+- **Purpose (from path + header):** Binary PNG documentation asset, likely a RenderDoc screenshot used in `docs/workgraphs` guidance.
+- **Observed structure/symbols:**
+  - PNG signature present.
+  - `IHDR` indicates:
+    - Width: `0x0000095F` → **2399 px**
+    - Height: `0x0000053A` → **1338 px**
+    - Bit depth: `8`
+    - Color type: `6` (RGBA)
+  - `sBIT` chunk present (`08 08 08 08`).
+  - `tEXt` chunk includes `Software=gnome-screenshot`.
+  - Large `IDAT` stream begins in this chunk (image payload).
+- **Configuration/dependencies:**
+  - Requires standard PNG decode support (no custom format).
+  - Consumed by doc renderers/site generators as a static asset.
+- **Integration role:**
+  - Serves as visual evidence/instruction in workgraph docs; likely referenced by nearby Markdown/RST pages (filename suggests a sequence: `renderdoc-2.png`).
+- **Risks / maintenance concerns:**
+  - Binary asset is hard to code-review/diff meaningfully.
+  - Large image dimensions can bloat repo/docs payload.
+  - Accessibility risk if docs rely only on image without descriptive caption/alt text.
+  - If auto-regenerated, metadata/chunk churn can create noisy commits.
+- **Study notes / next checks:**
+  - Decode full file (all chunks) to inspect actual UI content.
+  - Search docs for references to `renderdoc-2.png` and confirm contextual explanation exists.
+  - Consider optimization (lossless recompress) if size is high and quality permits.

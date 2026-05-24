@@ -1,0 +1,23 @@
+## Chunk Notes: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/ssdlite_mobiledet_coco_qat_postprocess.tflite` (bytes `1310720-1572864`)
+
+- **Purpose (from observable metadata):** This chunk is part of a quantized TFLite SSD-Lite MobileDet COCO model, likely used as a test asset in Mesa Gallium Teflon target tests. It contains serialized tensor data and layer metadata, not source code.
+- **What is visible here:** Mostly binary tensor payloads plus FlatBuffer string metadata for tensor/layer names.
+- **Important symbols seen in this chunk:**
+  - `FeatureExtractor/MobileDetEdgeTPU/...`
+  - `FusedConv_5`, `FusedConv_6`, `FusedConv_7`, `FusedConv_8`
+  - `IBN`, `IBN_1`, `IBN_7`
+  - `SeparableConv2d`
+  - `weights_quant/FakeQuantWithMinMaxVars`
+  - `Conv2D_Fold_bias`, `depthwise_Fold_bias`
+  - `BoxPredictor_5/ClassPredictor/Conv2D_bias`
+- **Configuration clues:** Repeated `FakeQuantWithMinMaxVars` and folded bias names strongly indicate **QAT/fake-quantized graph export** with folded conv/depthwise/bias tensors.
+- **Dependencies/integration role:** This file depends on a TFLite runtime/interpreter in the test stack; integration appears to validate model loading/inference behavior for the Teflon path using a realistic detector graph.
+- **Risks in this area:**
+  - Binary corruption or truncation is hard to notice in review.
+  - Quantization scale/zero-point mismatches can cause silent accuracy drift.
+  - Model updates create large opaque diffs with low reviewability.
+  - Backend/operator coverage issues (conv/depthwise/quant ops) may only surface at runtime.
+- **Study notes / next steps:**
+  - Use `strings` for quick symbol extraction and `xxd` for structural spot checks.
+  - Open with Netron or `flatc`/TFLite schema tools to inspect full subgraph/tensor metadata.
+  - Keep this artifact checksum-pinned in tests to detect accidental binary changes.

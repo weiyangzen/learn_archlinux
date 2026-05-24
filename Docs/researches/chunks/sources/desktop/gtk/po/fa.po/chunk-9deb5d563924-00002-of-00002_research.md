@@ -1,0 +1,22 @@
+### `sources/desktop/gtk/po/fa.po` (chunk `00002-of-00002`)
+- **Purpose**: Persian (`fa`) gettext catalog content for GTK desktop strings, heavily focused here on legacy UI labels and runtime error messages (file chooser, printing, icon/theme loading, image codec loaders, input methods, accessibility/devtools text).
+- **Important symbols/configuration**:
+  - `#~` marks **obsolete** entries (dominant in this chunk), so these are historical translations retained in PO history.
+  - `#, fuzzy` marks uncertain translations needing reviewer confirmation.
+  - `msgctxt` disambiguates identical English strings across domains (e.g., stock labels, media/navigation, input method menu).
+  - Plural and formatting-sensitive entries appear (`msgid_plural`, `%s`, `%d`, `%Id`, `%Iu`, `%ld`), plus mnemonic markers (`_`) for keyboard accelerators.
+- **Dependencies**:
+  - GNU gettext PO/MO toolchain (`msgfmt`, merge/update flows).
+  - GTK/GDK/GdkPixbuf string IDs and contexts; many messages correspond to codec backends (PNG/JPEG/TIFF/GIF/XPM/etc.) and GTK widgets/dialogs.
+- **Integration role**:
+  - Provides localized UI/error text for Persian users.
+  - In this chunk specifically, most content is archival/obsolete, so likely not emitted into current runtime catalogs unless reactivated.
+- **Risks**:
+  - Placeholder mismatches or malformed format specifiers can break runtime formatting.
+  - Mnemonic `_` collisions can harm keyboard accessibility.
+  - Fuzzy + obsolete entries can hide stale terminology and create maintenance noise.
+  - Possible encoding/boundary artifact at chunk start (`�...`) suggests care with file integrity/UTF-8 validation.
+- **Study notes**:
+  - Treat this segment as mostly historical; prioritize active (non-`#~`) entries elsewhere for current behavior.
+  - If cleaning, verify whether obsolete blocks should be pruned to reduce diff noise.
+  - For any reactivated strings, re-check `%` placeholders, Persian digit formatting, and accelerator uniqueness.

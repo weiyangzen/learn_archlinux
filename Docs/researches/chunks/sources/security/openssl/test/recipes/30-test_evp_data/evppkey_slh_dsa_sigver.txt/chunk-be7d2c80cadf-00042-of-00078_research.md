@@ -1,0 +1,32 @@
+### Chunk Notes: `evppkey_slh_dsa_sigver.txt` (partial view)
+File: [sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt](/home/sansha/Github/learn_archlinux/sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt)
+
+- **Purpose:** This segment is test-vector data for EVP public-key signature verification of **SLH-DSA-SHAKE-192f** (stateless hash-based signatures), mixing negative and positive verification cases.
+- **What appears in this chunk:**  
+  - End of one large vector (starts mid-hex due to chunk boundary).  
+  - A case labeled `# invalid signature - too large` with `Result = VERIFY_ERROR`.  
+  - A case labeled `# valid signature and message - signature should verify successfully`.  
+  - Start of `# modified signature - SIGHT` case (expected behavior likely failure, but outcome line is outside this chunk).
+- **Important symbols/config fields:**  
+  - `FIPSversion = >=3.5.0` gates these vectors to FIPS-capable versions/providers.  
+  - `Verify-Message-Public = SLH-DSA-SHAKE-192f:<key-id>` selects verify operation using a named raw public key.  
+  - `PublicKeyRaw = <id>:SLH-DSA-SHAKE-192f:<hex>` defines key material for each case.  
+  - `Input = <hex>` is message input.  
+  - `Output = <hex>` is signature bytes under test.  
+  - `Ctrl = hextest-entropy:<hex>` and `Ctrl = message-encoding:0` are per-test controls for deterministic handling/parsing.  
+  - `Result = VERIFY_ERROR` marks expected failure for negative vectors.
+- **Dependencies:**  
+  - OpenSSL EVP data-driven test harness (`30-test_evp_data` recipe format).  
+  - SLH-DSA algorithm implementation/provider availability.  
+  - FIPS/provider version behavior aligned with `>=3.5.0`.
+- **Integration role:**  
+  - Provides regression coverage for verifier correctness on boundary/invalid signatures and known-good signatures.  
+  - Ensures parser + EVP verify path handles very large hex payloads and algorithm-specific encodings reliably.
+- **Risks / maintenance concerns:**  
+  - Extremely large inline hex blobs are brittle; single-byte corruption can silently change test intent.  
+  - Chunk starts/ends mid-record, so human review without full-file context can misread case boundaries.  
+  - Version gating may reduce exercised coverage in environments not matching FIPS criteria.
+- **Study notes:**  
+  - Treat each block as a declarative test record keyed by comment headers and `PublicKeyRaw` IDs.  
+  - Verify expected outcomes by matching comment intent with explicit `Result` lines; some outcomes may be in adjacent chunks.  
+  - If auditing failures, first confirm key ID linkage (`Verify-Message-Public` ↔ `PublicKeyRaw`) and that `Output` length/format matches SLH-DSA parameter set.

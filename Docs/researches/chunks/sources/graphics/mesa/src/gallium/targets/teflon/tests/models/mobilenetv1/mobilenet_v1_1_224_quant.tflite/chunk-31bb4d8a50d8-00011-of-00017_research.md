@@ -1,0 +1,13 @@
+### `mobilenet_v1_1_224_quant.tflite` (chunk `2621440-2883584`)
+- **Purpose (in repo context):** Binary test asset for Mesa Gallium `teflon` target tests, representing a quantized MobileNetV1 (224x224) TensorFlow Lite model.
+- **What this chunk appears to be:** Opaque binary payload (likely tensor buffers/weights and quantized parameter blocks), not readable source/config text.
+- **Important symbols/config visible here:** None reliably extractable from this slice; no stable FlatBuffer field names or op names are discernible in the provided bytes.
+- **Dependencies:** Consumed by TFLite-compatible runtime/test harness in Gallium `teflon` tests; correctness depends on FlatBuffer/TFLite model parser compatibility.
+- **Integration role:** Fixture input for inference/validation tests; this chunk contributes model data used at runtime rather than test logic.
+- **Risks:**  
+  - Silent corruption is hard to detect from review because content is binary.  
+  - Version/schema drift between model producer and runtime can break parsing or inference.  
+  - Large embedded binaries increase repo/test artifact weight and complicate diffs/review.
+- **Study notes:**  
+  - Validate with `flatc`/TFLite tools (`netron`, `tflite_runtime`, `tensorflow lite interpreter`) against whole file, not chunk-only.  
+  - For future audits, record model metadata (input/output tensor specs, opset, quantization scales/zero-points, model SHA256) in adjacent text docs to make binary updates reviewable.

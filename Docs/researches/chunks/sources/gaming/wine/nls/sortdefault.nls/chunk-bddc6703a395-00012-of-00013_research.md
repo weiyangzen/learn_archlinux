@@ -1,0 +1,22 @@
+### CHUNK Analysis — `sources/gaming/wine/nls/sortdefault.nls` (bytes `2883584-3145728`)
+- **Purpose (inferred from file/path):** This chunk is part of Wine’s default NLS sort data, likely backing locale-aware string collation (sort/compare behavior).
+- **What is visible here:** Almost entirely binary/non-text payload, with dense repeated record-like byte patterns and occasional structured runs (especially near the tail) that look table-driven rather than executable code.
+- **Important symbols/configuration observed:**
+  - No human-readable identifiers or comments in this slice.
+  - Repeating prefixes and grouped byte triplets/quads suggest fixed-width entries (likely collation key mappings and weight tables).
+  - Later portion shows highly regular ascending blocks, consistent with indexed lookup tables.
+- **Dependencies (integration-level):**
+  - Consumed by NLS/collation loader logic in Wine (not visible in this chunk).
+  - Likely used by string APIs that require sort keys / comparison semantics.
+- **Integration role:**
+  - This appears to be a data segment, not logic, and likely one of the final large table regions in `sortdefault.nls`.
+  - Serves as default/fallback collation data shared across locales or as a base table.
+- **Risks:**
+  - **High fragility:** byte-level edits can silently corrupt collation behavior.
+  - **Low reviewability:** diffs are difficult to reason about without a parser/format spec.
+  - **Partial-chunk limitation:** this range alone is insufficient to derive full structure (header/schema likely earlier in file).
+- **Study notes / next steps:**
+  - Inspect early-file header/magic and section offsets to confirm on-disk format.
+  - Cross-check with Wine/ReactOS NLS parsing code to map entry layout.
+  - Build a small decoder to emit `(codepoint -> weights)` samples and validate monotonic/index assumptions.
+  - Treat this file as generated/reference binary unless parser-backed changes are required.

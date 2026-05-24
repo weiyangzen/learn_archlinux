@@ -1,0 +1,19 @@
+### `sources/gaming/wine/nls/icudtl.dat` (chunk `29884416–30146560`)
+- **Purpose (observed in this chunk):** ICU data payload segment containing internationalization resources, especially **time-zone display names**, **city names**, and **locale metadata** used for date/time localization.
+- **Important symbols/configuration seen:**
+  - Repeated ICU resource bundle markers like `ResB` (binary resource records).
+  - Many UTF-16LE strings for zone names and variants (standard/daylight), with placeholders like `{0}`.
+  - Large multilingual timezone lexicons (Latin, Cyrillic, Arabic, Bengali, etc.).
+  - Locale tables including `InstalledLocales` and `AliasLocales` entries (e.g., `sat_Olck_IN`, `quc_GT`, many `en_*`, `es_*`, `zh_*` variants).
+  - Region/city labels and timezone entities (e.g., Greenland, Omsk, Vladivostok, Chatham, etc.).
+- **Dependencies:** Loaded by ICU runtime code expecting exact binary format/version compatibility; logically depends on CLDR/tz naming datasets baked into this artifact.
+- **Integration role:** Supports localized timezone naming/formatting for software running through this Wine distribution path (`nls`), affecting UI strings for clocks, calendars, logs, and date/time parsing/formatting outputs.
+- **Risks:**
+  - Binary blob is hard to diff/review manually; corruption is difficult to diagnose.
+  - Stale timezone/locale naming data can cause outdated or incorrect display text.
+  - Encoding/normalization issues can surface as mojibake if consumers mishandle UTF-16 resource strings.
+  - ICU data/runtime mismatch can break i18n behaviors at runtime.
+- **Study notes:**
+  - Treat this as generated/vendor ICU data, not hand-edited source.
+  - If deeper analysis is needed, inspect with ICU tools (`icupkg`, `icuinfo`) or structured resource dump rather than raw byte chunks.
+  - Validate by runtime tests around DST boundaries and multi-locale timezone formatting outputs.

@@ -1,0 +1,76 @@
+# Folder Research: sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 9
+- Recursive files: 9
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/meson.build`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nice.c`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nice.h`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nice_fwd.h`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nicestream.c`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nicestream.h`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nicetransport.c`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/nicetransport.h`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/multimedia/gstreamer/subprojects/gst-plugins-bad/gst-libs/gst/webrtc/nice/niceutils.h`
+
+- Status: `OK`
+- Source group: `group-024424-239555df3690`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

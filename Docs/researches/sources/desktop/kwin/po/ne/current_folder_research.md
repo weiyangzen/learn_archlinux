@@ -1,0 +1,52 @@
+# Folder Research: sources/desktop/kwin/po/ne
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 5
+- Recursive files: 5
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/desktop/kwin/po/ne/kcm_kwin_virtualdesktops.po`
+
+- Status: `OK`
+- Source group: `group-011088-33b775774920`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/po/ne/kcm_kwindecoration.po`
+
+- Status: `OK`
+- Source group: `group-011088-33b775774920`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/po/ne/kcm_kwinrules.po`
+
+- Status: `OK`
+- Source group: `group-011088-33b775774920`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/po/ne/kcmkwm.po`
+
+- Status: `OK`
+- Source group: `group-011088-33b775774920`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/kwin/po/ne/kwin.po`
+
+- Status: `OK`
+- Source group: `group-011089-cc19e4687ec3`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

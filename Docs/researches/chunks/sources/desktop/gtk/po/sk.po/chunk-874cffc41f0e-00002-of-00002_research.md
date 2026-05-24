@@ -1,0 +1,24 @@
+## `sources/desktop/gtk/po/sk.po` (chunk `874cffc41f0e-00002-of-00002`)
+
+- **Purpose**: Slovak (`sk`) gettext catalog content for GTK desktop UI strings. This chunk is mostly **obsolete translations** (`#~`) plus translator notes, indicating historical strings retained for reference.
+- **Important symbols/configuration**:
+  - `msgid` / `msgstr` pairs map source English UI text to Slovak.
+  - `msgctxt` disambiguates identical source text by context (for example `Stock label`, `paper size`, `input method menu`).
+  - `#, fuzzy` marks uncertain/outdated translation quality.
+  - `#~` marks removed/obsolete entries.
+  - Format placeholders appear frequently (`%s`, `%d`, `%d %%`, date/time formats), and must stay structurally compatible.
+  - UI mnemonic markers (`_` in labels like `_Cancel`) and Unicode punctuation (`…`, Slovak diacritics) are significant.
+- **Dependencies**:
+  - GNU gettext toolchain semantics (`msgfmt`, PO parsing rules).
+  - GTK UI/text domains consuming these localized strings at runtime/build-time.
+- **Integration role**:
+  - Supplies Slovak localization for dialogs, inspector UI, file chooser, workspace/window actions, paper sizes, and error messages.
+  - Obsolete entries likely do not ship as active runtime messages but serve as translation memory during maintenance.
+- **Risks**:
+  - Placeholder or format drift (`%` tokens, date specifiers) can cause runtime formatting errors.
+  - Mnemonic collisions/invalid `_` placement can break keyboard shortcuts.
+  - Large obsolete block can hide active regressions and raise maintenance noise.
+  - Chunk starts mid-entry, so one active string boundary is incomplete in this view.
+- **Study notes**:
+  - Strong evidence of GTK version evolution (many legacy GTK+/inspector/file chooser texts now obsolete).
+  - Translator comments (`PK`, `PM`) capture unresolved wording/style decisions worth checking if these strings are ever reactivated.

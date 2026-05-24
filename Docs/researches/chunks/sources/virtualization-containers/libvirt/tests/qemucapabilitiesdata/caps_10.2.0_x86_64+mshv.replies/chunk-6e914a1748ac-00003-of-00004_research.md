@@ -1,0 +1,27 @@
+### `sources/virtualization-containers/libvirt/tests/qemucapabilitiesdata/caps_10.2.0_x86_64+mshv.replies` (chunk `6e914a1748ac-00003-of-00004`)
+
+- **Purpose (in this chunk)**: Captures a mid/late segment of a libvirt QMP capability probe transcript for QEMU `10.2.0` on `x86_64+mshv`, including `device-list-properties`, `qom-list-properties`, machine/CPU discovery, command-line option discovery, and CPU model expansion outputs.
+- **Important symbols/configuration surfaced**:
+  - Extensive `device-list-properties` for `vfio-pci`, `virtio-gpu-pci`, `virtio-balloon-pci`, `virtio-mem-pci`, `virtio-iommu-pci`, storage/USB devices, chipset parts (`ICH9-LPC`, `PIIX4_PM`), and root ports.
+  - Explicit absence/errors for some devices (`virtio-*-ccw`, `scsi-block`, `scsi-generic`) via `DeviceNotFound`.
+  - `query-machines` shows default machine `pc-i440fx-10.2` (alias `pc`) and `pc-q35-10.2` (alias `q35`), with many versioned machine types and deprecation flags.
+  - `qom-list-properties` for memory backends (`memory-backend-file`, `memory-backend-memfd`) and machine classes (`none-machine`, `generic-pc-machine`).
+  - Large `query-cpu-definitions` catalog (legacy + modern Intel/AMD models, aliases, migration-safe flags).
+  - `query-sev-capabilities` fails (`KVM not enabled`) and `query-sgx-capabilities` fails (`/dev/sgx_vepc` missing), which is capability-relevant.
+  - `query-cpu-model-expansion` (`static`/`full`, with `migratable` and `hv-passthrough` toggles) returns huge host/base feature maps.
+- **Dependencies and interfaces implied**:
+  - Depends on QMP schema stability (`execute`/`return`/`error`, typed properties, enums like `OnOffAuto`, link/child QOM types).
+  - Depends on runtime host state (KVM/SGX availability) and accelerator path (feature availability differs accordingly).
+  - Consumed by libvirt capability parsing/tests that map raw QMP/QOM into internal feature flags.
+- **Integration role in libvirt tests**:
+  - Serves as golden input for regression tests of capability detection across devices, machine types, CPU models, migration knobs, and host-feature probing behavior.
+  - Exercises both positive capability paths and negative/error paths in one dataset.
+- **Risks / fragility**:
+  - Very high churn risk: many `x-` debug/internal properties and machine/version lists are QEMU-version-sensitive.
+  - Environment-sensitive responses (`KVM not enabled`, SGX node missing, host CPU expansion values) can drift if data generation context changes.
+  - Transcript appears to include multiple probe phases/sessions (IDs progress to `51`, then restart at `1`), which can confuse parsers assuming single monotonic sequence.
+  - This is a partial chunk; interpretation of ordering/completeness should be validated against adjacent chunks.
+- **Study notes**:
+  - Useful way to read: group by command families (`device-list-properties`, `query-machines`, `query-cpu-definitions`, `query-command-line-options`, CPU expansion).
+  - Track recurrent virtio feature booleans (`packed`, `event_idx`, `iommu_platform`, `disable-legacy`, `use-started`) since they frequently drive libvirt feature gating.
+  - Compare host CPU expansion here with earlier/later chunks to distinguish static fixture traits from environment artifacts.

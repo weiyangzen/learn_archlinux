@@ -1,0 +1,35 @@
+# Folder Research: sources/graphics/vulkan-validation-layers/layers/external
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 2
+- Recursive files: 16
+- Direct child folders: 2
+
+## Direct Child Folders
+
+- `sources/graphics/vulkan-validation-layers/layers/external/parallel_hashmap`
+- `sources/graphics/vulkan-validation-layers/layers/external/vma`
+
+## Direct File Signals
+
+### `sources/graphics/vulkan-validation-layers/layers/external/inplace_function.h`
+
+- Status: `OK`
+- Source group: `group-022024-1d6f4d771099`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/graphics/vulkan-validation-layers/layers/external/xxhash.h`
+
+- Status: `OK`
+- This per-file research document was synthesized from completed oversized-file chunk reports.
+- Source path: `sources/graphics/vulkan-validation-layers/layers/external/xxhash.h`
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

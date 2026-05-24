@@ -1,0 +1,21 @@
+## `sources/desktop/gnome-control-center/po/kk.po` (chunk `262144-500495`)
+
+- **Purpose**: Kazakh (`kk`) gettext catalog entries for GNOME Control Center UI. This chunk localizes a large set of panels: Date & Time, Region & Language, Remote Desktop/SSH, Users, Universal Access, Wacom, Wellbeing, WWAN, and shell/app metadata/CLI text.
+- **Important symbols/configuration**:  
+  - `msgid`/`msgstr` translation pairs, with many `msgctxt` disambiguators (e.g., timezone, password mode, shortcut dialog, network mode).  
+  - `#, c-format` entries with placeholders (`%s`, `%u`, `%d`, `%ld`) and pluralized forms (`msgid_plural` + `msgstr[0]`).  
+  - Keyboard accelerators via `_` markers in labels.  
+  - Desktop search keyword strings requiring semicolon-delimited format (explicit translator comments warn not to alter structure).  
+  - Obsolete historical strings marked `#~`, indicating legacy UI text retained for translation history.
+- **Dependencies**: GNU gettext tooling and runtime i18n loading in GNOME Control Center; source files referenced in comments (`.blp`, `.c`, `.desktop.in`, `.policy.in`, `.gschema.xml`) define call sites and format expectations.
+- **Integration role**: Central localization layer consumed across many modules. If this file is compiled into `.mo` and packaged, end users see these strings in Settings UI, system policies, dialogs, panel search, accessibility labels, and error handling.
+- **Risks**:  
+  - Format-string mismatch (`c-format`) can break runtime messages.  
+  - Accelerator collisions or missing `_` can reduce keyboard usability.  
+  - Incorrect semicolon/search-term formatting can degrade panel discoverability.  
+  - Inconsistent security/credential wording (users, remote login, SIM unlock) can cause user error.  
+  - Presence of many `#~` obsolete entries suggests churn; stale terminology drift is possible.
+- **Study notes**:  
+  - This chunk is strongly cross-cutting, useful for mapping panel surface area quickly.  
+  - It includes both UX copy and operational/error text, so translation quality affects both discoverability and troubleshooting.  
+  - Because this is a partial chunk, locale header metadata (plural rules, language team, charset) is not visible here and should be checked in the first chunk before making translation QA conclusions.

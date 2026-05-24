@@ -1,0 +1,24 @@
+## `sources/graphics/mesa/src/amd/registers/gfx103.json` (chunk `chunk-d1dd2b6a935d-00001-of-00002`)
+
+- **Purpose:** Machine-readable register database for AMD `gfx103` GPUs. This chunk defines enum constants and a large portion of `register_mappings` (register name + MMIO offset + optional typed layout reference).
+- **Schema observed:** Top-level `enums` and `register_mappings`; mappings use `chips: ["gfx103"]`, `map: { "to": "mm", "at": <offset> }`, `name`, and optional `type_ref`.
+- **Important symbols/configuration:**
+- Enums cover core pipeline modes and encodings: blending (`BlendOp`, `CombFunc`, `SX_*`), depth/stencil (`CompareFrag`, `ZFormat`, `StencilOp`, `ZOrder`), raster/binning (`BinningMode`, `PA_SC_*`, `VRS*`), primitive/tessellation (`VGT_DI_PRIM_TYPE`, `VGT_TESS_*`), perf/debug (`CP_PERFMON_*`, `SPM_PERFMON_STATE`, thread-trace masks).
+- Register families are strongly patterned by hardware block: `SQ_*` (shader core/waves), `SPI_SHADER_*` per stage (`PS/VS/GS/HS/LS/ES`), `COMPUTE_*`, `DB_*` (depth), `CB_*` (color targets 0..7), `PA_*`/`VGT_*` (raster/geometry), `CP_*` (command processor), many `*_PERFCOUNTER*` + matching `*_SELECT*`.
+- Repeated indexed banks (`*_0..31`, `*_0..15`, MRT `0..7`) imply table-driven emission and validation opportunities.
+- **Dependencies and coupling:**
+- `type_ref` links mappings to external/other-file bitfield/type definitions; this chunk only shows references, not the definitions themselves.
+- Some registers intentionally omit `type_ref` (raw dword programming or unresolved typing in this view).
+- Enum names are reused by typed fields; semantic correctness depends on exact integer values.
+- **Integration role (inferred from path/schema):**
+- Acts as source-of-truth input for Mesa AMD register handling (likely codegen/parsing paths under `src/amd/registers`), enabling consistent packet building, register decode, tracing, and perf tooling.
+- Supports both graphics and compute programming flows plus profiling/debug infrastructure.
+- **Risks / gotchas:**
+- This is a partial chunk and ends mid-token (`GCVML2_PERFCOUNTER2_1_...`), so conclusions are incomplete.
+- High risk of silent breakage from off-by-one offsets, wrong `type_ref`, or enum value drift.
+- Large repeated blocks are error-prone if edited manually; generation scripts should be preferred.
+- Chip scoping is explicit (`gfx103`), so cross-chip reuse must be audited carefully.
+- **Study notes:**
+- Read by block, not linearly: `SPI/SQ` (shader), `PA/VGT` (front-end/raster), `CB/DB/SX` (ROP/depth), `CP` (queue/sync), perfcounter clusters.
+- Build quick maps from register prefix to pipeline stage to speed reverse lookups during debugging.
+- Track paired controls: perf counter value regs (`*_LO/HI`) vs selector regs (`*_SELECT*`), and state regs vs per-target indexed regs (e.g., `CB_COLORn_*`).

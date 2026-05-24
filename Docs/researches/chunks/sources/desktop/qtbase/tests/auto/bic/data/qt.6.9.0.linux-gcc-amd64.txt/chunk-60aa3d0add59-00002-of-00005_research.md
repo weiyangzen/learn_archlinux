@@ -1,0 +1,22 @@
+## `sources/desktop/qtbase/tests/auto/bic/data/qt.6.9.0.linux-gcc-amd64.txt` (chunk 2/5, bytes 262144–524288)
+
+- **Purpose:** This chunk is an ABI snapshot (vtable layouts, class sizes, alignments, inheritance graphs) for Qt 6.9.0 built on Linux/GCC/amd64. It is data, not implementation code, and serves as a reference surface for binary compatibility checks.
+- **Configuration/signature clues:** Filename encodes target tuple `qt.6.9.0.linux-gcc-amd64`; output uses Itanium C++ ABI naming (`_ZTV...`, `_ZTI...`, thunk symbols like `_ZThn16_...`), with many `size=... align=...` entries and `__cxa_pure_virtual` markers for abstract slots.
+- **Important symbols covered in this chunk:**
+- Accessibility stack: `QAccessible*Interface`, `QAccessibleEvent` family, `QAccessibleWidget`, bridge/plugin interfaces.
+- Core GUI/window surface graph: `QWindow`, `QOffscreenSurface`, `QSurface`, `QPaintDeviceWindow`, `QRasterWindow`, `QPdfWriter`, `QPicture`.
+- Model/view stack: `QFileSystemModel`, `QStandardItemModel`, `QAbstractItemView`, `QColumnView`.
+- Widget hierarchy: `QWidget` and many descendants (`QAbstractButton`, `QAbstractSpinBox`, `QSlider`, `QTabBar`, `QDialog`, `QFileDialog`, `QComboBox`, etc.).
+- Layout/style APIs: `QLayout`, `QGridLayout`, `QBoxLayout`, `QFormLayout`, `QStyle`, `QCommonStyle`, `QStyleOption*`.
+- Graphics scene stack: `QGraphicsItem`, `QGraphicsObject`, `QAbstractGraphicsShapeItem`, concrete graphics items.
+- Gesture APIs: `QGesture`, recognizers, and gesture event types.
+- **Dependency/integration role:** The entries show heavy cross-module coupling via inheritance and virtual dispatch (notably `QObject` + `QPaintDevice`/`QSurface` multiple inheritance). This is exactly the surface most sensitive to ABI breaks (slot order, added virtuals, base offset changes, thunk adjustments).
+- **Notable ABI patterns in this chunk:**
+- Frequent secondary vtables and negative offsets (`-16`, `-40`) indicate multiple inheritance adjustment thunks.
+- Many classes are “nearly-empty” interface-style types (`size=8`, vptr-only).
+- QObject-derived plugin/extension points expose `metaObject/qt_metacast/qt_metacall` as stable virtual positions.
+- **Risks:** ABI drift can happen from virtual function reordering/addition, base-class layout changes, compiler/version ABI differences, or platform-specific object model differences. Because this is one platform/compiler snapshot, portability conclusions should not be generalized.
+- **Study notes:**
+- Treat this as a **baseline contract**, not behavior documentation.
+- For any ABI regression triage, compare: class `size/align`, vtable slot count/order, and thunk offsets first.
+- This chunk starts/ends mid-stream (partial file view), so final conclusions require adjacent chunks for complete class coverage.

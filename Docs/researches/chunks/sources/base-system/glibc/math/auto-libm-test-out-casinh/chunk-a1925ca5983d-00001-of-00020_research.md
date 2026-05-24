@@ -1,0 +1,25 @@
+## CHUNK: `sources/base-system/glibc/math/auto-libm-test-out-casinh` (bytes 0-262144)
+
+- **Purpose**: This is an auto-generated expected-output dataset for `casinh` (complex inverse hyperbolic sine) in glibc `libm` testing. It enumerates input/output pairs and accepted FP exception behavior.
+- **Important symbols/config**:
+- `casinh` test cases are expanded across rounding modes: `downward`, `tonearest`, `towardzero`, `upward`.
+- Multiple floating formats are covered: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+- Status tags include `inexact-ok`, plus `underflow` and `errno-erange-ok` for some extreme/subnormal cases.
+- **What this chunk covers**:
+- Signed-zero behavior (`0`, `-0`) for real/imag components, preserving signs in outputs.
+- Moderate values (`±0.5`, `±1.0`, `±1.5`) showing branch/rounding-sensitive ulp differences.
+- Very large magnitude inputs (`0x1p50`, `0x1p500`, `0x1p5000`, near max finite) with tiny imaginary parts and frequent underflow handling.
+- Cross-quadrant/sign combinations (`±x ±iy`) and symmetric cases (e.g., equal huge real/imag).
+- **Dependencies**:
+- Depends on glibc’s libm test generator/oracle pipeline (this file is data, not executable logic).
+- Consumed by libm test harness that compares runtime `casinh` results against these expected lines per rounding mode/format.
+- **Integration role**:
+- Acts as a conformance baseline to catch regressions in numerical accuracy, sign handling, rounding, and exception/errno behavior across architectures and FP ABIs.
+- **Risks**:
+- Architecture/format-specific baselines are brittle; small implementation or toolchain changes can cause widespread diff churn.
+- Exception policy coupling (`underflow` + `errno-erange-ok`) can hide or expose behavior changes depending on platform libc/FP environment.
+- This chunk is truncated mid-stream, so complete file-level coverage and terminator consistency are not visible here.
+- **Study notes**:
+- The dataset strongly validates sign propagation and branch-cut-adjacent behavior.
+- Large-input patterns indicate expected asymptotic behavior with tiny secondary component outputs (often subnormal/underflow-prone).
+- Useful follow-up is to map this output file to its source `.inc`/generator inputs to understand how expected values are derived and maintained.

@@ -1,0 +1,29 @@
+## `sources/virtualization-containers/moby/api/docs/v1.47.yaml` (chunk `67fda43a7e96-00001`, bytes 0–262144)
+
+- **Purpose**: Canonical OpenAPI/Swagger 2.0 contract for Docker Engine API v1.47, used to drive docs (ReDoc) and generated client/server types. This chunk covers global API metadata, most shared schema definitions, and the beginning of `paths` (container endpoints).
+- **Important symbols/configuration**:
+  - Global API contract settings: `swagger: "2.0"`, `basePath: "/v1.47"`, `schemes` (`http`/`https`), global `consumes`/`produces`.
+  - Versioning/auth rules are explicitly documented: version-prefixed URLs preferred; unprefixed access deprecated; registry auth via `X-Registry-Auth` (base64url JSON).
+  - Tag taxonomy (`Container`, `Image`, `Network`, `Volume`, `Swarm`, etc.) controls doc navigation and endpoint grouping.
+  - High-impact shared definitions: `ContainerConfig`, `HostConfig`, `Resources`, `Mount`, `NetworkSettings`, `EndpointSettings`, `ImageInspect`, `ImageSummary`, `ServiceSpec`, `TaskSpec`, `SystemInfo`, `SystemVersion`, `Swarm*`, `ClusterVolume*`.
+  - Schema extensions heavily used: `x-go-name`, `x-nullable`, `x-omitempty`; many `$ref` links establish reuse and consistency.
+  - Partial `paths` coverage here includes `ContainerList`, `ContainerCreate`, `ContainerInspect`, `ContainerTop`, `ContainerLogs`, `ContainerChanges` (truncated mid-parameter list at chunk end).
+- **Dependencies**:
+  - Tooling dependency on Swagger/OpenAPI 2.0 + ReDoc behavior.
+  - Runtime/domain dependencies on Docker Engine internals, OCI image/runtime specs, SwarmKit concepts, Linux kernel/cgroups, and Windows container/isolation modes.
+  - External registry and auth semantics are embedded in endpoint/header conventions.
+- **Integration role**:
+  - Acts as the single compatibility contract between daemon and clients/SDKs.
+  - Definitions are shared across many endpoints, so changes in core objects (`HostConfig`, `TaskSpec`, `SystemInfo`) propagate broadly.
+  - Mixed support for classic containers, Swarm orchestration, plugins, and newer image-manifest metadata indicates this file bridges multiple subsystems.
+- **Risks / pitfalls**:
+  - **Deprecation churn**: many fields flagged for removal in future API versions (e.g., ImageConfig legacy fields, older network fields); client code must tolerate removal/addition.
+  - **Platform divergence**: Linux/Windows-only fields and cgroup version behavior can cause invalid assumptions in portable clients.
+  - **Nullability/omission semantics**: `x-nullable` + omitted fields vs empty values are easy to mishandle in generated types.
+  - **Spec/examples mismatch risk**: examples include non-normative or possibly stale values; avoid treating examples as strict validation rules.
+  - **Chunk incompleteness**: `paths` section is truncated; endpoint coverage and later definitions are incomplete in this chunk.
+- **Study notes**:
+  - Start by tracing create/inspect flows: `ContainerCreate` request composition (`ContainerConfig` + `HostConfig` + `NetworkingConfig`) and `ContainerInspect` response graph.
+  - Build a `$ref` map for core reusable structs (`Mount*`, `Port*`, `Health*`, `Endpoint*`) to understand transitive impact of edits.
+  - Track fields marked `Deprecated`, `Experimental`, and version-noted behavior (e.g., read-only mount recursion changes before/after v1.44).
+  - For client robustness, prioritize open-schema tolerance (unknown fields) and avoid hard-coding deprecated defaults.

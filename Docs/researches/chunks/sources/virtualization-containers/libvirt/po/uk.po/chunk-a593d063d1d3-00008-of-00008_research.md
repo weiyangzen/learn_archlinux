@@ -1,0 +1,24 @@
+### `sources/virtualization-containers/libvirt/po/uk.po` (chunk `a593d063d1d3-00008-of-00008`)
+
+- **Purpose (from this chunk)**: Ukrainian localization entries for libvirt messages, mostly error/status/help text across drivers (especially QEMU paths), networking, storage, migration, TPM, NUMA, and CLI event output.
+- **Notable structure/symbols**:
+  - Heavy use of `#~ msgid` / `#~ msgstr` indicates **obsolete/deactivated** gettext entries retained in PO history.
+  - Many entries are marked `c-format` and contain positional placeholders like `%1$s`, `%2$d`, `%llu`; translation must preserve format semantics.
+  - Mixed content types: parser/validation errors, capability checks (“not supported by this QEMU binary”), command help text, runtime event messages.
+- **Important configuration/domain vocabulary surfaced**:
+  - QEMU feature gates (`IOThreads`, `virtio*`, `TPM`, `SEV`, `NUMA`, `SPICE`, `VNC`, `IOMMU`, `NVDIMM`, `snapshot/backup/migration`).
+  - Host/network stack references (`dnsmasq`, `iptables`, `firewalld`, `DBus`, `netlink`, `swtpm`, `slirp`, `passt`).
+  - XML schema validation language (`missing attribute`, `unknown value`, `unexpected root element`) for libvirt domain/network/storage XML.
+- **Dependencies and integration role**:
+  - Depends on gettext PO tooling and libvirt i18n extraction/update flow.
+  - At runtime, active PO entries compile to MO catalogs used by libvirt/virsh for Ukrainian output; `#~` entries typically do not ship as active translations unless reactivated.
+  - Acts as user-facing diagnostics layer over core subsystems (QEMU driver, storage/network backends, CLI).
+- **Risks in this chunk**:
+  - Placeholder mismatch risk in translated `c-format` strings (can cause formatting/runtime issues).
+  - Obsolete-string drift: old wording may be inaccurate if later reintroduced without review.
+  - Terminology inconsistency/typos visible in some strings (e.g., variants like `metdata`/`metadata`, duplicated near-equivalent errors) can reduce operator clarity.
+  - Chunk starts mid-byte/garbled boundary (`�...`), so encoding/file-header quality cannot be judged from this slice alone.
+- **Study notes**:
+  - For maintenance, prioritize validation of `c-format` placeholder parity and plural/context correctness when reactivating entries.
+  - If auditing user-facing behavior, map these msgids back to source call sites (QEMU driver, virsh, XML parsers) rather than treating PO text as authoritative behavior.
+  - Because this is chunk 8/8, it appears to cover late-file legacy/archived messages and extensive historical compatibility text.

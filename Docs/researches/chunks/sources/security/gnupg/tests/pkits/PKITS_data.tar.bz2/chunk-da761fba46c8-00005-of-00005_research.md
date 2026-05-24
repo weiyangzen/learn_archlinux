@@ -1,0 +1,22 @@
+### CHUNK: `sources/security/gnupg/tests/pkits/PKITS_data.tar.bz2` (offset `1048576-1160675`)
+- **Purpose**: This chunk is the tail of a **binary bzip2 archive** used as PKITS test input data for GnuPG CMS/X.509 path-validation tests. It is not source code and is not directly human-readable.
+- **What is visible in this chunk**: High-entropy compressed bytes; no stable in-file symbols/functions can be extracted from this partial view. Given this is the last chunk of the file, it likely includes final compressed blocks/trailer (inference from offset range and file size).
+- **Important symbols/configuration around this file**:
+  - Test harness hard-codes this filename: `PKITS_data.tar.bz2`.
+  - Initialization unpacks it with `bunzip2 -c ... | tar xf -`.
+  - If missing, tests are skipped with exit `77`.
+- **Dependencies**:
+  - Runtime tools: `bunzip2`, `tar`, POSIX shell.
+  - Test scripts and harness in [inittests](/home/sansha/Github/learn_archlinux/sources/security/gnupg/tests/pkits/inittests), [common.sh](/home/sansha/Github/learn_archlinux/sources/security/gnupg/tests/pkits/common.sh), [Makefile.am](/home/sansha/Github/learn_archlinux/sources/security/gnupg/tests/pkits/Makefile.am).
+  - Payload structure extracted from archive includes `certpairs/`, plus PKITS cert/CRL materials consumed by test scripts.
+- **Integration role**:
+  - Core fixture bundle for `tests/pkits` suite; unpacked into working dirs before running certificate-path validation scenarios (`signature-verification`, `name-constraints`, `delta-crls`, etc.).
+  - Registered under test subdir flow from tests top-level Makefile (`SUBDIRS ... pkits ...`).
+- **Risks**:
+  - Opaque binary fixture: hard to review diffs semantically.
+  - Historical upstream dataset (PKITS bundle from older NIST distribution) may encode assumptions that differ from modern PKI behaviors.
+  - Tooling dependency risk: missing/deviant `bunzip2`/`tar` behavior causes setup failure or broad test skips.
+- **Study notes**:
+  - Validate archive integrity and inventory via `bunzip2 -c ... | tar tf -`.
+  - When debugging test outcomes, inspect extracted fixture names and map them to script cases in `tests/pkits/*`.
+  - Treat this file as canonical test data, not editable logic; behavior changes usually come from harness/scripts, not from this binary chunk.

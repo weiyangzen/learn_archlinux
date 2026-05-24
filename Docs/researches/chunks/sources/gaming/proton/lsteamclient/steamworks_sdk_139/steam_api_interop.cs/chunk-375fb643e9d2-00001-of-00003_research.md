@@ -1,0 +1,25 @@
+## `sources/gaming/proton/lsteamclient/steamworks_sdk_139/steam_api_interop.cs` (chunk `00001/00003`)
+
+- **Purpose:** Auto-generated C# interop layer for Steamworks SDK 1.39. It exposes native `Steam_api` exports via P/Invoke (`NativeEntrypoints`), then defines managed abstract API surfaces (`ISteam*`) and concrete wrappers (`CSteamClient`, `CSteamUser`, `CSteamFriends`, etc.) that forward calls into native Steam.
+- **Important symbols/configuration:**  
+  - `namespace Valve.Interop` and `namespace Valve.Steamworks` split low-level entrypoints from managed-facing API classes.  
+  - `[DllImport("Steam_api", EntryPoint = "...")]` hardcodes DLL name and exact native symbol mapping.  
+  - `ISteamClient` is the root factory for subsystem interfaces (`ISteamUser`, `ISteamFriends`, `ISteamUtils`, `ISteamMatchmaking`, `ISteamUGC`, etc.).  
+  - Callback/call-result bridge pattern: delegate typedefs + `C..._SetCallResult` / `C..._RemoveCallResult` exported registration functions.
+- **Dependencies:**  
+  - .NET interop primitives: `System`, `System.Runtime.InteropServices`, `Marshal`.  
+  - Steamworks model types from `Valve.Steamworks` (e.g., `CSteamID`, `FriendGameInfo_t`, `LeaderboardEntry_t`, `SteamParamStringArray_t`, `SteamItemDetails_t`).  
+  - Native runtime dependency on `Steam_api` binary and matching exported symbol set.
+- **Integration role:**  
+  - This file is the ABI contract layer between managed code and Proton/lsteamclient Steam runtime.  
+  - Higher-level gameplay/social/workshop/cloud features are all routed through these wrappers.
+- **Risks/concerns visible in this chunk:**  
+  - Generated marshalling quality is uneven: many APIs that look like output buffers use `string` instead of `StringBuilder`/`IntPtr` + size-safe handling.  
+  - Frequent use of `char` for ports/IDs can be ABI-fragile and semantically confusing.  
+  - `Marshal.PtrToStructure(result, typeof(ISteamX))` against abstract/interface types in wrappers is suspicious and may fail or behave unexpectedly unless other parts of the file compensate.  
+  - Callback delegates must be kept alive by managed owners; otherwise GC can invalidate native callback targets.  
+  - File is auto-generated; manual fixes here risk being overwritten.
+- **Study notes:**  
+  - Treat this as generated glue, not business logic.  
+  - For behavior/debugging, trace one API end-to-end: `ISteam*` abstract method -> `CSteam*` wrapper -> `NativeEntrypoints` function -> native export.  
+  - Validate ABI-critical signatures first (buffer outputs, arrays, callback lifetimes, pointer ownership) before trusting runtime stability.

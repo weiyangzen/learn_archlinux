@@ -1,0 +1,76 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/036.tflite`
+- **Purpose**: Large MobileDet EdgeTPU object-detection TFLite fixture for teflon test coverage.
+- **Important symbols/config**:
+  - `TFL3` header (FlatBuffer TFLite format).
+  - `TOCO Converted.` marker (TensorFlow Lite converter output).
+  - Layer/tensor names such as:
+    - `FeatureExtractor/MobileDetEdgeTPU/FusedConv_9/Conv/Relu6`
+    - `.../Conv/Conv2D_Fold_bias`
+    - `.../weights_quant/FakeQuantWithMinMaxVars`
+    - `FeatureExtractor/MobileDetEdgeTPU/FusedConv_8/add`
+  - Custom op name: `TFLite_Detection_PostProcess`.
+- **Dependencies**: TFLite runtime with support for built-in conv/add/relu ops plus registered custom postprocess op.
+- **Integration role**: Likely the “full-size” regression asset for end-to-end detection graph execution in Mesa’s teflon target tests.
+- **Risks**:
+  - Opaque binary; hard to review changes by diff.
+  - Custom postprocess op can break on runtimes/delegates lacking that op.
+  - Quantization parameters are baked in; converter/runtime version drift can change behavior.
+- **Study notes**:
+  - Use `flatc`/Netron/TFLite analyzer to extract op/tensor metadata for stable auditing.
+  - Track checksum and op list in test docs to detect silent model replacement.
+
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/037.tflite`
+- **Purpose**: Another MobileDet EdgeTPU detection fixture, close to `036` but with variant node naming/weights.
+- **Important symbols/config**:
+  - `TFL3`, `TOCO Converted.`
+  - Variant nodes include:
+    - `.../FusedConv_9/Conv_1/add_fold`
+    - `.../FusedConv_9/Conv_1/Conv2D_Fold_bias`
+    - `.../FusedConv_9/Conv_1/weights_quant/FakeQuantWithMinMaxVars`
+    - also `.../FusedConv_9/Conv/Relu6`
+  - `TFLite_Detection_PostProcess` present.
+- **Dependencies**: Same as `036` (TFLite + custom postprocess op).
+- **Integration role**: Companion regression case to validate teflon behavior across slightly different graph layouts/naming in the same model family.
+- **Risks**:
+  - Similarity to `036` can hide meaningful graph differences unless inspected structurally.
+  - If tests rely on exact tensor names, `_Conv_1` vs non-`_Conv_1` paths may cause fragility.
+- **Study notes**:
+  - Diff model metadata (op codes, tensor shapes, quant params) against `036`, not raw bytes.
+  - Confirm whether this is intended as distinct topology coverage or just different weights.
+
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/038.tflite`
+- **Purpose**: Very small MobileDet-related TFLite artifact, likely a reduced/stub fixture.
+- **Important symbols/config**:
+  - `TFL3`, `TOCO Converted.`
+  - Visible tensors/nodes:
+    - `.../FusedConv_9/add`
+    - `.../FusedConv_8/add`
+    - `.../FusedConv_9/Conv_1/add_fold`
+  - `TFLite_Detection_PostProcess` still included.
+- **Dependencies**: TFLite runtime and custom detection postprocess op.
+- **Integration role**: Likely fast-path parser/execution smoke test asset (minimal binary compared with `036/039`).
+- **Risks**:
+  - Reduced model may not exercise realistic conv weight paths or full scheduling behavior.
+  - Easy to overfit tests to tiny synthetic topology.
+- **Study notes**:
+  - Verify expected tensor count/op count in harness to ensure this file is intentionally minimal.
+  - Keep separate from performance/accuracy regressions; use for functional plumbing only.
+
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/039.tflite`
+- **Purpose**: Large MobileDet EdgeTPU detection fixture with different internal block naming than `036/037`.
+- **Important symbols/config**:
+  - `TFL3`, `TOCO Converted.`
+  - Key names include:
+    - `FeatureExtractor/MobileDetEdgeTPU/IBN_2/Conv/Relu6`
+    - `.../IBN_2/Conv/Conv2D_Fold_bias`
+    - `.../IBN_2/Conv/weights_quant/FakeQuantWithMinMaxVars`
+    - `FeatureExtractor/MobileDetEdgeTPU/FusedConv_9/add`
+  - `TFLite_Detection_PostProcess` present.
+- **Dependencies**: TFLite runtime, quantized conv support, and custom postprocess op.
+- **Integration role**: Broadens test coverage to another subgraph region (`IBN_2`) while still ending in detection postprocess.
+- **Risks**:
+  - Large embedded weights make repository churn expensive and difficult to review.
+  - Mixed naming patterns (`IBN_2` + `FusedConv_*`) may expose assumptions in tooling/tests.
+- **Study notes**:
+  - Extract and record subgraph/operator inventory for this file specifically; don’t assume parity with `036/037`.
+  - Validate that teflon tests using this file actually reach the intended `IBN_2` path.

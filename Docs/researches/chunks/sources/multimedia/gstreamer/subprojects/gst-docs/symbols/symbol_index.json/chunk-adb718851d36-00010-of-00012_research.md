@@ -1,0 +1,29 @@
+### `sources/multimedia/gstreamer/subprojects/gst-docs/symbols/symbol_index.json` (chunk `chunk-adb718851d36-00010-of-00012`)
+
+- **Purpose (in this chunk)**: Large symbol-name index segment for generated docs/search, dominated by `lsp-plug-in-plugins-lv2-*` entries. This is data, not executable logic.
+- **What appears here**:
+  - Massive coverage of **LSP LV2 parametric EQ x32** variants: `mono`, `stereo`, and `ms` (mid/side), with per-band controls (`0..31`) and per-band enums.
+  - Entries for **filter mode enums** (`Allpass`, `Bell`, `Hi-pass`, `Hi-shelf`, `Lo-pass`, `Lo-shelf`, `Notch`, `Off`, `Resonance`).
+  - Entries for **processing engine modes** (`FFT`, `FIR`, `IIR`), FFT view states (`Off`, `Pre-eq`, `Post-eq`), and many parameter groups (`g-*`, `q-*`, `s-*`, `fm-*`, `ft-*`, etc.).
+  - LV2-style port/address forms are visible: plugin IDs, `:port` controls, and `!sink` / `!src` audio endpoints.
+  - Additional plugin families begin here: **`profiler-mono/stereo`** and **`room-builder-mono`**, each with many control symbols and enum/state labels.
+- **Important symbol/config patterns**:
+  - `plugin-id` alone likely denotes the plugin symbol.
+  - `plugin-id:token` likely denotes a control/port key.
+  - `plugin-id::Label` likely denotes enum/display options tied to a control.
+  - Repeated `*-0..31` blocks strongly indicate 32-band structures.
+- **Dependencies / upstream coupling**:
+  - Tightly coupled to upstream LSP plugin metadata and doc-generation tooling in `gst-docs`.
+  - Any plugin-port rename/add/remove upstream will require index regeneration to stay accurate.
+- **Integration role**:
+  - Acts as a lookup corpus for symbol search/navigation in generated documentation.
+  - Enables discovery of plugin ports, enum values, and plugin variants across LV2 integrations.
+- **Risks / maintenance concerns**:
+  - Very high volume and repetition; manual edits are error-prone.
+  - Lexicographic ordering (`1,10,11...`) may be surprising if consumers expect numeric order.
+  - Abbreviated tokens (`fmm`, `xsm`, `huem`, etc.) are opaque without companion metadata/docs.
+  - This chunk is partial (starts/ends mid-list), so semantic completeness must be verified against full file.
+- **Study notes**:
+  - Treat this file as **generated artifact**; prefer tracing generator/source metadata rather than editing entries directly.
+  - Build a prefix map when analyzing: e.g., `x32-ms*` (mid/side EQ), `x32-stereo*`, `profiler-*`, `room-builder-*`.
+  - For deeper understanding, correlate token groups with the plugin descriptor files that define LV2 ports/enums.

@@ -1,0 +1,22 @@
+## `sources/virtualization-containers/buildah/vendor/golang.org/x/net/idna/tables10.0.0.go` (CHUNK `chunk-bee67e11c80f-00002-of-00002`)
+
+- **Purpose (from visible chunk)**: This is the tail of a large, generated lookup table for IDNA/Unicode handling (`tables10.0.0`), encoded as range entries like `{value, lo, hi}` with per-`Block` comments and offsets. It is data, not algorithmic logic.
+- **Important symbols/configuration**:
+  - Repeating records: `{value: 0x...., lo: 0x.., hi: 0x..}`.
+  - Block annotations: `// Block 0xd8 ... // Block 0x107` with `offset` markers, indicating compressed segmented layout.
+  - Frequent class-like `value` constants: `0x0008`, `0x0018`, `0x0040`, `0x0340`, `0x3308`, `0x33c0`, plus many higher values (`0xb5b9`, `0xdeb9`, etc.) that likely encode either rule classes and/or indirections.
+  - Footer metadata: `Total table size 42114 bytes (41KiB); checksum: 355A58A4`.
+- **Dependencies**:
+  - Consumed by IDNA table-decoding/lookup logic elsewhere in `golang.org/x/net/idna`.
+  - Vendored inside Buildah’s dependency tree; direct local dependencies are not visible in this chunk.
+- **Integration role**:
+  - Provides fast, deterministic Unicode property decisions used during domain name processing (validation/mapping) in the IDNA pipeline.
+  - As vendored static data, it stabilizes behavior to the pinned Unicode/IDNA table version in this repository.
+- **Risks**:
+  - Manual edits are high-risk: opaque encoding + checksumed/generated nature can silently break lookup correctness.
+  - Version drift risk: Unicode/IDNA policy updates require regenerating/updating tables, not patching constants.
+  - Chunk-only limitation: exact semantic meaning of each `value` code is not derivable here without the decoder definitions.
+- **Study notes**:
+  - Treat this file as generated artifact; study the companion decode/lookup code first.
+  - To understand meaning, map one `Block` path through the lookup function and resolve how `value` bit fields are interpreted.
+  - The block progression (`0xd8`..`0x107`) and compact ranges suggest trie-like compression over UTF-8 byte space/rune ranges.

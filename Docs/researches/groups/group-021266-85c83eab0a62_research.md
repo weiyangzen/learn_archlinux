@@ -1,0 +1,46 @@
+### `069.tflite`
+- **Purpose**: Binary TFLite test artifact for an InceptionV1 subgraph in Mesa Gallium `teflon` target tests. Content indicates a **single-stage/layer-focused model slice** rather than a full network.
+- **Important symbols/config**
+  - TFLite flatbuffer header: `TFL3`
+  - Producer marker: `MLIR Converted.`
+  - Subgraph name: `main`
+  - Embedded node/tensor labels include:
+    - `InceptionV1/.../Mixed_5b/Branch_3/Conv2d_0b_1x1/...`
+    - `.../BatchNorm_Fold/bias`
+    - `.../weights_quant/FakeQuantWithMinMaxVars`
+    - `.../MaxPool_0a_3x3/MaxPool`
+- **Dependencies**
+  - TFLite flatbuffer reader/runtime (schema-compatible with `TFL3` assets).
+  - Mesa test harness loading `.tflite` models under `gallium/targets/teflon/tests/models/inception/`.
+- **Integration role**
+  - Appears to validate execution of quantized/folded Inception branch ops (Conv+BN fold+Relu path and MaxPool path), likely as a deterministic regression input for backend/operator correctness.
+- **Risks**
+  - Opaque binary makes review difficult; accidental corruption is hard to detect without checksum/golden outputs.
+  - Quantization/folded parameters (`FakeQuantWithMinMaxVars`, folded bias) can create backend-specific numeric drift.
+  - Partial visibility from raw bytes means tensor shapes/op codes are not directly auditable here.
+- **Study notes**
+  - Decode with Netron or `flatc` to extract exact op list, tensor shapes, and quant params.
+  - Compare operator ordering and outputs against neighboring numbered Inception test assets to confirm intended stage coverage.
+
+### `070.tflite`
+- **Purpose**: Another InceptionV1 TFLite test artifact, seemingly focused on **Mixed_5b branch merge (`concat`)** and its immediate branch inputs.
+- **Important symbols/config**
+  - Header/producer metadata: `TFL3`, `MLIR Converted.`, subgraph `main`
+  - Explicit node name: `InceptionV1/InceptionV1/Mixed_5b/concat`
+  - Branch source labels present for all four branches:
+    - `Branch_0/Conv2d_0a_1x1/...`
+    - `Branch_1/Conv2d_0b_3x3/...`
+    - `Branch_2/Conv2d_0a_3x3/...`
+    - `Branch_3/Conv2d_0b_1x1/...`
+  - Folded/bias naming pattern repeated (`Conv2D_Fold`, `BatchNorm_Fold/bias`, `Relu`, `add_fold`)
+- **Dependencies**
+  - Same TFLite runtime/flatbuffer compatibility requirements as `069.tflite`.
+  - Depends logically on branch output tensor conventions matching concat input layout.
+- **Integration role**
+  - Likely validates multi-branch tensor wiring and concat behavior for Inception Mixed block execution on teflon backend.
+- **Risks**
+  - Concatenation correctness is sensitive to channel/order assumptions; backend layout mismatches can silently fail.
+  - Folded Conv+BN metadata may hide preprocessing assumptions not obvious in binary form.
+- **Study notes**
+  - Extract concat axis and input tensor dimensions from decoded flatbuffer.
+  - Cross-check this model’s input/output contract with `069.tflite` and adjacent numbered models to map the staged pipeline.

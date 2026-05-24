@@ -1,0 +1,21 @@
+### `sources/desktop/qtbase/tests/auto/other/qcomplextext/data/BidiTest.txt` (chunk `9b33081cc87d-00008-of-00031`)
+
+- **Purpose:** This chunk is conformance test data for bidirectional text resolution. Each line encodes a sequence of bidi classes and an expected outcome, used by Qt’s `qcomplextext` tests to validate Unicode Bidi behavior.
+- **Data format observed:**  
+  - Test case rows like `RLO EN ES LRE; 3` (class sequence + expected numeric result).  
+  - Section metadata: `#Count: ...`, `@Levels: ...`, `@Reorder: ...`.
+- **Key symbols/classes in this chunk:** `L, R, AL, EN, AN, ES, ET, CS, NSM, ON, S, WS, B, BN, LRE, RLE, LRO, RLO, PDF, LRI, RLI, FSI, PDI`.
+- **What this chunk focuses on:** Heavy combinatorial coverage around embeddings/overrides/isolates (`LRE/RLE/LRO/RLO/PDF/LRI/RLI/FSI/PDI`) and separator/neutral interactions (`S/WS/ON/BN`), with expected level/reorder tables changing per block.
+- **Configuration semantics in metadata:**  
+  - `@Levels` appears to define expected embedding levels for positions in the pattern (`x` likely “don’t care”).  
+  - `@Reorder` defines expected visual reorder indices for the block.  
+  - `#Count` gives expected number of cases in that block.
+- **Dependencies/integration role:** Consumed by Qt’s bidi test harness (in `qcomplextext` tests). Correct parsing of class tokens, block headers, and counts is required for deterministic pass/fail against Unicode bidi rules.
+- **Risks:**  
+  - Extremely dense generated matrix: small manual edits can silently invalidate a whole block.  
+  - Block integrity is critical (`#Count`, `@Levels`, `@Reorder` must stay aligned).  
+  - This extracted chunk is byte-sliced and visibly truncated at boundaries (first/last lines partial), so chunk-only inspection can mislead if treated as whole-file truth.
+- **Study notes:**  
+  - Treat this file as generated/spec-derived data, not hand-maintained logic.  
+  - When debugging failures, isolate by metadata block first (`@Levels/@Reorder/#Count`) before inspecting individual rows.  
+  - Prioritize understanding isolate/override + neutrals behavior, since this chunk is dominated by those edge cases.

@@ -1,0 +1,22 @@
+## CHUNK: `sources/desktop/gtk/testsuite/svg/renderer/pattern-billion-laughs.node.gz` (chunk `00007/00007`)
+
+- **Purpose (inferred from path/name)**: Likely a GTK SVG renderer security/regression fixture targeting a “billion laughs” style expansion case in SVG `pattern` handling. The `.gz` packaging suggests it is stored as compressed test data.
+- **What this chunk shows**: This final slice is binary compressed payload (not plain-text source). It contains heavy repeated byte motifs, consistent with intentionally repetitive content and/or deflate back-references.
+- **Important symbols/configuration visible here**:
+  - Filename semantics: `pattern-billion-laughs` is the main signal.
+  - Format signals: `.node.gz` implies gzip-compressed node/fixture artifact, consumed by a test harness rather than by normal app runtime assets.
+- **Dependencies**:
+  - Decompression layer (gzip/zlib).
+  - GTK SVG testsuite loader for `.node` fixtures.
+  - Renderer/parser paths involved in SVG pattern/entity processing.
+- **Integration role**:
+  - Acts as a corpus input for negative/security testing.
+  - Helps verify parser/renderer does not blow up on adversarial exponential-expansion-like structures.
+- **Risks**:
+  - Resource-exhaustion risk during test execution (CPU/RAM/time) if guards regress.
+  - Potential CI instability if limits/timeouts are not enforced.
+  - Because this is compressed binary fixture data, reviewability is low; provenance and expected behavior must be documented elsewhere.
+- **Study notes / next checks**:
+  - Inspect the full decompressed file and associated test case metadata/assertions to confirm expected failure/success mode.
+  - Locate where this fixture is referenced in the SVG renderer tests to identify exact guard being validated (entity expansion cap, recursion depth, allocation limits, or parse abort behavior).
+  - Validate CI/test harness has strict runtime/memory limits for this case.

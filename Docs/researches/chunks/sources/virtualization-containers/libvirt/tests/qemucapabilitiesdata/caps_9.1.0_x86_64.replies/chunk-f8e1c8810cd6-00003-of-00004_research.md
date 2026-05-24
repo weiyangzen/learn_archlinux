@@ -1,0 +1,32 @@
+### `sources/virtualization-containers/libvirt/tests/qemucapabilitiesdata/caps_9.1.0_x86_64.replies` (chunk `f8e1c8810cd6` 3/4)
+
+- **Purpose:** Captured QMP/QOM replies used as a libvirt test fixture for QEMU 9.1.0 x86_64 capability probing. This chunk is the dense “capability surface” portion (device properties, machine types, CPU models, CLI options, host expansion).
+- **Key symbols/structures:** Repeated `{"execute": ... "id": "libvirt-N"}` / `{"return": ...}` pairs, mainly:
+  - `device-list-properties` for chipset, storage, USB, GPU, virtio, IOMMU, memory hotplug devices.
+  - `qom-list-properties` for machine classes and memory backends.
+  - `query-machines`, `query-cpu-definitions`, `query-command-line-options`.
+  - `query-cpu-model-expansion` with `host`, `migratable=false`, and `hv-passthrough=true`.
+- **Important configuration signals in this chunk:**
+  - PCI/PCIe hotplug and ACPI plumbing appears broadly (`pcie-root-port`, `ICH9-LPC`, `PIIX4_PM`, `acpi-index`, `hotplug`, `smm-*`).
+  - Virtio feature toggles are explicit and repeated across devices (`disable-legacy`, `disable-modern`, `packed`, `event_idx`, `indirect_desc`, `iommu_platform`, `queue_reset`, `notify_on_empty`).
+  - Machine inventory includes both legacy and modern pc/q35 variants; defaults/aliases shown (`pc-i440fx-9.1` default alias `pc`, `pc-q35-9.1` alias `q35`).
+  - Confidential compute probes fail here (`query-sev-capabilities`, `query-sgx-capabilities` errors due to missing `/dev/sev` and `/dev/sgx_vepc`).
+  - CPU model expansion exposes massive host feature map plus Hyper-V/KVM fields when `hv-passthrough=true`.
+- **Dependencies implied:**
+  - QEMU QMP schema and device/QOM type names.
+  - Host kernel/device-node availability for SEV/SGX.
+  - KVM/CPU feature exposure behavior (host-dependent).
+  - Libvirt capability parsing logic that consumes these exact replies.
+- **Integration role in repo/tests:**
+  - Serves as golden input for libvirt’s qemu capability detection code paths.
+  - Validates how libvirt interprets machine deprecation/defaults, virtio feature flags, CPU model sets, and host expansion behavior.
+  - Anchors regression tests around “what QEMU 9.1.0 reported” rather than live probing.
+- **Risks / fragility:**
+  - Host-coupled data in CPU expansion may become misleading across environments.
+  - Large duplicated/alias CPU entries and repeated feature names increase parser edge-case risk.
+  - Error-path fixtures (missing SEV/SGX, missing device dumps) are environment-specific and can mask real regressions if over-relied on.
+  - Any QEMU schema drift (renamed properties/types) can stale this fixture quickly.
+- **Study notes:**
+  - Track `libvirt-*` IDs as phases: device props -> machine/QOM -> CPU definitions -> option schema -> host expansion.
+  - Focus review on common virtio knobs and migration-related flags (`migratable`, `disable-legacy`, `packed`, Hyper-V toggles), since they are high impact for compatibility.
+  - Compare with adjacent chunks to confirm full probe lifecycle and whether duplicate `query-cpu-definitions` blocks correspond to different accel/context states.

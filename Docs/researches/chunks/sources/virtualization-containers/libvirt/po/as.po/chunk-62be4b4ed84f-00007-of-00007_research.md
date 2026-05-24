@@ -1,0 +1,21 @@
+### `sources/virtualization-containers/libvirt/po/as.po` (chunk `62be4b4ed84f-00007-of-00007`)
+
+- **Purpose:** Assamese (`as`) gettext catalog content for libvirt; this chunk is mostly **obsolete translations** (`#~`) and many `#, fuzzy` markers, i.e., historical/unconfirmed message mappings.
+- **What this chunk contains:** Error/status strings spanning QEMU capability checks, disk/snapshot/migration operations, domain lifecycle CLI output, XML/config validation, network/dnsmasq/firewall/DBus issues, device addressing (PCI/USB/SCSI), and security/TLS/auth diagnostics.
+- **Important symbols/config:**
+  - `msgid` = source English string key.
+  - `msgstr` = Assamese translation.
+  - `#~` = obsolete entry (removed from active catalog flow).
+  - `#, fuzzy` = tentative translation needing review.
+  - `%s`, `%d`, `%zu`, etc. = format placeholders that must stay structurally compatible.
+- **Dependencies:** GNU gettext PO/MO toolchain (`msgfmt`, `msgmerge`), libvirt/virsh/qemu/libxl message emitters, translator workflow and locale packaging.
+- **Integration role:** Provides localized operator-facing messages across libvirt daemons and virsh tooling; this specific chunk is mainly archival translation history used as merge/reference context rather than active runtime text.
+- **Risks in this area:**
+  - Placeholder mismatch can cause formatting/runtime issues in localized output.
+  - High fuzzy/obsolete density suggests translation drift from upstream `msgid` evolution.
+  - Security/ops strings (TLS, auth, firewall, migration) may become ambiguous if stale.
+  - Typos/inconsistencies in obsolete entries can leak back during manual merges.
+- **Study notes:**
+  - Treat this as a **translation-maintenance hotspot**, not core logic.
+  - If auditing i18n quality, prioritize non-`#~` entries first, then reconcile recurring fuzzy patterns in this chunk.
+  - Cross-check frequent domains here: QEMU feature gating, XML schema validation, storage/network backend errors, domain lifecycle command responses.

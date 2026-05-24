@@ -1,0 +1,13 @@
+## CHUNK Notes — [fully_connected.tflite](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/tests/fully_connected.tflite) (bytes `1048576-1310720`)
+- **Purpose (inferred):** This chunk is part of a TensorFlow Lite FlatBuffer test model for a `fully_connected` operator under Gallium `teflon` tests. The byte distribution looks like embedded model payload (likely tensor buffers/weights), not source logic.
+- **Important symbols/configuration:** No readable symbols, op names, or schema fields appear in this slice. This window is effectively opaque binary data; any operator/tensor metadata is outside this chunk or encoded non-textually.
+- **Dependencies:** Consumed by components that can load/interpret `.tflite` FlatBuffers (test harness + TFLite/teflon model loader path). The chunk itself has no standalone executable meaning without the full file and parser.
+- **Integration role:** Acts as a static fixture artifact for backend/operator validation. This region likely contributes numeric parameters used during FC execution checks.
+- **Risks:**  
+  - Binary fixture is hard to review in diff/code review.  
+  - Silent corruption is possible and hard to detect without checksum or model-structure validation.  
+  - Format/version mismatch (FlatBuffer/TFLite schema drift) can break tests non-obviously.
+- **Study notes:**  
+  - Treat as data, not code.  
+  - For deeper analysis, use TFLite tooling (`flatc`, Netron, or a small parser) on the **full** file to extract tensors, operator options, quantization params, and buffer offsets.  
+  - In this specific chunk, only low-level payload bytes are visible; no safe field-level attribution can be made from the partial view alone.

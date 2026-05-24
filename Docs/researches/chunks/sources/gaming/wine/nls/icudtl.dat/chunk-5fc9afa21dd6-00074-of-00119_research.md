@@ -1,0 +1,20 @@
+## FILE: `sources/gaming/wine/nls/icudtl.dat` (CHUNK `19136512-19398656`)
+- **Purpose**: Binary ICU data bundle segment used for internationalization (locale names, scripts, calendars, collation/format patterns, and locale matching metadata).
+- **What this chunk contains (observed)**:
+  - Large UTF-16LE string blocks for localized language/script/calendar labels (examples include Vietnamese, Germanic variants, African/Asian language names).
+  - Repeated ICU resource markers like `ResB` and a converter/resource marker `cnvt`.
+  - Locale/script identifiers and aliases (many `xx_Script_REGION` forms such as `zh_Hans_CN`, `zh_Hant_TW`, `sr_Latn_*`, etc.).
+  - Locale matching/index tables with visible keys: `likely`, `languageAliases`, `regionAliases`, `lsrs`, `trie`, `distances`, `paradigms`, `partitions`, `regionToPartitions`.
+- **Dependencies**:
+  - Loaded by ICU runtime code (not self-executing).
+  - Must match the ICU library format/version expected by Wine’s NLS/i18n stack.
+  - Content derives from Unicode/CLDR-style data sources compiled into binary form.
+- **Integration role**:
+  - Central read-only data asset backing runtime APIs for language display, script handling, date/time/calendar formatting, and locale negotiation.
+- **Risks**:
+  - **Version skew** between `icudtl.dat` and linked ICU code can cause lookup failures or subtle localization bugs.
+  - Binary corruption is hard to diagnose and can break many unrelated i18n paths at once.
+  - Diff/review difficulty: changes are opaque without ICU tooling.
+- **Study notes**:
+  - Treat as generated artifact; inspect with ICU-aware tools rather than manual text diff.
+  - This chunk appears to be late-stage resource/index data (localized string tables + locale matcher metadata), not executable logic.

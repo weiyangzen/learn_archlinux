@@ -1,0 +1,26 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetlightning/057.tflite`
+
+- **Purpose**: Binary TensorFlow Lite model artifact used as a test input for Gallium `teflon` model/inference tests. The path and filename indicate a MoveNet Lightning variant fixture.
+- **Format / structure clues**:
+  - Starts with `TFL3` magic, consistent with a FlatBuffer TFLite model.
+  - Contains `MLIR Converted.` marker, indicating a TensorFlow-to-TFLite converted graph.
+  - Includes a `serving_default` signature string.
+- **Important symbols observed in embedded strings**:
+  - `center_net_mobile_net_v2fpn_feature_extractor/...`
+  - Ops/layers referenced: `Conv2D`, `depthwise`, `FusedBatchNormV3`, `Relu6`.
+  - Node names around `block_13_*` and `block_15_project`, suggesting MobileNetV2/FPN-style backbone blocks.
+- **Dependencies**:
+  - TFLite-compatible runtime/interpreter/delegate in the teflon test stack.
+  - FlatBuffer schema expectations for `TFL3` models.
+  - Test harness code that loads model bytes and validates inference behavior.
+- **Integration role in repo**:
+  - Acts as immutable model data for end-to-end/functional validation of model loading and execution paths in Mesa Gallium teflon tests.
+  - Not source code; behavior changes come from replacing/regenerating the binary.
+- **Risks / maintenance concerns**:
+  - Binary opacity: difficult to review in diffs, easy to miss semantic model changes.
+  - Provenance/licensing/version drift risk if replaced without metadata.
+  - Corruption/truncation risk (binary blobs are fragile in text-oriented workflows).
+  - Runtime compatibility risk if converter/runtime operator expectations diverge.
+- **Study notes**:
+  - For deeper analysis, parse with TFLite/FlatBuffer tooling (`strings`, `flatc`, or a TFLite model analyzer) to extract exact tensors, op list, quantization metadata, and IO signatures.
+  - Add or keep sidecar metadata (source model commit, conversion command, expected IO shapes) to make this fixture auditable.

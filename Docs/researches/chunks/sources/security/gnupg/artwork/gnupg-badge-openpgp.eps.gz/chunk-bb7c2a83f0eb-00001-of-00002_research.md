@@ -1,0 +1,27 @@
+## Chunk Research Notes: `sources/security/gnupg/artwork/gnupg-badge-openpgp.eps.gz` (bytes 0–262144)
+
+- **Purpose**
+  - This appears to be a compressed artwork asset: a Gzip-wrapped EPS file for a GnuPG/OpenPGP badge (`gnupg-badge-openpgp.eps` from the Gzip header filename field).
+
+- **Important symbols/configuration observed**
+  - Gzip magic/header is present (`1F 8B`), with embedded original filename `gnupg-badge-openpgp.eps`.
+  - Payload is high-entropy compressed binary; no readable EPS/PostScript symbols are visible in this chunk directly.
+
+- **Dependencies**
+  - Requires a **Gzip decompressor** to access the underlying `.eps`.
+  - EPS rendering/consumption depends on PostScript-capable tooling (e.g., Ghostscript, print pipeline, vector conversion tools).
+
+- **Integration role**
+  - Likely a **static branding/documentation asset** under `sources/security/gnupg/artwork/`, not executable application logic.
+  - May be referenced by docs, packaging, or generated outputs needing OpenPGP/GnuPG badge graphics.
+
+- **Risks**
+  - Opaque binary blobs are hard to diff/review in code review workflows.
+  - EPS/PostScript can exercise complex interpreters; rendering untrusted EPS may carry parser/interpreter risk.
+  - Potential metadata/licensing drift is harder to detect without decompression and inspection.
+
+- **Study notes / next checks**
+  - Decompress and inspect header of extracted EPS (`%!PS-Adobe...`, BoundingBox, creator metadata, license/comments).
+  - Record checksums for provenance tracking.
+  - Confirm where (if anywhere) this asset is referenced in repository build/docs paths.
+  - If reproducibility matters, consider storing uncompressed EPS (or additionally) for easier textual diffing.

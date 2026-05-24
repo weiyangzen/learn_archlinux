@@ -1,0 +1,24 @@
+## `tables17.0.0.go` (chunk `...00002-of-00002`)
+
+- **Purpose**: This chunk is the data-heavy tail of Go’s Unicode normalization tables (Unicode 17.0.0) used by `golang.org/x/text/unicode/norm`, vendored into Buildah. It encodes lookup data for normalization, especially **NFKC** and recomposition.
+- **Important symbols/config**:
+  - `nfkcIndex [1472]uint16`: block index table mapping code-point blocks to compact rule/data slots.
+  - `nfkcSparseOffset []uint16`: per-block offsets into sparse value ranges.
+  - `nfkcSparseValues [980]valueRange`: compressed ranges with encoded normalization actions/metadata.
+  - `recompMap map[uint32]rune`, `recompMapOnce sync.Once`, `recompMapPacked string`: packed canonical recomposition pairs (base+combining mark -> composed rune), lazily decoded.
+  - The leading fragment before `nfkcIndex` is the tail of another dense table (likely prior form/index data), showing block-structured offsets and packed values.
+- **Dependencies**:
+  - Uses package-local types/functions (`valueRange`, table decoders, normalization engine logic) and `sync.Once`.
+  - No external runtime I/O; pure static data + lazy map init.
+- **Integration role**:
+  - Provides constant-time-ish lookup tables for normalization pipelines (decompose/reorder/recompose, compatibility folding for NFKC).
+  - The packed recomposition list is essential for composing canonical pairs after decomposition.
+- **Risks / maintenance concerns**:
+  - **Do not hand-edit**: values are generator-produced and tightly coupled to Unicode/versioned algorithms.
+  - Version drift risk: changing Unicode or `x/text` code without regenerating matching tables can silently alter normalization behavior.
+  - Large static tables increase binary/data footprint but reduce per-call compute.
+  - Normalization correctness impacts security-sensitive text handling (identifier matching, spoof checks, canonical-equivalence comparisons).
+- **Study notes**:
+  - The file is machine-generated and block-compressed; read alongside the package’s lookup/decode functions to understand value bitfields.
+  - `recompMapPacked` comments expose explicit key/value pairs and are the easiest entry point for validating composition behavior.
+  - Repeated sentinels (e.g., `0x8133`, `0x812e`, `0xa000`, `0x9900`) indicate encoded flags/classes rather than literal Unicode code points.

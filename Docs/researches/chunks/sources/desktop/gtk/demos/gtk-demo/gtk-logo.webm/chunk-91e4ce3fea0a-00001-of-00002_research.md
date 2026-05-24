@@ -1,0 +1,20 @@
+### `sources/desktop/gtk/demos/gtk-demo/gtk-logo.webm` (chunk `0-262144`)
+- **Type/Purpose:** Binary WebM media asset, likely a logo/demo animation used by `gtk-demo` UI flows (exact caller not visible in this chunk).
+- **Important symbols/config found in chunk:**
+  - EBML/WebM container markers (`webm`, Matroska/EBML structure).
+  - Muxing/writing app strings: `Lavf57.71.100` (FFmpeg/libavformat-originated file).
+  - Video codec identifier: `V_VP9` (VP9 video stream).
+  - Track language string: `und` (undetermined).
+- **Dependencies/Runtime implications:**
+  - Requires WebM + VP9 decode support in the GTK demo runtime stack.
+  - Playback path is external to this file (consumer code/resources not shown here).
+- **Integration role:**
+  - Non-code asset in demo resources; behavior depends on media playback support and resource packaging.
+- **Risks:**
+  - Binary asset is hard to diff/review; corruption/regression is difficult to detect without playback checks.
+  - Platform/runtime decode gaps (VP9/WebM) can cause missing/failed media in demo environments.
+  - Partial chunk view prevents confirming full-stream integrity, duration, dimensions, cues/index completeness, or presence of additional tracks.
+- **Study notes / next checks:**
+  - Run `ffprobe`/`mediainfo` on full file for authoritative stream metadata.
+  - Locate call sites with `rg "gtk-logo.webm"` to map exact demo integration and fallback behavior.
+  - Verify licensing/provenance for redistributed media assets.

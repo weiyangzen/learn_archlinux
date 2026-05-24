@@ -1,0 +1,70 @@
+# Folder Research: sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 8
+- Recursive files: 11
+- Direct child folders: 1
+
+## Direct Child Folders
+
+- `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/md2man`
+
+## Direct File Signals
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/.gitignore`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/.golangci.yml`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/Dockerfile`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/LICENSE.md`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/Makefile`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/README.md`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/go-md2man.1.md`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/test/tools/vendor/github.com/cpuguy83/go-md2man/v2/md2man.go`
+
+- Status: `OK`
+- Source group: `group-034887-4eeed6ffd27d`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

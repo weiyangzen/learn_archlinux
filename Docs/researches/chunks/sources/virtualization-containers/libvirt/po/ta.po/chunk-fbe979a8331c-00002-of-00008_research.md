@@ -1,0 +1,29 @@
+### `sources/virtualization-containers/libvirt/po/ta.po` (chunk `chunk-fbe979a8331c-00002-of-00008`)
+
+- **Purpose**: Tamil localization catalog for libvirt/virsh runtime and CLI messages. This chunk is heavily focused on validation errors, operation failures, and capability/authorization messaging.
+- **Important symbols/configuration**:
+  - `msgid` = source English key, `msgstr` = Tamil translation.
+  - Flags:
+    - `#, c-format` and `#, sh-format` indicate positional/format placeholders (for example `%1$s`, `%1$d`) that must be preserved exactly.
+    - `#, fuzzy` marks potentially stale or unreviewed translations.
+  - Some entries have empty `msgstr` (untranslated), and many are platform/driver-specific messages.
+- **Dependencies**:
+  - Gettext PO toolchain (`xgettext/msgmerge/msgfmt`) and libvirt i18n build/install flow.
+  - Tight coupling to libvirt source message IDs across drivers (qemu, xen, vz, bhyve, network, storage, migration, auth, JSON parsing, CPU/NUMA/IOMMU).
+- **Integration role**:
+  - Not executable logic; it is a UX/operability layer surfaced by libvirt daemons and `virsh`.
+  - Supports diagnostics for XML validation, migration, networking, storage lifecycle, security/auth, and host capability checks.
+- **Risks observed in this chunk**:
+  - Placeholder integrity risk: any mismatch in `%n$...` tokens can break formatting or produce wrong runtime output.
+  - `fuzzy`/empty translations can cause mixed-language output and operator confusion.
+  - Quality inconsistencies/typos are visible (for example mistranslation-like fragments), which may weaken incident troubleshooting.
+  - High volume of near-duplicate failure messages increases maintenance drift when upstream strings change.
+- **Study notes**:
+  - Message families in this chunk cluster around:
+    - `Failed to ...` execution paths (I/O, sockets, auth, thread, mount, domain/network/pool operations).
+    - `Invalid ...` / `Missing ...` schema and configuration validation paths.
+    - Feature gating (`not supported`, authorization required, platform/hypervisor constraints).
+  - Good review targets for later passes:
+    - All `#, fuzzy` entries.
+    - All empty `msgstr`.
+    - All `c-format` entries for strict placeholder parity and ordering.

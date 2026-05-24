@@ -1,0 +1,25 @@
+### `sources/desktop/qtbase/tests/auto/corelib/text/qtextboundaryfinder/data/WordBreakTest.txt` (chunk `f212aecfa473-00002-of-00002`)
+
+- **Purpose**: This chunk is the tail of a Unicode word-boundary conformance dataset used by Qt text boundary tests. It enumerates expected break/no-break positions for many code-point sequences.
+- **Format / key symbols**:
+  - `÷` = boundary allowed, `×` = no boundary.
+  - Hex code points (`0031`, `1F1E6`, etc.) are annotated with names and word-break classes (`Numeric`, `MidNum`, `MidLetter`, `ALetter`, `RI`, `Extend`, `ZWJ`, `Format`, `WSegSpace`, etc.).
+  - Bracketed rule ids like `[4.0]`, `[12.0]`, `[13.1]`, `[15.0]`, `[16.0]`, `[3.3]` indicate which word-break rule justifies each boundary decision.
+- **What this chunk specifically stresses**:
+  - Numeric punctuation behavior: `Numeric` with `Comma`, `Full Stop`, `Colon`, apostrophe, and combinations with `Extend`/`Format`.
+  - Join/control behavior: `ZWJ`/`WORD JOINER` chained with letters, digits, punctuation, and emoji.
+  - Script coverage beyond Latin: Arabic/Hebrew/Syriac examples and class-specific rules (e.g., Hebrew quote handling).
+  - Regional indicators and pairing logic (`RI` sequences), including interference by `ZWJ`.
+  - `ExtendNumLet` underscore bridging (`A_1`, `1_a`) and many punctuation adjacency permutations.
+  - Newline/control edge cases (`CR/LF/Newline`) near punctuation and extend chars.
+- **Dependencies / integration role**:
+  - Data dependency for `qtextboundaryfinder` auto tests (parser + expected segmentation engine behavior).
+  - Implicit dependency on Unicode UAX #29 rule semantics and class assignments; this file is effectively executable test oracle data.
+- **Risks**:
+  - **Unicode version drift**: if engine tables update without syncing this data, tests can fail or mask regressions.
+  - **Parser fragility**: any consumer that misreads `÷/×`, comments, or supplementary-plane code points may produce false failures.
+  - **Coverage complexity**: dense combinatorial rows can hide missing categories if generation/update scripts are inconsistent.
+- **Study notes**:
+  - Treat this as conformance vectors, not hand-authored logic.
+  - When debugging failures, map failing row’s class transitions + rule id tags first; that is usually faster than inspecting raw code points.
+  - This chunk appears to include final stress cases and ends with `# EOF`, so it likely contains many “edge of rule interaction” scenarios rather than basic cases.

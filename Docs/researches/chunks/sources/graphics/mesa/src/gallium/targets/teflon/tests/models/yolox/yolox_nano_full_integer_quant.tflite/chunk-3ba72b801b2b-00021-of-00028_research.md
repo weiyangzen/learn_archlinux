@@ -1,0 +1,21 @@
+## CHUNK Notes — `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/yolox/yolox_nano_full_integer_quant.tflite` (bytes `5242880-5505024`)
+
+- **Purpose (from observable context)**: This is a mid-file binary segment of a `.tflite` model asset used by Mesa Gallium `teflon` tests. Given the filename, it belongs to a **YOLOX Nano full-integer quantized** model.
+- **What this chunk contains**: No readable schema/table names appear here; the bytes are highly regular and repetitive, with many little-endian-looking integer-like patterns (monotonic small counters and repeated blocks). This strongly suggests **packed tensor/buffer payload data** (weights, lookup/index tables, or quantized constants), not source logic.
+- **Important symbols/configuration visible in chunk**:
+  - No symbolic identifiers or operator names are visible in this slice.
+  - Configuration is inferred only from filename: `full_integer_quant` implies int8/uint8-style quantized tensors in TFLite.
+- **Dependencies**:
+  - Consumed by TensorFlow Lite-compatible loaders/interpreters.
+  - Indirectly depended on by Mesa teflon test infrastructure that loads this model for inference validation/perf testing.
+- **Integration role**:
+  - Acts as a **test fixture artifact** in the graphics/ML pipeline, likely to validate runtime correctness with a realistic quantized detector model.
+  - This chunk is data-only and would be accessed via offsets by the FlatBuffer model structure elsewhere in the file.
+- **Risks / maintenance concerns**:
+  - Binary is opaque; accidental edits are hard to detect semantically and can silently corrupt model behavior.
+  - Large committed blobs increase repo size and diff noise.
+  - Hard to audit provenance/licensing/performance impact without external metadata.
+- **Study notes / next steps**:
+  - Inspect full file with TFLite tooling (`flatc`, Netron, `tensorflow/lite/tools/visualize.py`, or `tflite_model_analyzer`) to map this byte range to exact tensors/subgraphs.
+  - Verify checksum/versioning of model assets in CI to catch corruption.
+  - Keep binary handling strictly non-text (no formatting/transcoding).

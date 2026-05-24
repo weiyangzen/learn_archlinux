@@ -1,0 +1,21 @@
+### CHUNK: `sources/gaming/wine/nls/icudtl.dat` (`17825792–18087936`)
+
+- **Purpose**: This chunk is binary ICU locale/resource payload data (not source code). It contains localized strings and formatting resources used by internationalization features.
+- **Important symbols/config observed**:
+  - Repeated resource-bundle marker-like blocks: `ResB...`
+  - Format placeholders: `{0}`, `{1}`
+  - Calendar/standard tags: `ISO-8601`
+  - Transliteration/romanization-related labels: `ALA-LC`, `BGN`
+  - Encoding/script-related labels: `Big5`, `GB2312`
+  - Many language/script display names in multiple locales (including UTF-16 Cyrillic and other scripts), plus terms for number/currency/date/time formatting.
+- **Dependencies**: Likely consumed by ICU runtime loaders/parsers (data-driven i18n stack) rather than repository code directly parsing this file.
+- **Integration role**: Acts as a centralized runtime data blob for locale display names, calendars, numbering systems, transliteration labels, and formatting metadata used by Wine’s NLS/internationalization path.
+- **Risks**:
+  - Binary corruption/truncation can break broad i18n behaviors at runtime.
+  - Silent locale regressions if data version mismatches calling ICU code.
+  - Hard to review in diffs; accidental edits are high-risk and low-observability.
+  - Malformed data may stress ICU parsers (stability/security risk surface).
+- **Study notes**:
+  - Treat as generated/vendor binary; do not hand-edit.
+  - Validate with ICU tooling (`icupkg`, `icuinfo`, string extraction) and checksum/version checks against upstream source.
+  - For debugging locale issues, map runtime failures to specific bundle keys/locale IDs rather than inspecting raw bytes directly.

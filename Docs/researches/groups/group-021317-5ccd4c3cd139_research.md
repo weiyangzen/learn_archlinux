@@ -1,0 +1,48 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetthunder/051.tflite`
+- **Purpose**: Binary TensorFlow Lite (`TFL3`) model artifact used as a test input for the `teflon` Gallium target; likely a partial MoveNet Thunder graph segment around block 11/12/13.
+- **Important symbols/config seen in blob**:
+  - `serving_default` signature.
+  - `MLIR Converted.` marker.
+  - Layer/op path strings:
+    - `.../block_11_add/add`
+    - `.../block_12_expand/Conv2D`
+    - `.../block_12_expand_BN/FusedBatchNormV3`
+    - `.../block_12_expand_relu/Relu6`
+    - `.../block_13_depthwise/depthwise`
+    - `.../block_13_depthwise_BN/FusedBatchNormV3`
+- **Dependencies**:
+  - TFLite FlatBuffer format compatibility (`TFL3`).
+  - Test/runtime loader in Mesa `teflon` target that can parse and execute this model.
+- **Integration role**:
+  - Acts as a fixed regression fixture for model import/execution paths (Conv/BN/Relu6/depthwise + residual/add context).
+- **Risks**:
+  - Opaque binary: hard to diff/review, corruption is non-obvious.
+  - Format/runtime mismatch risk if test loader expects different TFLite schema behavior.
+  - Op naming/path coupling can make tests brittle if graph export naming changes.
+- **Study notes**:
+  - Use FlatBuffer/TFLite tooling to extract operator list/tensor metadata for exact op coverage.
+  - Record file hash and tensor IO shapes to make regression triage reproducible.
+
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/movenetthunder/052.tflite`
+- **Purpose**: Another `TFL3` MoveNet Thunder test artifact, centered on **depthwise** block 12 and connected block 13 depthwise path; complements `051`.
+- **Important symbols/config seen in blob**:
+  - `serving_default` signature.
+  - `MLIR Converted.` marker.
+  - Layer/op path strings:
+    - `.../block_12_depthwise/depthwise`
+    - `.../block_12_depthwise_BN/FusedBatchNormV3`
+    - `.../block_12_depthwise_relu/Relu6`
+    - `.../block_13_depthwise/depthwise`
+    - `.../block_13_depthwise_BN/FusedBatchNormV3`
+  - Also contains the `block_12_expand...` path set, indicating overlap/adjacency with neighboring stage(s).
+- **Dependencies**:
+  - Same TFLite FlatBuffer reader/runtime path as above.
+  - `teflon` model test harness expecting deterministic binary fixtures.
+- **Integration role**:
+  - Provides targeted coverage for depthwise-convolution-heavy path, likely to validate backend lowering/execution for depthwise + BN + Relu6 sequences.
+- **Risks**:
+  - Binary fixture drift without semantic visibility.
+  - Potential false regressions if exporter version changes serialization/layout while semantics remain same.
+- **Study notes**:
+  - Compare operator/tensor graph of `051` vs `052` to map which stage transition each file isolates.
+  - Add/verify lightweight metadata (hash, expected input/output tensor names/shapes) in test docs to reduce future reverse-engineering cost.

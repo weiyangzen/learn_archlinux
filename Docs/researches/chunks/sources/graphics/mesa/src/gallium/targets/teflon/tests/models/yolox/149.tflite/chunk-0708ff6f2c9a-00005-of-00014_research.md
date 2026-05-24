@@ -1,0 +1,22 @@
+### CHUNK Research Notes — `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/yolox/149.tflite` (bytes `1048576-1310720`)
+
+- **Purpose (observed):** This chunk is binary model payload, not code. It looks like a large structured constant region inside the YOLOX `.tflite` test model used by Mesa/Gallium teflon tests.
+- **Important symbols/patterns:**
+  - Repeating fixed-width records consistent with little-endian 32-bit integers.
+  - Frequent tuple-like pattern such as `0x1c, 0x0b, 0x2e, 0x00000000`, then systematic increments.
+  - Nested-count behavior is visible: middle and trailing integer fields sweep through ranges (often `0x00..0x33`), with many zero terminators.
+  - Data entropy is low and highly regular, suggesting lookup/index/grid-style constants rather than learned floating-point weights.
+- **Dependencies:**
+  - Interpreted through TensorFlow Lite FlatBuffer schema/runtime.
+  - Consumed indirectly by the teflon test harness in Mesa’s Gallium target path (model file as fixture artifact).
+- **Integration role:**
+  - Acts as embedded model data for inference-path validation; likely one tensor buffer among many in the `.tflite` container.
+  - Not intended for hand editing; changes should come from model export tooling.
+- **Risks:**
+  - Any byte-level corruption or offset shift can invalidate the entire FlatBuffer.
+  - Binary diffs are opaque; reviewability is poor and regressions are hard to localize.
+  - Tool/version drift during regeneration may change this region and break reproducibility in tests.
+- **Study notes / next steps:**
+  - Decode full file with TFLite schema tooling (`flatc`/Netron/TFLite parsers) to map this byte range to exact buffer/tensor IDs.
+  - Correlate with adjacent chunks to find FlatBuffer table boundaries and confirm whether this is index/grid metadata or packed tensor data.
+  - Treat this region as generated artifact; document provenance (export script/model commit) to keep test updates auditable.

@@ -1,0 +1,26 @@
+## `sources/desktop/gnome-control-center/po/gd.po` (chunk `3c0b2d8e39c5-00002-of-00002`)
+
+- **Purpose**: Gaelic (`gd`) gettext catalog entries for GNOME Control Center UI text, especially WWAN/mobile-network flows, shell/app metadata, and some mixer strings.
+- **Important symbols/configuration**:
+  - `msgid`/`msgstr` pairs, many with empty `msgstr` (untranslated in this chunk).
+  - `#, fuzzy` marks uncertain/outdated translations that need reviewer confirmation.
+  - `msgctxt` disambiguates identical source strings (for example `Unknown` under `Network mode`).
+  - Plural handling via `msgid_plural` + `msgstr[0..3]`, indicating 4 plural forms are in use for Gaelic.
+  - `#~` obsolete entries are retained history, not active runtime translations.
+  - Translator constraints appear in comments (for search terms: keep semicolons, trailing semicolon).
+- **Dependencies**:
+  - GNU gettext toolchain and `.po` compilation to `.mo`.
+  - GNOME Control Center source/UI files referenced by `#:` (WWAN C files, `.ui`, shell `.xml/.desktop/.gschema`, mixer subproject).
+- **Integration role**:
+  - Supplies localized strings for WWAN UI states (SIM lock/unlock, PIN/PUK errors, network mode choices, roaming/data toggles), shell menus/help text, appdata descriptions, and panel discovery search terms.
+  - Directly affects user-visible wording and discoverability in GNOME Settings.
+- **Risks in this chunk**:
+  - Many untranslated WWAN strings (`msgstr ""`) likely fall back to English, causing mixed-language UX.
+  - `fuzzy` strings may be semantically stale after upstream source changes.
+  - Security/telephony prompts (PIN/PUK, remaining tries) are high-impact; poor translation can mislead users.
+  - Search-term entries must preserve delimiter format; mistakes reduce panel search matching.
+- **Study notes**:
+  - Prioritize WWAN and SIM-lock entries first due to operational sensitivity.
+  - Validate plural forms and `%` format placeholders exactly (`%u`, `%1$u`, `%d`).
+  - Review `fuzzy` entries systematically, then clear fuzzy flags only after confirmation.
+  - Treat `#~` block as historical reference, not active translation scope.

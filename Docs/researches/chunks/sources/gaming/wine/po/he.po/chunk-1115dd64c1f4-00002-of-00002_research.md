@@ -1,0 +1,29 @@
+## `sources/gaming/wine/po/he.po` (chunk `chunk-1115dd64c1f4-00002-of-00002`)
+
+- **Purpose:** Hebrew (`he`) localization catalog for Wine UI/resources, mapping English `msgid` strings to Hebrew `msgstr` across many DLL/program resource files.
+- **What this chunk contains:** Large mid/late catalog segment covering:
+  - Shell/UI basics (`user32`, `shell32`, `shlwapi`)
+  - Time zone display names/descriptions (`tzres`)
+  - Security/network prompts (`urlmon`, `wininet`, `winineterror`)
+  - Scripting/runtime errors (`vbscript`)
+  - Multimedia/system errors (`winmm`, `wldap32`)
+  - CLI tool help/errors (`cmd`, `reg`, `regedit`, `xcopy`, `taskkill`, etc.)
+  - App UIs (`notepad`, `wordpad`, `taskmgr`, `winecfg`, `winefile`, `oleview`, etc.)
+- **Important symbols/configuration patterns:**
+  - `msgid` / `msgstr` pairs (core translation mapping).
+  - `#, fuzzy` markers indicate provisional/needs-review translations.
+  - `msgctxt` used for disambiguation (e.g., time-unit suffixes, accelerator contexts, max-length hints).
+  - Source anchors `#:` point to originating `.rc`/`.mc` resource lines.
+  - Format placeholders (`%1`, `%1!u!`, `%08x`, `%s`, `%ld`) and control sequences (`\n`, `\t`) must stay semantically aligned.
+- **Dependencies:** Tight coupling to Wine resource/message definitions in referenced files (`dlls/*/*.rc`, `programs/*/*.rc`, `.mc`). Any upstream string or placeholder change requires catalog updates.
+- **Integration role:** This file is part of Wine i18n build/runtime lookup; it provides Hebrew UI text for dialogs, menus, errors, and command help. Incomplete entries fall back to English.
+- **Risks observed in this chunk:**
+  - High volume of `fuzzy` and empty `msgstr` entries, especially in `tzres` and newer command/help text.
+  - Placeholder/length risk: some translations still mirror older specifiers (`%ld` vs `%d`) or may exceed UI constraints (notably `"maximum 31 characters"` contexts).
+  - Accelerator/key conflicts risk (`&` markers, shortcut letters) in dense menu sets.
+  - Terminology inconsistency risk across duplicated domains (registry/task manager/cmd verbs).
+- **Study notes / follow-up:**
+  - Run validation focusing on placeholder parity and escaped-sequence correctness.
+  - Prioritize de-fuzzying high-frequency UI paths (`cmd`, `reg*`, `taskmgr`, `notepad`, `winecfg`).
+  - Check bidi/RTL rendering and mnemonic behavior for Hebrew strings in dialogs/menus.
+  - Cross-check time zone entries for truncation under 31-char constraints and consistency between Standard/Daylight naming.

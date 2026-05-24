@@ -1,0 +1,142 @@
+# Folder Research: sources/base-system/glibc/sysdeps/csky/fpu
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 20
+- Recursive files: 20
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fclrexcpt.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fedisblxcpt.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/feenablxcpt.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fegetenv.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fegetexcept.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fegetmode.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fegetround.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/feholdexcpt.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fenv_libc.h`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fenv_private.h`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fesetenv.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fesetexcept.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fesetmode.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fesetround.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/feupdateenv.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fgetexcptflg.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fix-fp-int-convert-overflow.h`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fraiseexcpt.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/fsetexcptflg.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/base-system/glibc/sysdeps/csky/fpu/ftestexcept.c`
+
+- Status: `OK`
+- Source group: `group-002679-56fd1222d01f`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

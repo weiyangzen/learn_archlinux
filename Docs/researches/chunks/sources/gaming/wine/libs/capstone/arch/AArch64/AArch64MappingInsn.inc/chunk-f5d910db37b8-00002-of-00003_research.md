@@ -1,0 +1,21 @@
+### CHUNK Notes: `sources/gaming/wine/libs/capstone/arch/AArch64/AArch64MappingInsn.inc` (bytes 262144–524288)
+
+- **Purpose:** This chunk is a large segment of Capstone’s AArch64 instruction mapping table, translating internal opcode IDs (`AArch64_*`) to public Capstone instruction enums (`ARM64_INS_*`) plus optional metadata (register effects, groups, branch flags).
+- **Structure:** Entries are repetitive structs of the form `{ internal_op, public_insn, ...metadata... }`, with metadata compiled out under `#ifdef CAPSTONE_DIET`.
+- **Important symbols/configuration:**  
+  - `AArch64_*` keys: internal opcode variants (scalar, NEON, SVE/SME, addressing forms like `post/pre/ro/ui`, lane/indexed forms).  
+  - `ARM64_INS_*` values: normalized public instruction IDs (many variants collapse to one public mnemonic).  
+  - `#ifndef CAPSTONE_DIET`: toggles detailed metadata presence.  
+  - Metadata fields observed: register arrays and group tags (`ARM64_GRP_NEON`, `ARM64_GRP_CRYPTO`, `ARM64_GRP_PRIVILEGE`, `ARM64_GRP_PAC`, `ARM64_GRP_RET`, `ARM64_GRP_JUMP`, `ARM64_GRP_BRANCH_RELATIVE`, `ARM64_GRP_INT`, `ARM64_GRP_FPARMV8`), plus branch-related booleans.
+- **Opcode coverage visible in this chunk:** heavy load/store families (`LDR*`, `STR*`, `ST*`), atomic/memory-order ops (`LDSET*`, `SWP*`, `STL*`), SVE/SME vector forms (`*_Z*`, `*_P*`, `*_M*`), crypto (`SHA*`, `SM3*`, `SM4*`, `PMULL*`), PAC/privileged/system (`PAC*`, `MRS/MSR`, `SVC`, `SYS*`), and saturating/rounding arithmetic (`SQ*`, `UQ*`, `SQR*`, etc.).
+- **Dependencies:** Depends on Capstone ARM64 enum/type definitions for instruction IDs, register IDs, and instruction groups; also depends on upstream AArch64 opcode naming conventions used by the generator/source backend.
+- **Integration role:** Core lookup data used by the AArch64 disassembly pipeline to emit stable instruction IDs and instruction-detail metadata to Capstone consumers in Wine.
+- **Risks/maintenance concerns:**  
+  - Many entries have zeroed metadata; consumers relying on precise implicit reg/group info may see incomplete detail for newer SVE/SME variants.  
+  - Variant collapsing (`many AArch64_* -> one ARM64_INS_*`) can hide fine-grained encoding distinctions unless other layers preserve them.  
+  - Likely generated file; manual edits may be overwritten by regeneration.  
+  - Partial chunk ends mid-symbol (`AArch64_UQA...`), so interpretation is limited to visible slice.
+- **Study notes:**  
+  - Suffixes encode addressing/shape semantics (`post`, `pre`, `roW/roX`, `ui`, `i`, `indexed`, lane width tags).  
+  - Group tags are sparse but crucial for semantic classification (control-flow, privilege, crypto, SIMD).  
+  - For deeper behavior, pair this table with the consumer code that reads these fields and with enum definitions to confirm exact struct field meaning.

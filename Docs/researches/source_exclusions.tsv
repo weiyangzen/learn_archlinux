@@ -1,0 +1,4 @@
+source_path	reason	checked_at
+sources/arch-packaging/packages/linux/config.x86_64	obsolete_arch_package_path_not_present_in_current_packages_HEAD	2026-05-24T01:13:00+08:00
+sources/arch-packaging/packages/systemd/splash-arch.bmp	binary_image_not_in_code_research_scope_and_not_present_in_current_packages_HEAD	2026-05-24T01:13:00+08:00
+sources/multimedia/ffmpeg/libavcodec/libcelt_dec.c	obsolete_ffmpeg_path_replaced_by_libavcodec_opus_dec_celt_c_in_current_HEAD	2026-05-24T01:13:00+08:00

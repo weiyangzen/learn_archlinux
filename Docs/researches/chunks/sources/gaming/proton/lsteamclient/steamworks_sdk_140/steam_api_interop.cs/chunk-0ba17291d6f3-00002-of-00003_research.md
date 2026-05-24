@@ -1,0 +1,23 @@
+### `sources/gaming/proton/lsteamclient/steamworks_sdk_140/steam_api_interop.cs` (chunk `00002-of-00003`)
+
+- **Purpose**: Mid-file interop layer that maps Steamworks native interfaces into C# wrappers. Each `CSteam*` class forwards methods to `NativeEntrypoints.SteamAPI_ISteam*...`, with pointer guards (`CheckIfUsable`) and light marshaling (`IntPtr`/`string`, arrays, refs).
+- **Important symbols/configuration**:
+  - Wrapper classes in this chunk: `CSteamUtils`, `CSteamMatchmaking`, `CSteamMatchmakingServers`, `CSteamRemoteStorage`, `CSteamUserStats`, `CSteamApps`, `CSteamNetworking`, `CSteamScreenshots`, `CSteamMusic`, `CSteamMusicRemote`, `CSteamHTTP`, `CSteamUnifiedMessages`, `CSteamController`, `CSteamUGC`, `CSteamAppList`, `CSteamHTMLSurface`, `CSteamInventory`, `CSteamVideo`, `CSteamGameServer`, `CSteamGameServerStats`.
+  - Async/callback glue: many `*_CallResult` and `*_Callback` helper classes that store native registration handles and unregister in finalizers.
+  - Native binding hub: `SteamAPIInterop` with `[DllImport("Steam_api", EntryPoint=...)]` factories (`SteamFriends()`, `SteamUGC()`, etc.) and API lifecycle calls.
+  - Type definitions: large enum/struct block for Steam constants and callback payloads (`EResult`, `EHTTPStatusCode`, `LeaderboardEntry_t`, `RemoteStorage...`, etc.).
+- **Dependencies**:
+  - Strong dependency on `Valve.Interop.NativeEntrypoints` signatures matching unmanaged ABI exactly.
+  - Depends on `System.Runtime.InteropServices` for marshaling and `System.Text.StringBuilder` for output buffers.
+  - Depends on Steam runtime library export name `Steam_api`.
+- **Integration role**: This chunk is the managed/native boundary used by higher-level gameplay/platform code; it centralizes Steam API access for friends, matchmaking, workshop/UGC, stats, networking, inventory, HTTP, and game-server flows.
+- **Risks**:
+  - ABI fragility: many port-like fields use `char` (16-bit in C#) where native Steam types are usually 16-bit unsigned; correctness depends on exact native declaration expectations.
+  - Manual buffer sizing (`2048` constants, caller-provided `string` args) can truncate or mis-handle data if signatures are mismatched.
+  - Lifetime management relies on finalizers for callback cleanup; nondeterministic GC timing can delay unregister and complicate shutdown behavior.
+  - The chunk shows repeated `SteamCallback_t` declarations with different fields; if truly same scope in full file, that is a type-name collision risk (verify full file context/generation).
+  - End of chunk is truncated (`HTTPRequestDataReceived_t` incomplete), so some struct definitions may be partial here.
+- **Study notes**:
+  - Read this as generated code: patterns repeat (`CheckIfUsable` -> native call -> marshal result).
+  - Focus review on marshaling-sensitive areas: `ref/out` arrays, `IntPtr` payloads, fixed-size string fields, and callback registration/removal.
+  - For behavior debugging, trace from a wrapper method to matching `NativeEntrypoints` symbol and then to Steamworks SDK type definitions.

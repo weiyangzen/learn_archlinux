@@ -1,0 +1,20 @@
+### CHUNK Notes — `sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/image1.jpg` (bytes `262144-524288`)
+- **Purpose in repo**
+  - Binary JPEG fixture used by Qt Network auto-tests as upload/multipart payload; this chunk is part of that fixture’s compressed image data stream, not source code.
+- **What this chunk contains**
+  - Opaque high-entropy JPEG payload bytes (middle slice of file); no readable symbols/config in this slice.
+  - File-level facts: JPEG, EXIF present, `1944x2592`, size `1,045,459` bytes.
+- **Important symbols/config tied to this file**
+  - Expected MD5 for `image1.jpg`: `87ef3bb319b004ba9e5e9c9fa713776e` in multipart test expectations at [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:2967), [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:2993), [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:3031), [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:3086).
+  - CMake includes all `*.jpg` under this test dir into test data via glob at [test/CMakeLists.txt](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/test/CMakeLists.txt:13).
+- **Dependencies**
+  - Consumed via `QFile(testDataDir + "/image1.jpg")` as `QIODevice` body in `QHttpPart`/`QHttpMultiPart`, and as direct upload source in `manager.post(...)` at [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:2961), [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:5807), [tst_qnetworkreply.cpp](/home/sansha/Github/learn_archlinux/sources/desktop/qtbase/tests/auto/network/access/qnetworkreply/tst_qnetworkreply.cpp:5876).
+- **Integration role**
+  - Validates multipart handling, body-device reset behavior, and upload-progress behavior with a large-enough payload (~1 MB) to exercise buffering/progress paths.
+- **Risks**
+  - Any byte change in this chunk changes full-file hash and can break deterministic assertions.
+  - Corruption/truncation may still compile but causes runtime test failures (multipart checksum mismatch, upload-size/progress expectations).
+  - `*.jpg` glob means added/renamed JPEG fixtures can alter test packaging unexpectedly.
+- **Study notes**
+  - For behavior debugging, inspect code paths above (multipart + upload-progress tests), not image internals.
+  - For fixture integrity checks, use `md5sum image1.jpg` and compare with expected hash strings in tests.

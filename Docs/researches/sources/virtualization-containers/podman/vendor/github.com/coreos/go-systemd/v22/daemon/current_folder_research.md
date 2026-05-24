@@ -1,0 +1,46 @@
+# Folder Research: sources/virtualization-containers/podman/vendor/github.com/coreos/go-systemd/v22/daemon
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 4
+- Recursive files: 4
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/podman/vendor/github.com/coreos/go-systemd/v22/daemon/sdnotify.go`
+
+- Status: `OK`
+- Source group: `group-035187-5890014f8ef1`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/vendor/github.com/coreos/go-systemd/v22/daemon/sdnotify_other.go`
+
+- Status: `OK`
+- Source group: `group-035187-5890014f8ef1`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/vendor/github.com/coreos/go-systemd/v22/daemon/sdnotify_unix.go`
+
+- Status: `OK`
+- Source group: `group-035187-5890014f8ef1`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/podman/vendor/github.com/coreos/go-systemd/v22/daemon/watchdog.go`
+
+- Status: `OK`
+- Source group: `group-035187-5890014f8ef1`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

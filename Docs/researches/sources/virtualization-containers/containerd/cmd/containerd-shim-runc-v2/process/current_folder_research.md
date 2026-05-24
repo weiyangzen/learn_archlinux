@@ -1,0 +1,88 @@
+# Folder Research: sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 11
+- Recursive files: 11
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/deleted_state.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/exec.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/exec_state.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/init.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/init_state.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/io.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/io_test.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/io_util.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/process.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/types.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/containerd/cmd/containerd-shim-runc-v2/process/utils.go`
+
+- Status: `OK`
+- Source group: `group-028315-e022dc6d10df`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

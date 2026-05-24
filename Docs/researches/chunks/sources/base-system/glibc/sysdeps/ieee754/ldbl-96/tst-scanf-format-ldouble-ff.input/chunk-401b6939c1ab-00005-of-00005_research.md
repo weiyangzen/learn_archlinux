@@ -1,0 +1,24 @@
+### Chunk `chunk-401b6939c1ab-00005-of-00005` (`tst-scanf-format-ldouble-ff.input` tail)
+
+- **Purpose**: This tail chunk stress-tests long-double `scanf` parsing for very long decimal inputs under `%LF`/`%5000LF`, including boundary values and special value parsing (`INFINITY`), on the `ldbl-96` target.
+- **Record format in this file**: `FORMAT:INPUT:EXPECTED_RESULT:EXPECTED_NCHARS[:EXPECTED_VALUE]:`
+- **Important symbols/config in this chunk**:
+  - `%5000LF` and `%*5000LF` (assignment vs assignment-suppressed).
+  - Extremely long decimal mantissas (thousands of digits), with and without leading zero padding.
+  - Expected parsed references like `0x1.1a2b3c4d5e6f7808p12346` and `0x1.fffffffffffffffep16383` (max finite).
+  - Final special-case lines for `+INFINITY` expecting parsed `inf`.
+  - Expected assignment counts `1` (normal) and `0` (suppressed), plus exact consumed-character counts (e.g. `3719`, `3722`, `4935`, `4938`, `10`).
+- **Dependencies**:
+  - Parsed by the generic scanf test skeleton (`do_scanf` line grammar + `%lln` character-count validation).
+  - Value verification uses real-number parser/comparator logic (`read_real` + bytewise `compare_real`).
+  - Executed through long-double `fscanf` test wiring (`tst-scanf-format-f-ldouble.c` + wrappers), with this `ldbl-96` input selected by sysdeps.
+- **Integration role**:
+  - Provides architecture-specific golden cases for long-double conversion correctness, width handling, suppression semantics, and exact character-consumption behavior.
+- **Risks / fragility**:
+  - Very high maintenance risk if edited manually: one digit/colon/width mismatch can invalidate expected count or value.
+  - Exact `nchars` expectations are brittle and tightly coupled to literal input formatting.
+  - Chunk starts mid-record, so this view is partial and lacks full local case grouping context.
+- **Study notes**:
+  - In this framework, suppressed conversions (`%*...`) still validate return value and `%lln` count, but omit expected parsed-value field.
+  - Positive parse cases include a fifth field (expected canonical hex/`inf`), which is compared bytewise to parsed output.
+  - This tail specifically emphasizes upper-range magnitude behavior near long-double max finite and infinity handling.

@@ -1,0 +1,23 @@
+### `sources/base-system/glibc/math/auto-libm-test-out-narrow-add` (chunk `144f4defb0ae-00008-of-00010`)
+
+- **Purpose**: This is generated expected-output data for glibc `libm` narrow add tests, not implementation code. It enumerates how `add` should round under many FP formats and rounding modes, plus exception flags (`inexact` dominates this chunk).
+- **Important symbols/configuration**:
+  - Record shape: `= add <rounding> <format>:arg_fmt(...) <x> <y> : <result> : <flags>`.
+  - Rounding modes covered: `downward`, `tonearest`, `towardzero`, `upward`.
+  - Formats covered: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Scenario markers appear as plain lines (examples in chunk): `add ... -min_subnorm`, `add ... min`, `add ... -min`.
+  - `arg_fmt(...)` carries per-case metadata (precision/range-style parameters used by the generator/harness).
+- **Dependencies**: Consumed by glibc math test infrastructure as a golden reference file; coupled to target FP format definitions and rounding-mode behavior across architectures/ABIs.
+- **Integration role**: Provides cross-format oracle data for regression checking of `add` near hard boundaries (ULP neighbors, min/min_subnorm-scale operands, sign-sensitive edge cases). It validates both numeric result and FP status behavior.
+- **Observed patterns in this chunk**:
+  - Heavy focus on adding tiny magnitudes to values near `±1` and near representational boundaries.
+  - Strong cross-architecture differentiation (notably 96-bit/128-bit variants) for the same mathematical input.
+  - Systematic mode-sensitive directionality: `upward` tends to next representable value, `downward`/`towardzero` often preserve or step opposite direction, with `tonearest` case-dependent.
+- **Risks**:
+  - Generated files are huge and easy to misread manually; low maintainability without tooling.
+  - Architecture-specific deltas can look like regressions if test runners/harness formatting diverge.
+  - This chunk ends mid-token (`inexac`), so standalone parsing of this fragment is incomplete by design.
+- **Study notes**:
+  - Treat this as machine-verification data; analyze with scripts/diffs, not manual inspection.
+  - For debugging failures, group by `(operation, rounding mode, format, arg_fmt)` and compare only result/flags deltas.
+  - Prioritize boundary-case blocks (`min`, `min_subnorm`, tiny addends) since they drive most subtle rounding mismatches.

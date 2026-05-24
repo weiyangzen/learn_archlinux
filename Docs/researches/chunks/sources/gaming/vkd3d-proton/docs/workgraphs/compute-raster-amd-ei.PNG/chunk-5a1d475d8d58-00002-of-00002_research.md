@@ -1,0 +1,21 @@
+## `sources/gaming/vkd3d-proton/docs/workgraphs/compute-raster-amd-ei.PNG` (chunk-5a1d475d8d58-00002-of-00002)
+
+- **Purpose (inferred):** Binary documentation asset in `docs/workgraphs/`; likely an illustrative PNG used by workgraph docs. Exact visual content is not recoverable from this chunk alone.
+- **What this chunk contains:** Mostly compressed PNG image payload (`IDAT`) plus file trailer; `IEND` is present at the end, indicating this is the terminating part of the PNG stream.
+- **Important symbols/configuration visible:**
+  - PNG chunk markers: `IDAT`, `IEND`.
+  - No human-readable app/config symbols in this segment (expected for compressed raster data).
+- **Dependencies:**
+  - Any PNG-capable renderer/viewer (docs site generator, browser, markdown viewer).
+  - Standard PNG/zlib decode path in consumers.
+- **Integration role:**
+  - Referenced as static media by documentation pages; not executable code and not part of runtime logic.
+  - Contributes to comprehension of workgraph behavior/design via visuals.
+- **Risks:**
+  - Binary assets are opaque to code review and difficult to diff semantically.
+  - Easy to corrupt via accidental text-mode edits or bad merge handling.
+  - Missing/weak alt text or captioning in docs can reduce accessibility.
+- **Study notes / next checks:**
+  - Validate integrity with `pngcheck`/`file`/ImageMagick (`identify`) in full-file context.
+  - Inspect referencing markdown to confirm caption, context, and alt text quality.
+  - If repo size matters, evaluate compression/optimization (`oxipng`, `pngquant`) without quality loss.

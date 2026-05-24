@@ -1,0 +1,28 @@
+### `sources/graphics/mesa/src/nouveau/ci/nvk-ad106-fails.txt` (chunk `00002/00002`)
+- **Purpose**: This chunk is a large **known-fail manifest** for Vulkan CTS (`dEQP-VK`) on Nouveau `nvk` for AD106, listing test IDs with `,Fail`.
+- **Observed structure / symbols**:
+  - Line format is effectively `test_path,status` (status here is always `Fail`).
+  - Test namespace is dominated by `dEQP-VK.wsi.direct.*` (Window System Integration, direct path).
+  - Chunk begins mid-record (first line is truncated), confirming this is a partial byte-slice view.
+- **Key configuration dimensions encoded in test names**:
+  - Present modes: `fifo`, `fifo_relaxed`, `fifo_latest_ready`, `immediate`, `mailbox`.
+  - Scaling modes and placement matrices: `aspect_stretch`, `one_to_one`, `stretch` with `center/min/max` combinations.
+  - Timing sources/domains: `clock_monotonic_raw`, `clock_monotonic`, `device`, `present_stage_local`, `query_performance_counter`, `swapchain_local`.
+  - Behavior flags: `allow_out_of_order_results`, `disallow_out_of_order_results`, `allow_partial_results`, `disallow_partial_results`.
+- **Major failure clusters in this chunk**:
+  - `maintenance1.scaling.resize_window.*` appears broadly failed across almost full mode/placement matrix.
+  - `present_id_wait.*` and `present_timing.*` are extensively failed (absolute/relative scheduling plus query paths).
+  - `shared_presentable_image.*` transformation/composite-alpha variants all fail.
+  - Core `surface.*` queries and `swapchain.*` lifecycle/create/render/private_data/simulate_oom tests fail.
+- **Dependencies implied by naming**:
+  - Vulkan CTS (`dEQP-VK`) and WSI-related Vulkan capabilities/extensions (implied by suites like `present_id_wait`, `present_timing`, `maintenance1`).
+- **Integration role**:
+  - Used by CI to track/waive expected failures for this GPU/driver target so pipeline signal focuses on unexpected deltas.
+- **Risks**:
+  - Extremely broad WSI failure coverage can hide real regressions in present/swapchain paths.
+  - If stale, this list may preserve already-fixed failures or normalize newly introduced ones.
+  - Matrix-style entries are high-maintenance and prone to drift as CTS naming evolves.
+- **Study notes**:
+  - Treat this as a **capability-gap map** for direct WSI on AD106/NVK.
+  - Prioritize triage by collapsing failures by prefix (`surface`, `swapchain`, `present_timing`, `present_id_wait`) before per-case debugging.
+  - Because this is chunked input, confirm earlier file sections for header/comments/format conventions before automation changes.

@@ -1,0 +1,27 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/yolox/137.tflite` (chunk `00001/00004`, bytes `0-262144`)
+
+- **Purpose (observed/inferred):** Binary TensorFlow Lite model artifact (`TFL3` header) used as a YOLOX test model fixture under Mesa Gallium `teflon` target tests.
+- **Important symbols/strings visible in this chunk:**
+  - `TFL3` file identifier (FlatBuffer-based `.tflite` container).
+  - Signature-related name: `serving_default`.
+  - Tensor/op-related names:  
+    - `model_6/tf.compat.v1.transpose_8/transpose2`  
+    - `model_6/tf.compat.v1.transpose_9/transpose`
+- **Configuration/structure clues:**
+  - Early bytes look like FlatBuffer offset tables and metadata blocks.
+  - Large repeated integer-like patterns (many `0..0x19` cycles) suggest serialized constant/index tables rather than plain text content.
+  - This chunk appears to contain model header/metadata plus substantial constant data; full graph/op coverage is not visible yet.
+- **Dependencies:**
+  - TensorFlow Lite runtime/schema compatibility (`TFL3` generation).
+  - Mesa `teflon` model-loading/execution test path that consumes `.tflite` fixtures.
+- **Integration role in repo:**
+  - Acts as immutable test input for graphics/ML execution validation, likely to verify operator correctness/perf paths for YOLOX-like workloads.
+- **Risks:**
+  - Binary blob is opaque in review; semantic changes are hard to diff.
+  - Model/runtime schema mismatch can break tests silently until runtime.
+  - Potential repository bloat and duplication from committed large model artifacts.
+  - Partial-chunk analysis cannot confirm full operator set, quantization mode, or I/O tensor shapes.
+- **Study notes / next inspection steps:**
+  - Decode with TFLite schema tools (`flatc` + `schema.fbs`) or Model Analyzer to extract subgraphs, ops, tensors, quantization, and signatures.
+  - Run `strings`/metadata dump across all 4 chunks to map full tensor names and detect post-processing heads.
+  - Verify checksum and model provenance/version for reproducibility in CI.

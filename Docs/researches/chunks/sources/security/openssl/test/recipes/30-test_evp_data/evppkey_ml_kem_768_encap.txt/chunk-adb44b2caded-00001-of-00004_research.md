@@ -1,0 +1,26 @@
+## CHUNK Notes: `sources/security/openssl/test/recipes/30-test_evp_data/evppkey_ml_kem_768_encap.txt` (bytes 0–262144)
+
+- **Purpose**: This is an EVP data-driven KAT file for **ML-KEM-768 encapsulation**. It feeds deterministic vectors into OpenSSL’s test harness to verify that encapsulation output is exactly reproducible.
+- **Vector source/provenance**: Header states vectors are from BoringSSL’s `mlkem768_encap_tests.txt`, giving cross-implementation validation coverage.
+- **Important fields/configuration**:
+  - `Title` identifies the vector set.
+  - `FIPSversion = >=3.5.0` gates execution to compatible provider/build versions.
+  - `Kem = ML-KEM-768` selects the algorithm.
+  - Per-case inputs/expected values: `Entropy`, `EncodedPublicKey`, `Ciphertext`, `Output`.
+- **Structure in this chunk**:
+  - Contains a long sequence of “Official test vector N” blocks (starting at 0).
+  - Each block is deterministic: fixed entropy + fixed encoded public key -> expected ciphertext + expected shared secret output.
+  - This chunk is a **partial file view** (first quarter); data continues beyond what is shown.
+- **Dependencies / integration role**:
+  - Consumed by OpenSSL’s EVP recipe/test parser in `30-test_evp_data`.
+  - Depends on ML-KEM-768 support in the provider and recipe framework support for KEM operations and entropy injection.
+  - Version gate ties this file to OpenSSL/FIPS behavior introduced by/for `>=3.5.0`.
+- **Risks / maintenance concerns**:
+  - Very large static vectors are easy to corrupt (single hex typo causes failures that are hard to review manually).
+  - If algorithm encoding rules, DRBG wiring, or provider semantics change, deterministic KATs can fail noisily.
+  - Version gating can hide regressions on older or misconfigured test environments (tests skipped rather than failed).
+  - Upstream BoringSSL vector updates may require synchronized refresh to avoid drift.
+- **Study notes**:
+  - Treat this as a **golden-data artifact**, not logic.
+  - Most value is in verifying parser behavior, deterministic entropy plumbing, and byte-exact KEM outputs.
+  - For debugging, compare failing case by vector index and field (`Entropy`, `EncodedPublicKey`, `Ciphertext`, `Output`) to isolate encode-vs-crypto-vs-randomness issues quickly.

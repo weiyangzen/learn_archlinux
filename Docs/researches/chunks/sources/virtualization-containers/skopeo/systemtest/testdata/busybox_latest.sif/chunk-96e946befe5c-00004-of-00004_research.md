@@ -1,0 +1,28 @@
+### `sources/virtualization-containers/skopeo/systemtest/testdata/busybox_latest.sif` (chunk `00004/00004`)
+
+- **Purpose (from this chunk):** Tail of a binary SIF test artifact, containing signed integrity metadata. This is likely used as a fixed fixture in system tests rather than executable source.
+- **Important symbols / configuration visible:**
+  - OpenPGP clear-signed block:
+    - `-----BEGIN PGP SIGNED MESSAGE-----`
+    - `Hash: SHA256`
+    - `-----BEGIN PGP SIGNATURE-----`
+  - Signed JSON payload includes:
+    - `version: 1`
+    - `header.digest: sha256:1a06...1da4`
+    - `objects` array with `relativeId` `0..3`, each with `descriptorDigest` and `objectDigest` (SHA-256).
+  - SELinux context string appears in binary region: `unconfined_u:object_r:user_home_t:s0`.
+- **Dependencies / format assumptions:**
+  - Depends on SIF container image format semantics.
+  - Uses SHA-256 digests and PGP signature material for integrity/authenticity checks.
+  - Verification behavior depends on test/runtime access to appropriate PGP key trust material (not shown in chunk).
+- **Integration role in repo:**
+  - As `systemtest/testdata`, this file likely anchors deterministic tests for image parsing/inspection/copy flows involving SIF and signed metadata.
+  - The multi-object digest list suggests tests may validate object-level digest matching, not just whole-file checks.
+- **Risks / pitfalls:**
+  - Binary fixture brittleness: any byte change invalidates digest/signature expectations.
+  - Signature validity can fail across environments if keyrings/trust setup differs.
+  - Platform metadata (e.g., SELinux label bytes) may cause confusing diffs if regenerated.
+- **Study notes / next checks:**
+  - Correlate this fixture with tests that assert PGP/signature handling and digest verification paths.
+  - Confirm whether tests verify cryptographic validity or only structural presence of signed sections.
+  - If failures occur, compare expected digests against the signed JSON block before re-generating fixture data.

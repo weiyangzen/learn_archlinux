@@ -1,0 +1,22 @@
+## `sources/desktop/qtbase/tests/auto/other/qcomplextext/data/BidiTest.txt` (chunk `9b33081cc87d-00023-of-00031`)
+
+- **Purpose:** Conformance data for Unicode Bidirectional Algorithm behavior, used as golden expectations in Qt complex-text tests.
+- **What this chunk contains:** A large mid-file segment of grouped test cases with `@Levels`, `@Reorder`, many class sequences, and `#Count` summaries. It transitions from explicit embedding/isolate-heavy cases (`LRE`, `RLE`, `LRI`, `RLI`, `FSI`, `PDI`) into very large Cartesian-style coverage blocks (notably `@Levels: 0 0 0 0`, `@Reorder: 0 1 2 3`).
+- **Important symbols/configuration:**
+  - Bidi classes: `L`, `R`, `AL`, `EN`, `AN`, `ES`, `ET`, `CS`, `NSM`, `B`, `S`, `WS`, `ON`.
+  - Format/isolate controls in test tokens: `LRE`, `RLE`, `LRI`, `RLI`, `FSI`, `PDI`.
+  - `@Levels`: expected resolved embedding levels per input token (`x` appears where a position is skipped/removed in resolved output).
+  - `@Reorder`: expected visual order mapping for the active group.
+  - `; <number>` trailing each test line: paragraph-level selection bitset in standard `BidiTest.txt` format (confirm in file header/parser contract).
+  - `#Count`: expected number of test lines in the preceding group.
+- **Dependencies:** Depends on a parser/test harness that implements `BidiTest.txt` grouping semantics and on Unicode bidi class definitions/rules (UAX #9-aligned behavior).
+- **Integration role:** Acts as exhaustive regression input for `qcomplextext` bidi layout logic; failures here usually indicate algorithm regressions, parser mismatches, or Unicode-version drift.
+- **Risks/maintenance concerns:**
+  - Extremely large, repetitive, machine-generated corpus is hard to review manually.
+  - Any whitespace/token-format drift can break parsers silently.
+  - Unicode version updates can invalidate expectations if engine/data versions diverge.
+  - Chunk ends mid-record (`LRI FSI S ...`), so this slice alone is not standalone-parseable.
+- **Study notes:**
+  - Treat it as structured data, not prose: inspect by block (`@Levels`/`@Reorder`/cases/`#Count`).
+  - For debugging, isolate one failing group and verify parser interpretation of `x`, reorder indices, and paragraph-level bitset handling first.
+  - Use tooling to sample/aggregate patterns; manual diffing this region is low-yield.

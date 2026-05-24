@@ -1,0 +1,13 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/inception/inception_v1_224_quant.tflite` (chunk `1048576-1310720`)
+- **Purpose:** This chunk is part of a TensorFlow Lite model asset used by Mesa Gallium `teflon` tests; based on filename, it is a **quantized Inception v1 model for 224x224 input**.
+- **What this chunk contains:** Mid-file binary payload with high-entropy bytes and almost no stable human-readable structure. This is consistent with **serialized tensor buffers (weights/activations/quant tables)** inside a `.tflite` FlatBuffer.
+- **Important symbols/config visible here:** No reliable operator/tensor names or schema fields are clearly parseable in this slice. Any ASCII-like runs appear incidental to binary data.
+- **Dependencies:** Consumed by a **TFLite-compatible loader/runtime** in the test stack (and potentially delegate/back-end execution paths under `teflon`).
+- **Integration role:** Acts as a **test fixture model** to validate inference/execution behavior of the graphics/compute path; not executable source code.
+- **Risks:**  
+  - Binary corruption is hard to detect by inspection and can silently break tests.  
+  - Large opaque blobs increase repo weight and review difficulty.  
+  - Provenance/licensing/version drift of model assets can cause non-obvious regressions.
+- **Study notes:**  
+  - Treat this as data, not code; meaningful analysis requires FlatBuffer-level decoding of the full file.  
+  - For deeper research, inspect model metadata/subgraphs/operators from file start/end rather than mid-buffer slices like this one.

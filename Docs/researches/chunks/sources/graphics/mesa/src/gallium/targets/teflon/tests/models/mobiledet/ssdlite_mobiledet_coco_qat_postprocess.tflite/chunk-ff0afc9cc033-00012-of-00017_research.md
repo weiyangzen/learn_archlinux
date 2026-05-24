@@ -1,0 +1,25 @@
+## CHUNK Notes: `ssdlite_mobiledet_coco_qat_postprocess.tflite` (bytes `2883584-3145728`)
+
+- **Purpose (in this chunk):** Serialized model parameter region of a TFLite FlatBuffer, not source code. The content is mostly packed numeric tensors (appears quantized) plus tensor/operator metadata strings.
+- **What is visible:** Mostly high-entropy binary bytes with embedded tensor names tied to late MobileDet feature-extractor blocks.
+- **Important symbols / identifiers observed:**
+  - `FeatureExtractor/MobileDetEdgeTPU/IBN_10/Conv_1/Conv2D_Fold_bias`
+  - `FeatureExtractor/MobileDetEdgeTPU/C5_1_Conv2d_2_1x1_256/weights_quant/FakeQuantWithMinMaxVars`
+  - `FeatureExtractor/MobileDetEdgeTPU/C5_2_Conv2d_2_3x3_s2_512_depthwise/depthwise_Fold_bias`
+  - `FeatureExtractor/MobileDetEdgeTPU/C5_2_Conv2d_2_3x3_s2_512/weights_quant/FakeQuantWithMinMaxVars`
+- **Configuration signals inferred from names:**
+  - `FakeQuantWithMinMaxVars` suggests QAT-exported quantization parameters/weights.
+  - `*_Fold_bias` suggests bias tensors after BN/scale folding.
+  - `depthwise` and `3x3_s2_512` indicate depthwise stride-2 downsampling in C5-stage backbone.
+- **Dependencies implied:**
+  - TensorFlow Lite FlatBuffer schema/runtime for loading.
+  - Quantized op support (likely int8 weights + folded/int32 bias paths).
+- **Integration role in repo:** Model artifact used by Gallium/teflon test pipeline (input asset for inference/validation), not compiled logic.
+- **Risks / maintenance concerns:**
+  - Opaque binary is not human-reviewable; regressions are hard to diff semantically.
+  - Quantization metadata/tensor ordering is brittle across converter/runtime version changes.
+  - Asset corruption or schema mismatch would fail at model load or runtime op preparation.
+- **Study notes:**
+  - Use Netron or `flatc`/TFLite tooling to map these tensor names to full subgraph edges.
+  - Verify per-tensor scales/zero-points and bias dtypes for the listed C5/depthwise blocks.
+  - Track model provenance/version hash externally since chunk-level text dumps are not reliable for review.

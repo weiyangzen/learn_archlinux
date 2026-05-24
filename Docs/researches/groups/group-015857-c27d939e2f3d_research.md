@@ -1,0 +1,24 @@
+### FILE: `sources/desktop/qtbase/tests/auto/corelib/serialization/qxmlstream/XML-Test-Suite/xmlconf/ibm/valid/P66/ibm66v01.xml`
+
+- **Purpose**: Conformance test input marked “valid” for XML Test Suite case `P66`, focused on validating numeric character references (`&#...;`, `&#x...;`) across decimal/hex forms and boundary code points.
+- **Key symbols/configuration**:
+  - XML declaration: `<?xml version="1.0"?>`.
+  - Internal DTD: `root` element defined as `(#PCDATA)` only.
+  - Test payload includes:
+    - Decimal refs with zero-padding: `&#9;`, `&#09;`, `&#0000000009;`.
+    - Hex refs with case variants and zero-padding: `&#xA;`, `&#xa;`, `&#x0A;`, `&#x00000000A;`.
+    - Control whitespace refs: tab, LF, CR (`&#x0d;`).
+    - Mixed-case hex digits and equivalent decimal/hex pairs (`&#67;` / `&#x43;`).
+    - BMP and supplementary-plane values: `&#x20;`, `&#xD7A3;`, `&#xAC00;`, `&#xF900;`, `&#xFFFD;`, `&#x10000;`, `&#x10FFFD;`.
+- **Dependencies**:
+  - Depends on XML 1.0 character-reference parsing rules in the parser under test.
+  - Consumed by Qt’s `qxmlstream` test harness via the bundled W3C/IBM XML conformance corpus path.
+- **Integration role**:
+  - Acts as a positive (“must parse”) fixture ensuring the parser accepts legal numeric character references, including format variations and high Unicode ranges.
+- **Risks / edge considerations**:
+  - Boundary-sensitive values (notably supplementary plane max valid shown here) can expose off-by-one or invalid-range bugs.
+  - Parsers that mishandle zero-padded numeric refs or hex case-insensitivity may fail this valid case.
+  - The text label has a typo (“Charater”), but this is non-functional fixture content.
+- **Study notes**:
+  - Useful to pair with neighboring invalid `P66` fixtures to understand exact acceptance/rejection boundaries.
+  - Good minimal sample for testing both lexical normalization of character refs and Unicode range validation in one file.

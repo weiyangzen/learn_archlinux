@@ -1,0 +1,22 @@
+## Chunk `chunk-a1925ca5983d-00006-of-00020` — `sources/base-system/glibc/math/auto-libm-test-out-casinh`
+
+- **Purpose:** This chunk is generated numeric expectation data for `casinh` tests. It records expected real/imaginary outputs and FP-status expectations for many inputs.
+- **Observed structure:** Most lines are `= casinh <rounding> <format> <re> <im> : <out_re> <out_im> : <flags>`. There are also case-header lines like `casinh ... ...`.
+- **Important symbols/config:**
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`.
+  - FP formats/ABIs: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Status markers: `inexact-ok`, `underflow`, `errno-erange-ok`, and `xfail:ibm128-libgcc`.
+  - Branch-cut related imag outputs around `±0x1.921fb...p+0` (close to `±pi/2`), plus signed-zero-sensitive outputs.
+- **Dependencies implied by data:**
+  - Depends on libm complex `casinh` behavior under IEEE rounding-mode control.
+  - Depends on target floating-point format implementations (notably separate handling for `ibm128` and `intel96`/`m68k96`).
+  - `xfail:ibm128-libgcc` indicates known dependency limitations in that backend/toolchain path.
+- **Integration role:** Serves as a golden-output table for glibc math regression tests, validating exact bit patterns and FP exception/errno behavior across architectures and rounding modes.
+- **Risks/attention points:**
+  - Extremely sensitive to 1-ULP differences; small toolchain/runtime changes can cause widespread diff noise.
+  - Signed zero and subnormal handling are heavily exercised; regressions here are easy to introduce.
+  - Known `ibm128` expected-failure cases must remain intentionally tracked, not silently “fixed” by baseline drift.
+  - Chunk ends mid-record, so interpretation should be combined with adjacent chunks for complete case boundaries.
+- **Study notes:**
+  - This segment focuses on values near branch points (`re≈±1`, tiny `im`, `±0`), where `casinh` is numerically delicate.
+  - Good follow-up is to map these cases to the generating test spec and the `casinh` implementation path to understand why each mode/format differs.

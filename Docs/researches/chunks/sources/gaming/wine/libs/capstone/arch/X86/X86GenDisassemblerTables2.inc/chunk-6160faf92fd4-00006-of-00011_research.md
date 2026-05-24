@@ -1,0 +1,23 @@
+## CHUNK Notes — `sources/gaming/wine/libs/capstone/arch/X86/X86GenDisassemblerTables2.inc` (bytes `1310720-1572864`)
+
+- **Purpose:** This chunk is table data for Capstone’s generated X86 decoder, mainly dense `OpcodeDecision` entries driven by ModR/M-based dispatch. It also shows the start of the `0F 38` three-byte opcode map via `index_x86DisassemblerThreeByte38Opcodes` and `x86DisassemblerThreeByte38Opcodes`.
+- **Important symbols/configuration:**
+  - `MODRM_ONEENTRY`: direct/terminal table entry (or empty slot when paired with `0`).
+  - `MODRM_SPLITRM`: requires splitting on ModR/M `r/m` path; second value is a decision-table offset/id.
+  - `MODRM_SPLITREG`: requires splitting on ModR/M `reg` field.
+  - `index_x86DisassemblerThreeByte38Opcodes[]`: sparse opcode-byte → decision-table index map (`0` means no mapped decoder entry here).
+  - `x86DisassemblerThreeByte38Opcodes[]`: actual decision records (many 256-entry-style blocks), heavily reusing split IDs.
+- **Observed structure in this chunk:**
+  - Very large runs of `{ MODRM_ONEENTRY, 0 }` indicate unsupported/reserved/unused combinations in these opcode spaces.
+  - Repeated split-ID patterns (e.g., reused IDs like `10847..10857`, and many `10xxx` offsets) suggest shared decode subtrees across multiple opcode contexts/prefix variants.
+  - The chunk begins mid-table and later transitions into new map definitions (`index_...ThreeByte38...`), so it is a partial view of multiple contiguous generated sections.
+- **Dependencies:** Relies on `struct OpcodeDecision` and `MODRM_*` constants/macros defined elsewhere in the generated X86 disassembler code; numeric IDs depend on other generated tables not shown in this chunk.
+- **Integration role:** This file is a compiled-in decode data source used by the runtime disassembler state machine to resolve bytes + ModR/M into instruction candidates for X86 in Wine’s bundled Capstone.
+- **Risks:**
+  - Manual edits are high risk: IDs are cross-referenced and easy to desynchronize.
+  - Sparse large static tables increase binary/data footprint.
+  - If any index/offset is wrong, failures are usually silent misdecode rather than hard crashes.
+- **Study notes:**
+  - Treat this as generated artifact; trace behavior through the decoder that consumes `OpcodeDecision` IDs rather than reading it as hand-authored logic.
+  - For understanding a specific opcode, follow `index_x86DisassemblerThreeByte38Opcodes[opcode]` → corresponding `x86DisassemblerThreeByte38Opcodes[...]` entry → referenced split IDs in companion generated tables.
+  - Repeated ID clusters are good anchors for identifying shared instruction families across prefix/mode variants.

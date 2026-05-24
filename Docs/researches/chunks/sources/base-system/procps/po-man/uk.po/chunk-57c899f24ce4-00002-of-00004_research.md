@@ -1,0 +1,23 @@
+## `sources/base-system/procps/po-man/uk.po` (chunk `00002-of-00004`)
+
+- **Purpose**: Ukrainian gettext catalog (`.po`) for procps manpages, primarily `ps(1)` and `top(1)` in this chunk. It maps English `msgid` strings to Ukrainian `msgstr` while preserving manpage markup and semantics.
+- **What this chunk covers**:  
+  - Large `ps(1)` sections: sort keys, AIX format descriptors, standard format specifiers, process/memory/signal fields, env vars (`PS_PERSONALITY`, `CMD_ENV`, `POSIXLY_CORRECT`, etc.), personality modes, standards/history.  
+  - Start of `top(1)` localization: macros/strings, overview, operation, memory model explanation, command-line options, summary display, field descriptions, and interactive field management docs.
+- **Important symbols / formatting contracts**:  
+  - Gettext structure: `msgid`/`msgstr`, source refs like `#: ../man/ps.1:...`, and `#, no-wrap`.  
+  - Troff/man markup embedded in text must stay intact: `B<>`, `I<>`, `E<...>`, `\*(...)`, escapes (`\\`, `\n`, `\[oq]`).  
+  - Table/macro fragments (for example `.sp`, `.in`, `.br`) are translated as literal strings; breakage here can corrupt rendered manpages.
+- **Dependencies**:  
+  - Upstream man sources under `../man/ps.1` and `../man/top.1`.  
+  - gettext toolchain (`msgfmt`/`msgmerge`) and man rendering stack (groff/man-db) that consumes these localized strings.  
+  - Runtime behavior described depends on Linux `/proc`, kernel scheduling/memory features, namespaces, cgroups, and optional `systemd` support.
+- **Integration role**: This file is the i18n layer for procps documentation in the distro source tree; it does not change binary behavior, but it directly affects correctness/usability of localized `man ps` and `man top`.
+- **Risks / quality concerns**:  
+  - Placeholder or markup drift between `msgid` and `msgstr` can break formatting or meaning.  
+  - Dense option/field alias lists (`ps` specifiers) are high-risk for mistranslation or inconsistency.  
+  - Some translations look potentially awkward or typo-prone in technical terms; requires validation against rendered output, not just string diff.
+- **Study notes**:  
+  - `ps(1)` docs emphasize multiple compatibility personalities and many synonymous field names; alias integrity is critical.  
+  - `top(1)` docs here provide detailed memory taxonomy and field semantics, including smaps-derived metrics (`PSS`, `USS`, `RS*`) and namespace/cgroup fields.  
+  - For review, prioritize: escape/markup integrity, option names/flags unchanged, and consistent translation of scheduler/memory terminology across entries.

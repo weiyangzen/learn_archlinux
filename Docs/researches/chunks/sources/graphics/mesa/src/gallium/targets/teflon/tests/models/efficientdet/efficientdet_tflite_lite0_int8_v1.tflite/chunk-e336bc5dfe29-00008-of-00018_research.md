@@ -1,0 +1,23 @@
+## CHUNK Notes — `efficientdet_tflite_lite0_int8_v1.tflite` (bytes `1835008-2097152`)
+
+- **Purpose (in repo context)**: This is a test model asset for Mesa Gallium `teflon` target tests (`tests/models/efficientdet`), likely used to validate TFLite inference behavior on an EfficientDet-Lite0 INT8 detector.
+- **What this chunk contains**: The provided range is binary-only and non-human-readable; it appears to be mostly **serialized tensor data** (quantized constants/weights), plus some structured FlatBuffer sections and padding near the tail.
+- **Important symbols/configuration visible here**:
+  - No reliable human-readable symbols in this chunk.
+  - Filename encodes key config: `efficientdet`, `lite0`, `int8`, `v1`.
+  - INT8 implies dependency on quantized operator support (scales/zero-points are expected in model metadata, though not directly readable from this slice).
+- **Dependencies**:
+  - TFLite FlatBuffer model loader/parser.
+  - Quantized INT8 kernel/operator implementations in the test/runtime path.
+  - Mesa teflon test harness pathing to this exact asset file.
+- **Integration role**:
+  - Acts as a fixed regression artifact so tests can run deterministic model loading/inference/perf checks against a known detector model.
+- **Risks / maintenance concerns**:
+  - Binary blob is opaque in code review; corruption is hard to spot without hashes.
+  - Runtime/model compatibility risk (unsupported op version, custom op, or quantization mode mismatch).
+  - Large binary test assets increase repo size and fetch time.
+  - Provenance/license/compliance must be tracked outside the blob itself.
+- **Study notes (next steps)**:
+  - Use `flatc`/Netron/TFLite tooling on the full file to extract operators, subgraphs, I/O tensors, and quantization params.
+  - Record/check `sha256` in test docs to detect silent corruption.
+  - Verify which tests consume this exact path and whether they validate outputs, only loadability, or performance.

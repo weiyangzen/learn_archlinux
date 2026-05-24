@@ -1,0 +1,9 @@
+## `sources/desktop/gtk/testsuite/css/parser/background-shorthand.ref.css` (chunk `00002/00002`)
+
+- **Purpose:** This chunk is a large golden-reference dataset for GTK CSS parser tests, showing expected longhand expansion of `background` shorthand across many generated selectors (`cr` … `zz`).
+- **Important symbols/configuration:** Repeated longhands are `background-clip`, `background-color`, `background-image`, `background-origin`, `background-position`, `background-repeat`, `background-size`. Values stress parser normalization: `initial`, `currentcolor`, `@home`, `rgb(...)`, `rgba(...)`, `linear-gradient(...)`, `none`, plus mixed layer lists and edge forms like `5px bottom`, `10%`, `cover`, `round no-repeat`.
+- **Pattern in this chunk:** Each selector defines multi-layer backgrounds with comma-separated lists; many entries include `/* FIXME */` next to `none`, marking known imperfect/placeholder expectations in the reference.
+- **Dependencies:** Depends on GTK CSS value grammar and test harness behavior that compares parser output to this canonical `.ref.css` text. Likely paired with a non-`.ref.css` input fixture (inference from naming convention).
+- **Integration role:** Acts as a regression oracle for shorthand parsing/canonicalization, especially list-layer alignment and default propagation across background subproperties.
+- **Risks:** High maintenance and review difficulty due file size and generated density; easy to miss semantic regressions in manual edits; `/* FIXME */` markers may mask real parser discrepancies; positional/list-length mismatches can silently invalidate test intent.
+- **Study notes:** Focus on layer-count consistency across the six/seven background longhands per selector, how defaults are filled (`auto`, `repeat`, `left top`/`center`), and where `origin`/`clip` intentionally diverge. Also note this chunk begins mid-line (`ckground-color`), confirming it is a partial byte-sliced view, not a full-file parse context.

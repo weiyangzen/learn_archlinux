@@ -1,0 +1,26 @@
+### `sources/input/fcitx5/src/modules/unicode/charselectdata` (chunk `433dee9999a0-00005-of-00018`)
+
+- **Purpose**: This chunk is a data segment for Unicode character metadata, primarily character names used by Fcitx5’s Unicode/charselect module for display/search.
+- **What appears here**: Large runs of official-style Unicode names (emoji, symbols, arrows, geometric/block elements, chess/xiangqi symbols, CJK compatibility ideographs, tags, variation selectors, private-use range sentinels).
+- **Important symbols/config markers observed**:
+  - Range sentinels like `<CJK Ideograph Extension B, First>` / `Last` (also C/D/E/F/G/H/I), and `<Plane 15/16 Private Use, First/Last>`.
+  - Tag characters (`LANGUAGE TAG`, `TAG LATIN CAPITAL LETTER ...`, `CANCEL TAG`).
+  - Variation selectors (`VARIATION SELECTOR-17` through `-256` in this chunk).
+  - Many standardized emoji names and symbol block names.
+- **Binary structure clues**:
+  - Names are NUL-separated (`\x00`) with control bytes/prefix markers (e.g., `\x1e`, `\x13`, `\x0b`, `\x01`, `\x04`) before some entries.
+  - Tail of chunk contains dense non-text numeric data, likely lookup/index tables (probably codepoint/range-to-name offset mappings).
+- **Dependencies**:
+  - Depends on Unicode naming/range conventions (likely generated from Unicode data, not handwritten).
+  - Consumed by Fcitx5 Unicode module logic that knows this binary format.
+- **Integration role**:
+  - Serves as a compact embedded database enabling char picker/search by official Unicode names and block/range metadata.
+- **Risks**:
+  - Format is opaque/brittle; parser and data generator must stay in sync.
+  - Data-version drift risk if Unicode updates but this blob isn’t regenerated.
+  - Corruption risk is high-impact because one bad offset/table entry can break large lookup sections.
+  - CJK/variation/tag-heavy sections may stress memory/lookup paths if fully loaded at runtime.
+- **Study notes**:
+  - Treat as generated binary resource; avoid manual edits.
+  - For reverse-engineering, parse as: text string pool + typed/ranged index tables.
+  - Verify endianness/field-width assumptions from loader code before interpreting numeric tail.

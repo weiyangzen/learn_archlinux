@@ -1,0 +1,24 @@
+## `sources/virtualization-containers/libvirt/po/zh_Hant.po` (chunk `43bb1d7aa137-00002-of-00005`)
+
+- **Purpose:** This chunk is part of libvirt’s Traditional Chinese gettext catalog. It maps English `msgid` runtime/CLI strings to `msgstr` translations for user-facing errors, status output, and command help.
+- **What appears in this slice:** Mostly `F`–`T` range strings, including:
+  - Failure/error diagnostics (`Failed to...`, `Invalid...`, `Missing...`, `No ...`)
+  - Capability/constraint checks (QEMU/driver/platform support limits)
+  - `virsh`/`virt-admin` command help and table labels
+  - Authorization policy text from `org.libvirt.api.policy.in`
+  - Migration, storage, network, CPU/NUMA, PCI, security/TLS/SSH messages
+- **Important symbols/config details:**
+  - Positional format placeholders like `%1$s`, `%2$d`, `%1$llu` and `#, c-format` markers are pervasive and must stay type/order-correct in translation.
+  - Source references (`#: src/...`, `tools/...`) tie each message to code locations and indicate broad cross-module usage.
+  - Many `msgstr` entries in this excerpt are empty, meaning untranslated in this catalog segment.
+- **Dependencies:** Standard GNU gettext PO flow (`xgettext/msgmerge/msgfmt`) plus libvirt’s i18n loading at runtime based on locale (e.g., `zh_Hant`).
+- **Integration role:** Central localization artifact consumed by libvirt daemons/tools so the same internal error/help strings can be rendered in Traditional Chinese across drivers (QEMU, libxl, lxc, network, storage, RPC, security).
+- **Risks in this chunk:**
+  - Empty `msgstr` leads to English fallback and inconsistent UX.
+  - Placeholder mismatch can cause format/runtime issues or broken output.
+  - Multi-line/help text and punctuation/newline handling can drift from source intent.
+  - Security/authorization and operational error strings require precise wording; mistranslation can mislead operators.
+- **Study notes:**
+  - This chunk is strongly operations-heavy (migration, device addressing, policy/auth, driver capability gating).
+  - Repeated structural patterns (`Invalid ...`, `Missing ...`, `Only ... supported`) suggest good candidates for terminology consistency checks across the full PO.
+  - High-value review targets are `c-format` entries and policy/authorization strings first.

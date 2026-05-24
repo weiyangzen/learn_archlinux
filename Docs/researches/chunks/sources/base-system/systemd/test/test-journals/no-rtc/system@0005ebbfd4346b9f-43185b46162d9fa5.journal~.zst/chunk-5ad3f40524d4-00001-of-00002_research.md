@@ -1,0 +1,23 @@
+## CHUNK Notes: `sources/base-system/systemd/test/test-journals/no-rtc/system@0005ebbfd4346b9f-43185b46162d9fa5.journal~.zst`
+
+- **Purpose (from path + bytes):** This is a **compressed systemd journal fixture** used under `systemd/test/test-journals/no-rtc`, likely for tests around behavior when no RTC is available.
+- **Observed format/symbols:**
+  - Leading bytes match a **Zstandard-compressed** stream (`.zst` + zstd magic-like prefix).
+  - Filename includes `system@...journal~.zst`:
+    - `system` indicates system journal scope.
+    - `.journal~` suggests an archived/rotated or not-cleanly-closed journal artifact.
+    - Hex identifiers in the basename are journal identity metadata (exact semantics not derivable from this chunk alone).
+- **Dependencies:**
+  - `zstd` (or compatible library) to decompress.
+  - systemd journal tooling/lib (`journalctl --file`, libsystemd journal readers) to parse decompressed content.
+- **Integration role:**
+  - Binary test corpus input for systemd journal parsing/replay tests in the `no-rtc` scenario.
+  - Likely consumed by test harnesses expecting exact byte-level fixture stability.
+- **Risks / caveats:**
+  - This chunk is binary compressed payload; **no reliable log-entry semantics** can be extracted directly.
+  - `.journal~` may encode partial/truncated/unclean state, so parsers must tolerate non-ideal journal conditions.
+  - Fixture brittleness risk: recompressing/regenerating can break deterministic tests.
+- **Study notes / next steps:**
+  - Decompress full file first, then inspect with journal-aware tooling (not plain text tools).
+  - Validate timestamp behavior and monotonic/realtime fields specifically for `no-rtc` expectations.
+  - Keep fixture bytes immutable unless test expectations are intentionally updated.

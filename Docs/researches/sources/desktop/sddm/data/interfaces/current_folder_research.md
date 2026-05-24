@@ -1,0 +1,64 @@
+# Folder Research: sources/desktop/sddm/data/interfaces
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 7
+- Recursive files: 7
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.DisplayManager.Seat.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.DisplayManager.Session.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.DisplayManager.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.login1.Manager.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.login1.Seat.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.login1.Session.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/sddm/data/interfaces/org.freedesktop.login1.User.xml`
+
+- Status: `OK`
+- Source group: `group-017518-e3a6d8f6fa03`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

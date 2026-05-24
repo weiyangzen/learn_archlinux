@@ -1,0 +1,21 @@
+## `sources/desktop/mutter/src/tests/xcursors/default/cursors/progress` (chunk `chunk-5a8e41827cbb-00014-of-00016`)
+
+- **Purpose (inferred from path + data):** Binary cursor asset for the `progress` cursor in Mutter’s test Xcursor theme (`tests/xcursors/default`). This chunk appears to be raw image/frame payload rather than source code.
+- **Important symbols/config visible in chunk:**
+  - Repeated binary header-like blocks and table-like numeric sequences.
+  - Frequent repeated values consistent with cursor image metadata and frame/image blocks (for example recurring `0x60`/96-sized fields).
+  - Very large zero-filled regions, typical for transparent pixel areas or alignment/padding in cursor image data.
+- **Dependencies:**
+  - Consumed by cursor-loading code in Mutter test runs.
+  - Format is consistent with Xcursor-style binary assets; interpretation depends on Xcursor readers/tooling (not directly human-editable).
+- **Integration role:**
+  - Supplies deterministic cursor theme data for tests that validate cursor loading/rendering behavior.
+  - Acts as fixture data, not executable logic.
+- **Risks:**
+  - Binary corruption is easy and hard to review in diffs.
+  - Small byte-level edits can break parsing, hotspot/frame timing, or rendering.
+  - Large duplicated/padded data increases repository size and review noise.
+- **Study notes:**
+  - Treat this file as generated asset; avoid manual editing.
+  - If deeper analysis is needed, inspect with binary/Xcursor tools (`file`, `hexdump`, `xcursorgen`/Xcursor inspectors) and compare against known-good cursor headers/frame tables.
+  - For source-control review, prefer checksum/size checks and regeneration provenance over line-by-line diffing.

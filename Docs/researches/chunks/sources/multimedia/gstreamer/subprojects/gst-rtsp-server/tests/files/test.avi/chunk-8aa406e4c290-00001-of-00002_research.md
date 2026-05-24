@@ -1,0 +1,22 @@
+## `sources/multimedia/gstreamer/subprojects/gst-rtsp-server/tests/files/test.avi` (chunk `0-262144`)
+- **Purpose (observed):** Binary AVI test fixture for `gst-rtsp-server` tests. It contains multiplexed video + audio and is structured to be easy for demux/streaming pipelines to consume.
+- **Important symbols/configuration (from RIFF/AVI headers visible in chunk):**
+  - Container markers: `RIFF`, `AVI `, `LIST`, `hdrl`, `movi`.
+  - Stream headers: `strh`/`strf` for video and audio.
+  - Video stream: `vids`, codec tag `I420` (raw planar YUV 4:2:0), chunk id `00db` (uncompressed video frame chunks).
+  - Audio stream: `auds`, likely PCM (`wFormatTag=1`), chunk id `01wb` (audio data chunks).
+  - Visible format hints: video dimensions appear as `40x20`, bit depth `12` (I420), audio appears `1 ch`, `8000 Hz`, `8-bit`.
+  - Repeated `0x7d` suggests ~`125` video frames; with visible `rate=25` / `scale=1` pattern, likely ~5s clip.
+- **Dependencies:**
+  - Parsed by AVI demux/decoder elements in GStreamer test pipelines.
+  - Used indirectly by RTSP server tests that need deterministic media input.
+- **Integration role:**
+  - Fixture-level input in test suite under `tests/files/`; enables reproducible AV behavior without network/external assets.
+  - Interleaved `00db`/`01wb` chunks make it suitable for testing synchronization and multiplex handling paths.
+- **Risks / caveats:**
+  - This is a **partial chunk view**; end-of-file structures (for example `idx1`) are not confirmed here.
+  - Small, low-fidelity media (tiny frame size, 8 kHz mono audio) may not exercise higher-resolution/timing edge cases.
+  - Binary fixtures are fragile to accidental regeneration/format drift; any change can silently alter expected test behavior.
+- **Study notes:**
+  - For deeper validation, inspect full file with `ffprobe` or AVI parser and compare against test expectations (duration, frame count, sample count, interleave cadence).
+  - If debugging RTSP regressions, verify whether tests rely on exact timestamps/chunk ordering rather than just decodability.

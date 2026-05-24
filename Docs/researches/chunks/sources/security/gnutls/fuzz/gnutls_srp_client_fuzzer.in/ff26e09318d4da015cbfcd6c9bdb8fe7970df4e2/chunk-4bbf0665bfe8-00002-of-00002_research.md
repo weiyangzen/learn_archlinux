@@ -1,0 +1,19 @@
+### CHUNK `chunk-4bbf0665bfe8-00002-of-00002` (from `gnutls_srp_client_fuzzer.in`)
+- **Purpose (inferred):** This chunk is opaque fuzz input data, not source code. Byte patterns strongly suggest serialized TLS records used to drive the GnuTLS SRP client fuzzer through handshake parsing/state logic.
+- **Important symbols / structure visible:**
+  - Repeated TLS-like record headers: `16 03 03 ...` (Handshake record, TLS 1.2 version marker).
+  - Multiple repeated handshake-sized blocks, including patterns like `... 02 00 00 59 03 03 ...` consistent with a `ServerHello`-like handshake fragment.
+  - Very high-entropy payload with heavy duplication of large byte sequences, suggesting either:
+    - a minimized crash/regression reproducer with repeated frames, or
+    - a corpus entry designed to stress reprocessing/state transitions.
+- **Configuration clues:** No human-readable configuration keys or harness flags appear in this chunk. It appears to be pure binary test stimulus.
+- **Dependencies:** Interpretable only in context of the fuzz harness and TLS parser stack (GnuTLS record + handshake decoding). Standalone semantics are limited.
+- **Integration role:** Likely a corpus/reproducer artifact under fuzz inputs for `gnutls_srp_client_fuzzer`; intended to be fed as raw bytes into the SRP client parsing path.
+- **Risks / caveats:**
+  - Chunk-only view prevents confirming full message boundaries and whether file framing includes metadata outside this range.
+  - Repetition-heavy inputs can bias coverage toward replay/duplicate-path handling and away from broader protocol diversity.
+  - Treating this as text (encoding conversions, newline normalization) would corrupt the test case.
+- **Study notes:**
+  - Reconstruct full file and parse as TLS records (`content_type`, `version`, `length`) to map exact handshake sequence.
+  - Compare with first chunk to identify where record boundaries begin; this chunk starts mid-stream and may include partial records.
+  - If triaging behavior, run with TLS message tracing in the fuzzer harness to correlate repeated byte blocks with parser state transitions.

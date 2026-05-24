@@ -1,0 +1,28 @@
+## CHUNK Notes: `sources/virtualization-containers/moby/vendor/golang.org/x/text/unicode/norm/tables17.0.0.go` (partial)
+
+- **Purpose (in this chunk)**: Data-only portion of Go’s Unicode normalization tables (Unicode 17.0.0), focused on **NFKC lookup structures** and **recomposition mappings** used by `golang.org/x/text/unicode/norm`.
+- **What appears here**:
+  - Large block-indexed uint16 table segments (continuation of normalization mapping data).
+  - `nfkcIndex` (`[1472]uint16`): block-to-table indirection for NFKC.
+  - `nfkcSparseOffset` (`[]uint16`): offsets into sparse value ranges.
+  - `nfkcSparseValues` (`[980]valueRange`): compressed ranges (`value`, `lo`, `hi`) for sparse mappings.
+  - `recompMap`, `recompMapOnce`, `recompMapPacked`: packed canonical recomposition map with comments showing key/value rune mappings.
+- **Important symbols/configuration**:
+  - Version pin is in filename: `tables17.0.0.go` (Unicode data version coupling).
+  - Compression strategy is table-driven + sparse ranges + packed recomposition bytes.
+  - Lazy init pattern uses `sync.Once` for recomposition map materialization.
+- **Dependencies**:
+  - Standard lib: `sync` (for `sync.Once`).
+  - Package-local types/functions not shown in this chunk: `valueRange`, recomposition map unpack/init logic, and normalization engine consuming these tables.
+- **Integration role**:
+  - Core lookup backend for NFKC/NFC behavior in the vendored `norm` package.
+  - Enables fast runtime normalization without shipping raw Unicode text data structures.
+  - Affects any Moby component that normalizes Unicode through this vendored library path.
+- **Risks**:
+  - High fragility: manual edits are error-prone and can silently break normalization correctness.
+  - Security/correctness impact: wrong mappings can affect string equivalence, identifier handling, and text canonicalization.
+  - Version drift risk: mixing table files from different Unicode versions or generator code can create subtle incompatibilities.
+- **Study notes**:
+  - Treat as **generated artifact**, not hand-maintained source.
+  - To understand behavior, study lookup pipeline in package code: block index -> sparse offsets/ranges -> mapping/recomposition.
+  - `recompMapPacked` comments are useful for spot-checking specific composed outputs (e.g., Latin, Greek, Cyrillic, Indic, Kana combinations).

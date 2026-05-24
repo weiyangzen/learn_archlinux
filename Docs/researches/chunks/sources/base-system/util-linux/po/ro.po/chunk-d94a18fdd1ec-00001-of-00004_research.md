@@ -1,0 +1,22 @@
+## `sources/base-system/util-linux/po/ro.po` (Chunk `d94a18fdd1ec-00001-of-00004`)
+
+- **Purpose:** Romanian gettext catalog for `util-linux`, mapping English `msgid` CLI/TUI strings to Romanian `msgstr` across many tools (`fdisk`, `cfdisk`, `sfdisk`, `partx`, `fsck*`, `mkfs*`, `mkswap`, `libfdisk`, `libmount`, shared `include/*` messages).
+- **Important symbols/configuration:**
+  - PO header metadata: `Project-Id-Version: util-linux 2.42-rc2`, `POT-Creation-Date`, `PO-Revision-Date`, translator/team fields.
+  - `Plural-Forms: nplurals=3; ...` is critical for Romanian plural handling.
+  - Frequent `#, c-format` entries require exact placeholder preservation (`%s`, `%ju`, `%<PRIu64>`, etc.).
+  - Source references (`#: path:line`) show where each string is consumed in code.
+  - Translator comments note UI constraints (e.g., fixed spacing/alignment in `cfdisk` labels).
+- **Dependencies:** GNU gettext toolchain (`po`/`mo` workflow), util-linux source message extraction from C files, runtime locale loading, and formatting behavior in terminal UIs.
+- **Integration role:** Provides localized user-facing output for low-level system utilities; impacts help text, prompts, warnings, errors, and partitioning dialogs where precision is operationally important.
+- **Risks observed in this chunk:**
+  - Formatting breakage risk if placeholders/order differ from `msgid`.
+  - TUI layout risk where translated strings are longer or spacing-sensitive.
+  - Semantic risk in safety-critical prompts (`write partition table`, `wipe`, `discard`) if wording is ambiguous.
+  - Consistency risk around technical terms (`bootable`, `swap`, `sector`, `label`) across many commands.
+  - Chunk ends mid-entry, so validation must continue in later chunks for completeness.
+- **Study notes:**
+  - Prioritize QA on `c-format` integrity and plural branches.
+  - Review high-impact confirmation strings (`yes/no`, destructive actions) for clarity and exactness.
+  - Check translator-maintained alignment comments before editing seemingly “extra” spaces.
+  - Cross-check terminology consistency between `disk-utils/*`, `libfdisk/*`, and `libmount/*` domains.

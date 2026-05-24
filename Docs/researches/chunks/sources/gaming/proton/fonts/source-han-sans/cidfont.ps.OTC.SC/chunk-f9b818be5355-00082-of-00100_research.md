@@ -1,0 +1,14 @@
+## `sources/gaming/proton/fonts/source-han-sans/cidfont.ps.OTC.SC` (chunk `chunk-f9b818be5355-00082-of-00100`, bytes `21233664-21495808`)
+- **Purpose:** This chunk is an opaque binary segment of a large font source asset; from the path/name, it is part of the Source Han Sans Simplified Chinese CID font data used in Proton’s font bundle.
+- **Important symbols/configuration:** No readable PostScript symbols, operators, or config keys are visible in this slice. It appears as high-entropy encoded/compressed data.
+- **Dependencies:** Depends on external font consumers/tooling (font rasterizers and packaging/runtime font discovery), not on direct application-level code calls.
+- **Integration role:** Acts as static CJK glyph payload for runtime text rendering/fallback in the Proton stack; this file is an asset input, not executable business logic.
+- **Risks:**  
+  - Binary corruption is easy (text-mode edits, newline normalization, bad merge conflict resolution).  
+  - Diffs are not human-reviewable at semantic level.  
+  - Large-file handling can hurt repo performance and CI artifact churn.  
+  - Manual byte-level edits are effectively unsafe without format-aware tooling.
+- **Study notes:**  
+  - Treat this file as **opaque upstream data**; prefer full-file replacement from trusted upstream releases.  
+  - Validate integrity via checksum and font-load tests on the complete file (not chunk-level inspection).  
+  - If deeper analysis is needed, inspect full-file headers/metadata with format tools (`file`, `strings`, `otf/ttx`-class tooling) rather than raw chunk bytes.

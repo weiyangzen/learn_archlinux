@@ -1,0 +1,13 @@
+### `sources/gaming/wine/nls/sortdefault.nls` (chunk `1048576-1310720`)
+- **Purpose (inferred from path/chunk shape):** This is a binary NLS sort table artifact, likely part of Wine’s default collation data used when locale-specific sort data is needed.
+- **What this chunk contains:** Dense, non-text binary table data with repeated short records, large runs of structured numeric entries, and padded zero regions. Near the tail, there are many little-endian integer-like sequences (`00 00 00`, monotonic ranges) consistent with index/lookup tables.
+- **Important symbols/config visible here:** No human-readable symbols, flags, or config keys are present in this slice; this appears to be pure serialized table content rather than source code.
+- **Dependencies / consumers (high-level):** Expected to be consumed by Wine’s NLS/locale runtime code (sorting/collation APIs). This file is data-driven input, not executable logic.
+- **Integration role:** Acts as a foundational default/fallback sort dataset; runtime locale operations likely reference offsets/tables inside it for comparisons and sort-key behavior.
+- **Risks:**  
+  - Binary-only content is hard to review and diff semantically.  
+  - Any byte-level corruption can silently alter collation behavior.  
+  - Regeneration/toolchain mismatch risk if edited manually.
+- **Study notes:**  
+  - Treat as generated/reference data, not hand-editable source.  
+  - For deeper analysis, use binary structure tooling (`xxd`, `hexdump`, parser scripts) and compare against known NLS table formats to map record boundaries and index blocks.

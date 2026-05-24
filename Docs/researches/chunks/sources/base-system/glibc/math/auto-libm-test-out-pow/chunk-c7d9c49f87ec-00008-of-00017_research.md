@@ -1,0 +1,27 @@
+## CHUNK: `sources/base-system/glibc/math/auto-libm-test-out-pow` (chunk-c7d9c49f87ec-00008-of-00017)
+
+- **Purpose**: This is expected-output data for glibc `pow` libm tests, not implementation code. The chunk focuses on extreme-range behavior (overflow/underflow, signed zero, infinities) across floating formats and rounding modes.
+- **Observed structure/symbols**:
+  - Repeated record form: `= pow <rounding> <format> <x> <y> : <result> : <flags>`
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`
+  - Formats/ABIs: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`
+  - Status tags: `inexact-ok`, `overflow`, `underflow`, `errno-erange`, `errno-erange-ok`
+  - Known expected failures: `xfail:ibm128-libgcc`
+  - Scenario separators like `pow -min -max`, `pow -min 0xffffff`, etc., indicating grouped boundary cases.
+- **Key behaviors encoded in this chunk**:
+  - Overflow cases where result toggles between max-finite and `plus_infty`/`minus_infty` based on rounding mode and sign.
+  - Underflow cases where result becomes signed zero or minimal subnormal depending on rounding direction.
+  - Negative-base exponent sensitivity (sign of result flips in specific near-integer exponent boundaries).
+- **Dependencies/integration role**:
+  - Depends on glibc math test harness parsing this textual oracle.
+  - Encodes architecture/compiler-specific expectations; `ibm128` behavior is partly delegated to libgcc and explicitly marked with `xfail`.
+  - Used as a regression baseline to validate `pow` correctness and IEEE-754/`errno` behavior across targets.
+- **Risks**:
+  - Very high brittleness: small numeric or formatting changes can trigger widespread diffs.
+  - `xfail` entries can mask real regressions if libgcc/glibc behavior changes.
+  - Cross-arch rounding semantics are easy to misinterpret when triaging failures.
+  - Chunk is partial and ends mid-record, so conclusions must not assume section completeness.
+- **Study notes**:
+  - Treat this file as a generated oracle; investigate generator/test inputs before manual edits.
+  - When debugging failures, first compare by `(format, rounding mode, exception flags)` rather than raw mantissa text.
+  - Prioritize mismatches in non-`xfail` lines; evaluate `errno-erange` vs `errno-erange-ok` carefully since rounding-path differences are expected.

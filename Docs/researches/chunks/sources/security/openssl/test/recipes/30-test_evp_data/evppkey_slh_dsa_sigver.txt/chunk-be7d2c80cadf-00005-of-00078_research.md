@@ -1,0 +1,24 @@
+### [sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt](/home/sansha/Github/learn_archlinux/sources/security/openssl/test/recipes/30-test_evp_data/evppkey_slh_dsa_sigver.txt) (chunk `be7d2c80cadf-00005-of-00078`)
+
+- **Purpose:** This slice is test-vector data for EVP-PKEY signature verification of `SLH-DSA-SHA2-192f`, mixing known-good and tampered-signature cases.
+- **Important symbols/config:**
+  - `FIPSversion = >=3.5.0` gates these vectors to newer/FIPS-capable builds.
+  - `Verify-Message-Public = SLH-DSA-SHA2-192f:<key-alias>` defines verify operation and key alias binding.
+  - `PublicKeyRaw = <alias>:SLH-DSA-SHA2-192f:<hex>` defines raw public keys (`..._35`, `..._36`, `..._37` in this slice).
+  - `Input`, `Output` carry large hex payloads; in this verify recipe they represent message/signature test material.
+  - `Ctrl = hextest-entropy`, `Ctrl = message-encoding:1`, `Ctrl = hexcontext-string` add deterministic/context controls for test parsing/execution.
+  - `Result = VERIFY_ERROR` appears on negative paths.
+- **Observed cases in this chunk:**
+  - One explicit `VERIFY_ERROR` block before key `_35`.
+  - A commented “valid signature and message” block for key `_35` (result line not visible in this chunk segment).
+  - Multiple `# modified signature - SIGFORS` negative cases (`_36`, `_37`) with explicit `VERIFY_ERROR` (at least one shown).
+- **Dependencies:** OpenSSL EVP test harness/parser (`30-test_evp_data` recipe), SLH-DSA provider implementation, and FIPS version gating logic.
+- **Integration role:** Feeds regression coverage for SLH-DSA verification behavior, especially rejection of structurally valid but cryptographically modified signatures (FORS component tampering).
+- **Risks:**
+  - Extremely large hex blobs are fragile; one nibble/whitespace change can silently alter test meaning.
+  - Chunk starts/ends mid-stream, so block completeness must be validated in full-file context.
+  - Alias/result mismatches are easy to introduce and hard to spot manually.
+- **Study notes:**
+  - Re-check full-file pairing of each `Verify-Message-Public` with expected `Result`.
+  - Confirm parser semantics for `Input`/`Output` in this recipe variant and byte-length expectations for `192f`.
+  - Prioritize automated lint/format checks for vector integrity rather than manual editing.

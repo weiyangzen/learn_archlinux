@@ -1,0 +1,27 @@
+## `sources/desktop/gnome-control-center/po/en_GB.po` (chunk `00002/00002`)
+
+- **Purpose**: UK-English localisation catalog for GNOME Settings (`gnome-control-center`), mapping UI/source strings (`msgid`) to en_GB variants (`msgstr`) across multiple panels.
+- **Chunk scope**: Covers strings for Users errors, Universal Access, Wacom, Wellbeing, WWAN/mobile networking, shell/app metadata, shortcuts dialog, and GVC audio labels.
+- **Important i18n symbols/configuration**:
+  - `msgctxt` used to disambiguate identical text in different UI contexts (for example cursor size labels, shortcuts dialog, network mode).
+  - `msgid_plural`/`msgstr[0..]` used for count-dependent grammar (`%u tries`, `%d pixels`, `%u Inputs/Outputs`).
+  - `#, c-format` marks format-string entries requiring placeholder fidelity (`%s`, `%u`, `%d`, `%1$u`).
+  - Underscore mnemonics (`_Help`, `Co_lour`, etc.) define keyboard accelerators.
+  - Translator comments enforce rules for search keywords with semicolon-separated terms and required trailing `;`.
+- **Dependencies and coupling**:
+  - Bound to gettext/libintl tooling and PO compilation (`msgfmt`).
+  - Strongly coupled to referenced source files (`.c`, `.blp`, `.desktop.in`, `.gschema.xml`) listed in `#:` lines.
+  - Depends on runtime locale selection and GNOME panel/shell code using these keys.
+- **Integration role**:
+  - Provides locale-specific UI text for accessibility, tablet input, wellbeing analytics, modem/SIM workflows, and shell chrome/CLI options.
+  - Includes accessibility-facing narrative strings (screen-time chart descriptions), so translation quality affects assistive technology output, not just visuals.
+- **Risks in this chunk**:
+  - Placeholder or positional mismatch can cause runtime format warnings or broken text.
+  - Mnemonic collisions/invalid accelerator placement may degrade keyboard navigation.
+  - Terminology consistency risk across similar strings (`Unknown error` vs `Unknown Error`, `Cancelled` vs `Canceled` variants).
+  - Search-term strings are fragile: changing separator rules can break discoverability.
+  - Numeric/network-mode matrices (WWAN combinations) are high-volume and easy to desync from source additions.
+- **Study notes**:
+  - Treat this as a **data-contract file**: verify with `msgfmt --check` and placeholder parity checks before edits.
+  - Review `msgctxt` entries first when reconciling duplicates.
+  - For this chunk, prioritize QA on Universal Access and WWAN flows because they combine many plural, formatted, and state-sensitive strings.

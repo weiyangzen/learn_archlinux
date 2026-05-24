@@ -1,0 +1,26 @@
+**Chunk Notes: [sources/base-system/systemd/src/nspawn/nspawn.c](/home/sansha/Github/learn_archlinux/sources/base-system/systemd/src/nspawn/nspawn.c) (bytes 262144-296891)**
+
+- **Purpose in this chunk:** Implements late-stage lifecycle around `systemd-nspawn` startup/teardown, centered on `run()` (main execution path), `do_cleanup()`, and runtime artifact cleanup.
+- **Main symbols and behavior:**
+- `cleanup_propagation_and_export_directories(runtime_dir)`: removes `/run/systemd/nspawn/propagate/<machine>` and unmounts/removes `runtime_dir/unix-export` (skipped for managed userns).
+- `do_cleanup()`: validates flags (`--cleanup` incompatible with `--ephemeral`), resolves machine/runtime names, then calls cleanup helper.
+- `run(argc, argv)`: high-level orchestrator; parses args, validates host/runtime constraints, prepares namespaces/networking/image/directory/mstack source, creates runtime and temp root dirs, sets up journaling/port exposure, runs container loop, then performs shutdown and resource cleanup.
+- `DEFINE_MAIN_FUNCTION_WITH_POSITIVE_FAILURE(run)`: wires `run()` as program entry.
+- **Important configuration/state touched:**
+- Extensive `arg_*` globals gate behavior: source mode (`arg_directory`/`arg_image`/`arg_mstack`), userns mode, ephemeral/template/readonly, start mode, networking/console, verity/image policy, journal forwarding, runtime scope.
+- Explicit policy guardrails: rejects legacy cgroup v1 hosts; blocks some image usage outside expected netns; root-directory boot restriction unless volatile/ephemeral modes; OS-tree validation before boot.
+- Managed userns path allocates 64K UID namespace via `nsresourced` and uses `mountfsd` for mounts.
+- **Dependencies and external integration:**
+- systemd internals: varlink services (`nsresourced`, `mountfsd`), logging, pidref/fdset helpers, custom mount machinery.
+- Kernel/runtime features: namespaces, loop devices, btrfs snapshots, verity, nftables netlink, AF_UNIX sockets, cgroups, signals/subreaper behavior.
+- Optional dynamic libs loaded at runtime: `libmount`, `libseccomp`, `libselinux`.
+- **Integration role:** This is the core control-plane segment that bridges CLI/config inputs to concrete container preparation, launch (`run_container` loop), and deterministic teardown, including network/journal sidecar setup.
+- **Risks and edge cases visible here:**
+- Heavy branching by mode and privilege context increases regression risk for uncommon combinations (managed userns + image/mstack + forwarding).
+- Cleanup is partly best-effort (`rm_rf`, `umount2`, bridge/veth removal warnings), so stale artifacts are possible after abnormal exits.
+- Security posture depends on argument defaults and host services availability; behavior changes if helper daemons (`mountfsd`/`nsresourced`) are unavailable.
+- Ephemeral image copy/remove path has interruption/error branches; failed unlink can leave temporary images behind.
+- **Study notes for follow-up:**
+- Trace earlier definitions for `verify_arguments()`, `determine_dissect_image_flags()`, `run_container()`, and `cant_be_in_netns()` to map full preconditions.
+- Cross-check how `arg_settings_mask` and `.nspawn` file loading influence defaults, especially networking/capabilities/address families.
+- Review corresponding unit/integration tests for matrix coverage across `--directory`, `--image`, and `--mstack` in both managed and unmanaged userns modes.

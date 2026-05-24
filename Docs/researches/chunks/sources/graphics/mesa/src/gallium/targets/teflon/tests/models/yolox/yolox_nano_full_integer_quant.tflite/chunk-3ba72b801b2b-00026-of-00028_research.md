@@ -1,0 +1,23 @@
+### CHUNK: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/yolox/yolox_nano_full_integer_quant.tflite` (`chunk-3ba72b801b2b-00026-of-00028`)
+
+- **Purpose (inferred from path/name):** Binary test asset for a fully-integer-quantized YOLOX Nano TensorFlow Lite model used by Gallium `teflon` test coverage.
+- **What this chunk contains (observed):**  
+  - Pure binary data, no human-readable identifiers/strings in this slice.  
+  - Highly repetitive low-byte patterns (`0x1c`, `0x1d`, … with repeated small index ranges `0x00..0x19`), consistent with structured numeric tables rather than source code.
+- **Important symbols/configuration:**  
+  - No explicit symbols or config keys are visible in this chunk.  
+  - Any model metadata/op list/quant scales (if present) is outside this slice or encoded non-textually.
+- **Dependencies:**  
+  - Consumed by software that can parse `.tflite` FlatBuffer models (likely TFLite runtime/integration in the teflon test path).  
+  - Relies on quantized op support in the target execution backend.
+- **Integration role:**  
+  - Acts as deterministic input artifact for model inference tests (correctness/perf/compatibility) in Mesa Gallium teflon test suite.
+- **Risks / caveats:**  
+  - Opaque binary chunk: hard to review semantically without FlatBuffer tooling.  
+  - Large model assets can increase repo size and CI transfer/storage cost.  
+  - Provenance/licensing and model-version drift are hard to audit from raw bytes alone.  
+  - Corruption/truncation in any chunk can silently break runtime parsing.
+- **Study notes / next steps:**  
+  - Use `flatc --raw-binary --json` (or TFLite model analyzer) on full file to extract tensor/operator metadata.  
+  - Verify checksum/version pinning for this model in tests.  
+  - Document source URL, conversion pipeline, and quantization parameters in adjacent test docs for traceability.

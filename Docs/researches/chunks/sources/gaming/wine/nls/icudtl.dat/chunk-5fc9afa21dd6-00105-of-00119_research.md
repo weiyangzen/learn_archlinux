@@ -1,0 +1,17 @@
+### `sources/gaming/wine/nls/icudtl.dat` (chunk `27262976-27525120`)
+- **Purpose (from chunk evidence):** Binary ICU data bundle segment (resource tables, locale data, unit metadata, formatting patterns), not source code. The `ResB` markers and dense UTF-16-like string blocks indicate packaged ICU/CLDR resources.
+- **Important symbols/config visible in this chunk:**
+  - Resource/container markers: `ResB`, `Nrm2`.
+  - Locale/script IDs: e.g. `uz_Latn_UZ`, `uz_Arab_AF`, `zh_Hans_CN`, `zh_Hant_TW`, `vai_Vaii_LR`.
+  - Unit/measurement keys and formulas: `convertUnits`, `unitConstants`, `unitPreferenceData`, constants like `PI`, `ft_to_m`, `gal_to_m3`, `meters_per_AU`, `speed_of_light_meters_per_second`.
+  - Many localized strings for dates/times, symbols, and unit names (multiple languages/scripts).
+- **Dependencies:** Consumed by ICU runtime code (formatter/collation/locale/unit subsystems). It is data-coupled to the ICU version expected by the loader.
+- **Integration role in repo:** Runtime NLS backbone for Wine’s bundled internationalization path (`nls/`), likely used by components relying on ICU behavior without rebuilding CLDR data at runtime.
+- **Risks:**
+  - **Version mismatch risk:** Replacing this file independently of ICU binaries can break parsing/loading.
+  - **Opaque-binary risk:** Hard to diff/review; corruption may surface only at runtime for specific locales/features.
+  - **Size/supply-chain risk:** Large prebuilt artifact in repo; provenance and reproducibility should be tracked.
+- **Study notes / next steps:**
+  - Treat as generated artifact; avoid manual edits.
+  - For analysis, use `strings`/`icuinfo`/`icupkg -l` (or equivalent) to map contained bundles and verify compatibility with linked ICU version.
+  - If updating, record exact ICU/CLDR source version and regeneration process.

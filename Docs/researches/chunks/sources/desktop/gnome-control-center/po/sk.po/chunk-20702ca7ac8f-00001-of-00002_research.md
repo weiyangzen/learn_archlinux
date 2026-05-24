@@ -1,0 +1,26 @@
+## `sources/desktop/gnome-control-center/po/sk.po` (chunk `00001-of-00002`)
+
+- **Purpose**: Slovak (`sk`) gettext catalog for GNOME Control Center, mapping English UI/source strings (`msgid`) to Slovak translations (`msgstr`) across many panels (Apps, Display, Network, Privacy, Power, Printers, etc.).
+- **Important symbols/configuration**:
+  - PO header metadata: `Project-Id-Version`, bug URL, `POT-Creation-Date`, `PO-Revision-Date`, translator/team fields.
+  - `Plural-Forms`: `nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;` (critical for Slovak plural indexing).
+  - Contextual disambiguation via `msgctxt` (for overloaded terms like “None”, “Search”, status words).
+  - Plural entries via `msgid_plural` + `msgstr[0..2]`.
+  - Source mapping via `#:` to `.blp`, `.ui`, `.c`, `.desktop.in` paths; translator notes/comments included.
+- **Dependencies**:
+  - GNU gettext PO→MO pipeline and runtime gettext domain lookup.
+  - String extraction from GNOME Control Center UI/code files (`.blp/.ui/.c/.desktop.in`).
+  - Locale/rendering behavior for mnemonics (`_`), format specifiers (`%s`, `%d`, `%u`, `%1$s`), and markup (`<b>`, `<a href>`).
+- **Integration role**:
+  - Supplies localized text for nearly every settings panel; tightly coupled to UI labels, dialogs, error messages, and desktop search keywords.
+  - Acts as a compatibility layer between evolving upstream strings and Slovak runtime UX.
+- **Risks in this chunk**:
+  - Placeholder/markup mismatch risk (`c-format`, reordered placeholders, HTML-like tags) can cause runtime formatting issues.
+  - Mnemonic collisions/invalid accelerator placement (`_`) can degrade keyboard accessibility.
+  - Terminology consistency risk across repeated technical terms (security modes, network states, device statuses).
+  - Plural-form misuse would produce grammatically wrong output.
+  - This chunk ends mid-entry (truncated), so full-file validation requires chunk 2.
+- **Study notes**:
+  - Very broad coverage indicates high localization surface and regression sensitivity.
+  - Includes modern feature areas (global shortcuts, WireGuard, firmware/device security, hotspot UX), useful for tracing feature maturity and panel evolution.
+  - Good translator-comment density; these comments are key when reviewing ambiguous terms or capitalization exceptions.

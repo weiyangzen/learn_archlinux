@@ -1,0 +1,24 @@
+### CHUNK Research Notes — [cmn_TW.UTF-8.in](/home/sansha/Github/learn_archlinux/sources/base-system/glibc/localedata/cmn_TW.UTF-8.in)
+
+- **Purpose (observed in this chunk):** This segment is a dense Han-character collation table for the `cmn_TW.UTF-8` locale source, mapping characters to explicit Unicode code points and numeric sort-key annotations.
+- **Important symbols/configuration:**
+  - Repeating record shape: `字 ; <UXXXX...> # <numeric-sequence>`.
+  - Includes BMP and supplementary-plane code points (`<U9xxx>`, `<U0002xxxx>`, etc.), so this locale covers many rare/CJK extension characters.
+  - The trailing numeric strings in comments appear to encode ordering metadata (likely stroke/shape-based sort weights).
+  - A leading bare numeric line (`511133...`) indicates this chunk starts mid-block, not at a logical section boundary.
+- **Dependencies:**
+  - Depends on glibc locale source grammar and `localedef` processing.
+  - Depends on Unicode code-point stability and consistent interpretation of the custom ordering keys embedded in comments/entries.
+  - Depends on other sections of the same file (not in this chunk) that define locale categories and collation context.
+- **Integration role:**
+  - Feeds generated locale data for `cmn_TW.UTF-8`.
+  - Affects collation behavior in libc APIs (`strcoll`, `wcscoll`, sort/transforms under this locale) and therefore user-facing sort order in locale-aware tools.
+- **Risks in this area:**
+  - High maintenance risk: extremely large manual table, easy to introduce duplicate/misordered/mistyped entries.
+  - Encoding/copy risks for non-BMP characters and rare ideographs.
+  - Subtle regressions are likely if one weight/key changes; effects may only appear for specific character subsets.
+  - Comment numeric keys look semantically important but are not self-documenting in this chunk, increasing audit difficulty.
+- **Study notes (next-pass focus):**
+  - Locate the enclosing `LC_COLLATE`/ordering directives in earlier chunks to confirm exact semantics of the numeric keys.
+  - Check for duplicate Unicode entries and conflicting mappings near chunk boundaries.
+  - Correlate a sample of high-frequency characters with expected Taiwan Mandarin ordering to validate intent.

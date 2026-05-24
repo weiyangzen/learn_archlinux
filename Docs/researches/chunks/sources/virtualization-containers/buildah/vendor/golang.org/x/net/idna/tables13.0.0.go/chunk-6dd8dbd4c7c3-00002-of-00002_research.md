@@ -1,0 +1,24 @@
+## `sources/virtualization-containers/buildah/vendor/golang.org/x/net/idna/tables13.0.0.go` (CHUNK: tail of `idnaSparseValues`)
+- **Purpose:** This chunk is the final portion of the Unicode 13.0.0 IDNA trie data, specifically sparse trie blocks encoded as `{value, lo, hi}` ranges. It drives rune classification/mapping in UTS #46 / IDNA2008 processing.
+- **Important symbols/config:**
+  - `idnaSparseOffset []uint16`: block-to-offset index (this chunk includes the final offsets up to `0x848`).
+  - `idnaSparseValues [2123]valueRange`: compressed ranges; each entry applies `value` to continuation-byte interval `[lo..hi]`.
+  - Footer metadata: **Total table size 44953 bytes (43KiB), checksum `D51909DD`**.
+  - Frequent encoded values in this chunk:
+    - `0x0008` (`valid`)
+    - `0x0018` (`validNV8`)
+    - `0x0040` (`disallowed`)
+    - flagged/attribute-bearing valid forms like `0x3008`, `0x3308`, `0x3b08`
+    - mapped entries (low 2 bits non-zero), e.g. `0x06e1`, `0x2491`, `0x2611` etc., which point into mapping/XOR tables.
+- **Dependencies:**
+  - Decoding semantics come from `trieval.go` (`info` bit layout, categories, join types, attributes).
+  - Mapping material comes from `mappings`, `mappingIndex`, `xorData` in the same file.
+  - Runtime lookup path: `idnaTrie.lookupString`/`lookupValue` -> `idnaSparse.lookup`.
+- **Integration role:** This is data-only but security-critical: it determines whether each rune is valid, disallowed, ignored, deviation, or mapped, and therefore directly affects `validateAndMap`, `validateRegistration`, and label validation behavior.
+- **Risks:**
+  - Generated compressed tables are brittle: small range/index mistakes can silently reclassify many runes.
+  - Unicode-version skew (this file is `13.0.0`) can produce behavior differences vs other bundled tables (`12.0.0`, `15.0.0`).
+  - Manual edits are unsafe; checksum/footer and generator contract imply “regenerate, don’t hand-edit”.
+- **Study notes:**
+  - Treat this chunk as a trie leaf encoding, not human-readable code-point lists.
+  - To inspect a rune end-to-end: lookup trie value -> decode with `info.category()/joinType()/isMapped()` -> if mapped, resolve through `appendMapping`.

@@ -1,0 +1,21 @@
+### `sources/desktop/plasma-workspace/wallpapers/image/plugin/autotests/testdata/customaccentcolor/case2/contents/images/1024x768.jpg`
+
+- **Purpose**: Binary JPEG test fixture for the `customaccentcolor/case2` autotest dataset in Plasma wallpaper image plugin tests.
+- **Important symbols/configuration visible in bytes**:
+  - JPEG markers: `JFIF`, `Exif`, baseline DCT structure.
+  - EXIF uses little-endian TIFF (`II*`).
+  - Two EXIF ASCII-like entries are visible, including `DocumentName` and `KDE Community`.
+  - SOF segment in this dump appears to encode a very small frame (about `15x16`) with 3 components; this may indicate a tiny synthetic fixture or a partial/edited sample view.
+- **Dependencies**:
+  - Consumed through image decoding in KDE/Qt test runtime (JPEG + EXIF parsing paths).
+  - Indirectly tied to wallpaper accent-color extraction behavior under test.
+- **Integration role**:
+  - Acts as deterministic input data for the `case2` custom accent color scenario, alongside sibling testdata files in that folder.
+- **Risks**:
+  - Re-encoding/recompressing can change pixel values and EXIF fields, invalidating test expectations.
+  - Filename (`1024x768.jpg`) may not match encoded size seen in this dump, which can mislead maintainers.
+  - Decoder/color-management differences across environments can cause subtle accent-color drift if assertions are too strict.
+- **Study notes**:
+  - Treat this as opaque fixture data unless test expectations are being intentionally updated.
+  - Cross-check companion files in `case2` (expected outputs/config) before modifying.
+  - If needed, verify true dimensions/metadata with tooling (`identify`, `exiftool`) on the real file bytes.

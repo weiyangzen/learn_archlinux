@@ -1,0 +1,25 @@
+## CHUNK Research Notes — `sources/desktop/gtk/demos/gtk-demo/portland-rose.jpg` (bytes `0-262144`)
+- **Purpose**: Binary JPEG demo asset (photo) used as a reusable visual input across multiple GTK demo features.
+- **Observed metadata (from file header/tools)**:
+  - JPEG baseline, `1855x1855`, 8-bit, 3 components.
+  - EXIF present: datetime `2016:09:22 08:24:16`, orientation `upper-left`, make/model `samsung / SAMSUNG-SM-N910A`.
+- **Important symbols/configuration**:
+  - Same filename is packaged into three distinct GResource prefixes in [demo.gresource.xml](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/demo.gresource.xml:203), [demo.gresource.xml](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/demo.gresource.xml:378), [demo.gresource.xml](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/demo.gresource.xml:413):
+    - `/sliding_puzzle/portland-rose.jpg`
+    - `/transparent/portland-rose.jpg`
+    - `/image_filtering/portland-rose.jpg`
+- **Dependencies**:
+  - GLib/GIO resource system (`resource:///...`, `gdk_texture_new_from_resource`).
+  - GTK/GDK image consumers (`GtkPicture`, `GdkTexture`, paintable/filtering paths).
+- **Integration role**:
+  - Loaded by puzzle/background demos: [sliding_puzzle.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/sliding_puzzle.c:455), [path_text.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/path_text.c:547), [iconscroll.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/iconscroll.c:205).
+  - Used for transparency/overlay/image-scaling demos: [transparent.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/transparent.c:63), [image_scaling.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/image_scaling.c:100).
+  - Default texture input for filter demo: [filter_paintable.c](/home/sansha/Github/learn_archlinux/sources/desktop/gtk/demos/gtk-demo/filter_paintable.c:399).
+- **Risks**:
+  - Renaming/removing this asset breaks multiple demos due to hardcoded resource paths.
+  - Image size (`1855x1855`) may increase texture upload/memory cost on constrained systems.
+  - EXIF orientation exists; behavior depends on decoder handling (could cause visual mismatch if ignored).
+  - Licensing/provenance is not visible in this chunk; compliance must be verified elsewhere.
+- **Study notes**:
+  - This chunk is a **partial binary view** of one asset, not code; behavior is inferred from callsites/resource manifests only.
+  - For safe refactors, update all three gresource entries plus every `/.../portland-rose.jpg` consumer together.

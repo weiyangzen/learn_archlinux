@@ -1,0 +1,29 @@
+### CHUNK Notes: `sources/input/libxkbcommon/test/data/locale/en_US.UTF-8/Compose` (bytes 262144–524288)
+
+- **Purpose**: This chunk is a dense middle section of Compose-sequence definitions mapping key sequences (`<dead_*>`, `<Multi_key>`, keysyms) to Unicode output strings. It serves as authoritative test input for compose parsing and symbol resolution.
+- **Observed coverage**:  
+  - Large **polytonic Greek** matrix (breathing marks, acute/grave/tilde, iota subscript/prosgegrammeni, upper/lower case, precomposed codepoints).  
+  - **Math/logic negations and relations** using overlay patterns (often with `U0338`).  
+  - **Superscript/subscript** digits/operators and circled numbers/letters.  
+  - **Kana voicing/semi-voicing** (hiragana/katakana dakuten/handakuten mappings).  
+  - **Hebrew presentation-form ligature-style entries** and some musical symbols.  
+  - Locale/custom blocks (Khmer digraphs, Arabic Lam-Alef, Bépo/French-Dvorak additions).  
+  - Start of **Cyrillic NFD-style** compositions appears at chunk end.
+- **Important symbols/config patterns**:  
+  - Canonical Compose syntax: `<seq...> : "glyph" Uxxxx # comment`.  
+  - Heavy aliasing: multiple input sequences map to same output (e.g., dead-key path and `Multi_key` path).  
+  - Uses both named keysyms (`Greek_alpha`, `kana_KA`) and raw Unicode keysyms (`U1Fxx`, `Uxxxx`).  
+  - Includes combining-mark outputs (`U0300` etc.) and precomposed outputs; both are intentionally mixed.
+- **Dependencies**:  
+  - Relies on XKB keysym names and Unicode mapping tables recognized by libxkbcommon compose parser.  
+  - Depends on compose engine behavior for multi-step dead-key chains and sequence precedence/conflict handling.
+- **Integration role**:  
+  - As test data under `test/data/locale/en_US.UTF-8`, this chunk likely validates parser correctness, keysyms lookup, Unicode emission, and compatibility with broad real-world compose conventions (legacy + extended locale additions).
+- **Risks / fragility**:  
+  - High risk of regressions from tiny edits (ordering, duplicate/near-duplicate rules, whitespace/comments).  
+  - Mixed precomposed vs combining outputs can cause normalization-sensitive test differences.  
+  - Alias explosion increases chance of accidental shadowing/conflicts in compose trie resolution.
+- **Study notes**:  
+  - Treat this as **data-driven behavior spec**, not hand-optimized content.  
+  - For debugging, group failures by script block (Greek, Kana, math, etc.) and by rule form (`dead_*` chain vs `Multi_key`).  
+  - Since this is chunk `2/3`, confirm sequence precedence and any include/header semantics from surrounding chunks before drawing global conclusions.

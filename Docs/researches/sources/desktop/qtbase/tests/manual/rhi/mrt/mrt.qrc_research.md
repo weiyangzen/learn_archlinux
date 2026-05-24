@@ -1,0 +1,146 @@
+# Research: sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.qrc
+
+Source group: `group-017293-c96ff561234f`
+
+This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/CMakeLists.txt`
+- **Purpose**: Defines the `mrt` manual RHI test target in CMake and embeds shader assets into Qt resources.
+- **Important symbols/config**:
+  - `qt_internal_add_manual_test(mrt ...)` builds `mrt.cpp` with `Qt::Gui` and `Qt::GuiPrivate`.
+  - `set_source_files_properties(... QT_RESOURCE_ALIAS ...)` aliases shared texture shaders to stable resource names.
+  - `qt_internal_add_resource(mrt "mrt" PREFIX "/" FILES ...)` packages local + shared `.qsb` files.
+- **Dependencies**: Qt internal CMake APIs, prebuilt `.qsb` shader binaries from this folder and `../shared/`.
+- **Integration role**: CMake build-system path (parallel to `mrt.pro` qmake path) for manual test execution.
+- **Risks**: Resource alias/name drift will break runtime `:/...qsb` lookups in `mrt.cpp`.
+- **Study notes**: Compare this with `mrt.qrc` to verify resource parity across build systems.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/buildshaders.bat`
+- **Purpose**: Regenerates `mrt.vert.qsb` and `mrt.frag.qsb` from GLSL sources.
+- **Important symbols/config**:
+  - `qsb --glsl "100 es,120" --hlsl 50 --msl 12 -c ...`
+  - Targets multiple backends via Qt Shader Baker for portability.
+- **Dependencies**: `qsb` tool in PATH; source files `mrt.vert`, `mrt.frag`.
+- **Integration role**: Asset-generation step before build/run when shaders change.
+- **Risks**: Stale `.qsb` binaries if script is not rerun after shader edits.
+- **Study notes**: Confirm equivalent shader build workflow on non-Windows environments.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.cpp`
+- **Purpose**: Manual QRhi test that exercises **MRT (Multiple Render Targets)** by writing one triangle pass into 4 color attachments, then sampling each attachment onto separate screen quads.
+- **Important symbols/config**:
+  - `ATTCOUNT = 4` is central; requires at least 4 color attachments.
+  - Global state struct `d` owns all QRhi resources and release pool.
+  - Buffers:
+    - `vbuf`: quad + triangle vertex data.
+    - `ibuf`: quad indices.
+    - `ubuf`: per-quad MVP+flip packed as 68-byte block, aligned with `ubufAligned(68)`.
+    - `triUbuf`: MVP+opacity for MRT-writing triangle pass.
+  - Render targets/pipelines:
+    - `rt`/`rtRp`: offscreen texture render target with 4 attachments.
+    - `triPs`: renders colored triangle into MRT target (`mrt.vert/.frag`).
+    - `ps`: samples each attachment to screen (`texture.vert/.frag` from shared).
+  - Resource bindings:
+    - Per-attachment SRBs in `colData[i]` bind one uniform slice + sampled texture.
+  - Frame flow:
+    1. Offscreen pass to `d.rt`.
+    2. Main swapchain pass draws 4 textured quads, one per MRT attachment.
+- **Dependencies**:
+  - `../shared/examplefw.h` framework (`Window`, `m_r`, `m_sc`, `m_proj`, `m_rp`, `getShader`).
+  - QRhi classes (`QRhiBuffer`, `QRhiTextureRenderTarget`, `QRhiGraphicsPipeline`, etc.).
+  - Resource paths `:/mrt.vert.qsb`, `:/mrt.frag.qsb`, `:/texture.vert.qsb`, `:/texture.frag.qsb`.
+- **Integration role**: Behavioral/manual verification of MRT support and shader output routing across graphics backends.
+- **Risks**:
+  - If `MaxColorAttachments < 4`, test warns but still proceeds; behavior may degrade/fail later.
+  - Uniform layout hardcoded (`68` bytes + offsets `64`/`68`) is sensitive to std140/layout assumptions.
+  - Depends on correct precompiled shaders in resources.
+- **Study notes**:
+  - Good reference for QRhi MRT setup: `QRhiTextureRenderTargetDescription::setColorAttachments`.
+  - Shows per-draw SRB switching pattern for texture arrays emulated via separate SRBs.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.frag`
+- **Purpose**: Fragment shader for the MRT-writing pass; emits to 4 render targets simultaneously.
+- **Important symbols/config**:
+  - Inputs: `layout(location=0) in vec3 v_color`.
+  - Outputs: `c0..c3` at locations `0..3`.
+  - Uniform block `buf` (std140, binding 0): `mat4 mvp; float opacity;`.
+  - Output mapping:
+    - `c0`: red channel only
+    - `c1`: green only
+    - `c2`: blue only
+    - `c3`: full RGB
+- **Dependencies**: Paired with `mrt.vert`; uniform binding/layout must match C++ buffer updates.
+- **Integration role**: Core MRT behavior demonstration by assigning distinct content per attachment.
+- **Risks**: Binding/layout mismatch with host code causes incorrect colors/opacity.
+- **Study notes**: Simple, explicit pattern for validating render-target index routing.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.frag.qsb`
+- **Purpose**: Precompiled Qt shader package for `mrt.frag`.
+- **Important symbols/config**: Binary artifact; source-level details not inspectable here.
+- **Dependencies**: Generated by `qsb` from `mrt.frag`; loaded via `getShader(":/mrt.frag.qsb")`.
+- **Integration role**: Runtime-consumable shader for QRhi across backend APIs.
+- **Risks**: Can become stale versus `mrt.frag`; backend compatibility depends on generation flags/tool version.
+- **Study notes**: Treat as derived file; primary review target is `mrt.frag` + shader build script.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.pro`
+- **Purpose**: qmake project definition for the same manual test.
+- **Important symbols/config**:
+  - `TEMPLATE = app`
+  - `QT += gui-private`
+  - `SOURCES = mrt.cpp`
+  - `RESOURCES = mrt.qrc`
+- **Dependencies**: qmake toolchain and Qt private GUI module.
+- **Integration role**: Legacy/alternate build path alongside CMake.
+- **Risks**: Divergence from CMake target configuration over time.
+- **Study notes**: Keep shader/resource lists synchronized with `CMakeLists.txt`.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.qrc`
+- **Purpose**: Qt resource collection for shader binaries used by `mrt.cpp`.
+- **Important symbols/config**:
+  - Includes local `mrt.vert.qsb`, `mrt.frag.qsb`.
+  - Aliases shared shaders to:
+    - `texture.vert.qsb`
+    - `texture.frag.qsb`
+- **Dependencies**: Existing `.qsb` files in local and `../shared/` paths.
+- **Integration role**: Enables `:/...qsb` runtime shader loading in qmake builds.
+- **Risks**: Missing/renamed files or alias mismatches break `getShader` calls.
+- **Study notes**: Resource aliases mirror CMake `QT_RESOURCE_ALIAS` settings.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.vert`
+- **Purpose**: Vertex shader for the MRT-writing pass.
+- **Important symbols/config**:
+  - Inputs:
+    - `location 0`: `vec4 position`
+    - `location 1`: `vec3 color`
+  - Output:
+    - `location 0`: `v_color`
+  - Uniform block `buf` (binding 0): `mat4 mvp; float opacity;` (opacity unused in vertex stage but shared block layout).
+  - `gl_Position = ubuf.mvp * position`.
+- **Dependencies**: Vertex format in C++ (`Float2 + Float3`) must map correctly to declared attributes.
+- **Integration role**: Supplies transformed triangle geometry and color to MRT fragment stage.
+- **Risks**: Attribute type/stride mismatches can corrupt position/color.
+- **Study notes**: Uniform block matches fragment shader for shared SRB layout consistency.
+
+---
+
+### `sources/desktop/qtbase/tests/manual/rhi/mrt/mrt.vert.qsb`
+- **Purpose**: Precompiled Qt shader package for `mrt.vert`.
+- **Important symbols/config**: Binary artifact; not human-readable in this view.
+- **Dependencies**: Generated from `mrt.vert` via `qsb`; loaded through resource path.
+- **Integration role**: Backend-portable shader binary consumed by QRhi pipeline creation.
+- **Risks**: Staleness/version skew with source shader or `qsb` toolchain.
+- **Study notes**: Validate behavior from source shader and runtime output, not from this blob directly.
+

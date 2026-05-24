@@ -1,0 +1,22 @@
+### `sources/gaming/wine/nls/icudtl.dat` (chunk `28835840-29097984`)
+- **Purpose (inferred from chunk content):** Binary ICU data table segment for i18n/l10n. This slice is dominated by locale resource payloads, especially **time zone display names** and related localized strings.
+- **Important symbols/config hints observed:**
+  - Repeated `ResB` markers, consistent with ICU resource bundle blocks.
+  - Dense UTF-16LE-like string runs (null-separated characters), including many localized zone names (standard/daylight variants) and abbreviations.
+  - Locale tags and language-region patterns appear in embedded text (examples seen: `he_IL`, `id_ID`, plus multiple language-specific timezone labels).
+  - Repeated table-like offset/value patterns (`P...`, packed numeric sequences), suggesting indexed lookup structures rather than executable logic.
+- **Dependencies:**
+  - Consumed by ICU runtime components (version-coupled data expectations).
+  - Any Wine/Chromium-linked ICU consumer must match this data format/version; mismatches can break date/time/locale formatting.
+- **Integration role in repo:**
+  - Acts as a **data dependency** for internationalization behavior, not source code.
+  - Provides localized timezone names and possibly metazone/format resources used at runtime.
+- **Risks / maintenance concerns:**
+  - Opaque binary: hard to review diffs semantically.
+  - Manual edits are unsafe; corruption risk is high.
+  - Timezone/localization data can become stale relative to CLDR/IANA updates.
+  - File is large; impacts repository/storage and update churn.
+- **Study notes (next steps):**
+  - Treat as generated artifact; regenerate with official ICU tooling instead of patching bytes.
+  - For investigation, use `strings`/hex tools and ICU utilities (`icupkg`, `icuinfo`) to map bundle contents and verify version compatibility.
+  - If behavior bugs involve timezone naming/formatting, first confirm ICU data version and consumer ICU library version alignment.

@@ -1,0 +1,24 @@
+## `sources/base-system/util-linux/po-man/fr.po` (chunk `chunk-d5b29e7e046f-00012-of-00013`)
+
+- **Purpose**: French localization catalog for util-linux manpages. This chunk is largely historical translation data for manpage text about filesystem/mount tooling and related commands.
+- **Important symbols/configuration**:
+  - PO structure: `msgid`/`msgstr`.
+  - Many entries are marked obsolete with `#~` and many are `#, fuzzy` (translation needs review).
+  - Heavy roff-style markup embedded in strings (`B<...>`, `I<...>`, `E<...>`, escaped sequences like `\(aq`).
+  - Content includes many mount/FS options and kernel config identifiers (e.g., `CONFIG_DEVPTS_MULTIPLE_INSTANCES`, `CONFIG_DM_VERITY_FEC`), but only as translatable documentation text.
+- **Dependencies**:
+  - gettext/po4a-style manpage translation workflow.
+  - Upstream util-linux manpage source strings (English msgids).
+  - Correct roff escaping/rendering in manpage generation.
+- **Integration role**:
+  - Provides localized text for multiple util-linux manpages (notably `mount` plus `mountpoint`, `namei`, `nsenter`, `partx`, `pivot_root`, `prlimit`, `raw`, `readprofile`, `renice`, `resizepart`, `rtcwake`, `runuser`, `script`).
+  - This specific chunk appears to preserve many legacy/removed upstream strings rather than current canonical translations.
+- **Risks**:
+  - Obsolete/fuzzy accumulation can hide what is actually current, slowing maintenance.
+  - Escaping/markup drift (`\(aq`, `B<>`, punctuation in roff) can break rendered manpages if reactivated.
+  - Stale versioned statements/options in old msgids can mislead reviewers if mistaken for active content.
+- **Study notes**:
+  - Distinguish active vs obsolete entries first (`#~` should generally not ship).
+  - Prioritize non-obsolete `fuzzy` entries for quality review.
+  - Validate placeholder/markup fidelity before edits (especially roff escapes and option formatting).
+  - For future cleanup, consider tooling reports (`msgattrib`/PO linting) to quantify obsolete and fuzzy debt.

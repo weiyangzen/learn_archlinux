@@ -1,0 +1,14 @@
+### `inception_v1_224_quant.tflite` (chunk `00018/00026`)
+- **Purpose**: This chunk is from a large TensorFlow Lite model artifact (`Inception v1`, 224 input, quantized) used as a test fixture under Mesa Gallium `teflon` model tests.
+- **What this chunk shows**: Byte content is overwhelmingly high-entropy/binary, consistent with **serialized tensor buffers** (likely quantized weights/activations tables) rather than source-like metadata or logic.
+- **Important symbols/configuration visible here**: No stable FlatBuffer fields or op/type strings are clearly readable in this slice; the filename is the strongest configuration signal (`224` input size + `quant` model variant).
+- **Dependencies**: This file depends on consumers that can parse TFLite FlatBuffers (test harness / runtime in `gallium/targets/teflon/tests/models/...`), not on compile-time C/C++ symbols in this chunk.
+- **Integration role**: Serves as immutable model input for repository tests/validation (functional correctness and possibly performance/regression checks of inference path).
+- **Risks**:
+  - Binary fixture is opaque in code review; accidental corruption is hard to spot.
+  - Model updates can silently change numerical behavior due to quantization scale/zero-point differences.
+  - Large binary assets increase repo/storage/checkout cost.
+- **Study notes**:
+  - Inspect full file (not this chunk) with `flatc`/TFLite Model Analyzer/Netron to extract tensors, op graph, quant params.
+  - Track with checksums/versioned provenance to detect unintended drift.
+  - Keep test baselines tied to exact model hash.

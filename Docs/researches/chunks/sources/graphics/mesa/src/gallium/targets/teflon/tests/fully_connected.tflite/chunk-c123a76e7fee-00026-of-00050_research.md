@@ -1,0 +1,21 @@
+## CHUNK Research Notes — `sources/graphics/mesa/src/gallium/targets/teflon/tests/fully_connected.tflite` (bytes `6553600-6815744`)
+
+- **Purpose (chunk-level):** This chunk is a mid-file payload slice of a large TFLite FlatBuffer model used as a test artifact; contents are dense non-text bytes consistent with tensor/buffer data, not human-readable graph metadata.
+- **Observed structure/symbols (from file-level probes):**
+  - FlatBuffer/TFLite magic: `TFL3`
+  - Model tags found via strings: `serving_default`, `PartitionedCall:01`, `image_bchw_bgr`, `MatMul`, `flatten/Reshape;onnx_tf_prefix_pre_feat_Reshape`, `MLIR Converted.`
+- **Configuration clues:**
+  - File size: `12,848,288` bytes.
+  - This chunk begins at offset `0x640000` and is `256 KiB`; bytes look like signed 8-bit style distributions (many near-zero-centered values), consistent with quantized or packed weight data regions.
+- **Dependencies:**
+  - TensorFlow Lite FlatBuffer schema/runtime (`TFL3` format).
+  - Mesa Gallium `teflon` test harness that loads this model as an external fixture.
+- **Integration role:**
+  - Serves as an on-disk golden input model for validating fully-connected/`MatMul` execution paths in the `teflon` Gallium target tests.
+- **Risks:**
+  - Binary fixture is opaque in review; accidental byte changes are hard to detect semantically.
+  - Chunk-level edits/corruption can silently invalidate test expectations or model loadability.
+  - Model provenance appears mixed (`onnx_tf_prefix...`, `MLIR Converted.`), so converter-version drift could cause nondeterministic fixture refreshes.
+- **Study notes / next steps:**
+  - For deeper semantics, inspect full-file operator/tensor tables with a TFLite parser (`flatc`/Netron/TFLite tooling) rather than raw hex.
+  - Keep this file treated as immutable test data unless regenerating from a documented pipeline and pinned converter versions.

@@ -1,0 +1,28 @@
+## `sources/virtualization-containers/buildah/vendor/github.com/mattn/go-sqlite3/sqlite3-binding.c` (chunk `fac3f7ceeb0b` 00007/00036)
+
+- **Purpose (this chunk):** Implements most of SQLite’s Unix VFS runtime for locking, file I/O, mmap/WAL shared-memory, and open/close lifecycle logic across multiple Unix locking styles (POSIX, dot-file, flock, AFP, VxWorks semaphore), then starts proxy-locking support.
+- **Important symbols/configuration:**
+  - Core structs: `unixFile`, `unixInodeInfo`, `unixShmNode`, `unixShm`, `UnixUnusedFd`, `unixFileId`, `vxworksFileId`, `proxyLockingContext`.
+  - Lock/state flags: `UNIXFILE_*`, `SQLITE_FSFLAGS_IS_MSDOS`, `PENDING_BYTE`/`RESERVED_BYTE`/`SHARED_*` usage, `IS_LOCK_ERROR`.
+  - Syscall indirection table: `aSyscall[]` with `unixSetSystemCall()/unixGetSystemCall()/unixNextSystemCall()` for override/fault-injection/sandbox.
+  - Compile-time gates heavily shape behavior: `SQLITE_ENABLE_LOCKING_STYLE`, `SQLITE_WASI`, `OS_VXWORKS`, `SQLITE_MAX_MMAP_SIZE`, `SQLITE_OMIT_WAL`, `SQLITE_ENABLE_SETLK_TIMEOUT`, `SQLITE_ENABLE_BATCH_ATOMIC_WRITE`, `SQLITE_THREADSAFE`, `SQLITE_PREFER_PROXY_LOCKING`.
+  - I/O method registration macro: `IOMETHODS(...)` wires method tables (`posixIoMethods`, `nolockIoMethods`, `dotlockIoMethods`, `flockIoMethods`, `afpIoMethods`, etc.).
+- **Dependencies:**
+  - POSIX/Linux APIs: `open/close/fcntl/pread/pwrite/ftruncate/fsync/fdatasync/mmap/munmap/mremap/stat/fstat/lstat/readlink/flock/ioctl`.
+  - SQLite internals: mutex APIs, logging, URI parameter parsing, randomness/time APIs, VFS/io-method interfaces, WAL SHM lock constants.
+  - Platform-specific APIs: Apple `fsctl/statfs/gethostuuid`, VxWorks semaphores, Linux F2FS ioctls.
+- **Integration role in SQLite:**
+  - Provides concrete `sqlite3_file` methods (`xRead/xWrite/xSync/xTruncate/xFileSize/xLock/xUnlock/xShm*` etc.) and `sqlite3_vfs` methods (`xOpen/xDelete/xAccess/xFullPathname/xRandomness/xSleep/xCurrentTime*`).
+  - Handles tricky process/thread lock semantics via inode-level shared state + mutexes (`inodeList`, `unixBigLock`, per-inode `pLockMutex`).
+  - Implements WAL shared-memory mapping/locking and mmap fetch/unfetch path for pager performance.
+  - `fillInUnixFile()` selects locking strategy per VFS/app-data finder; `unixOpen()` sets flags/mode/ownership and ties everything together.
+- **Risks and sharp edges:**
+  - Very high concurrency complexity; correctness depends on strict lock ordering (`unixBigLock` before `pLockMutex`) and in-memory lock accounting matching kernel locks.
+  - Behavior diverges by compile flags/platform; wrong build options can silently disable guarantees (`nolock`, WASI stubs, lock-style fallbacks).
+  - Network/legacy FS quirks are explicitly worked around (NFS unlock behavior, AFP semantics, moved/unlinked DB detection), but still fragile.
+  - Error-path subtlety: deferred fd close (`pUnused`) and mixed `SQLITE_BUSY` vs `SQLITE_IOERR_*` mapping can be regression-prone.
+  - Proxy-locking section is incomplete in this chunk (ends mid-`proxyBreakConchLock`), so full conch/proxy protocol is not yet visible here.
+- **Study notes:**
+  - Follow next chunk first to complete proxy-locking flow (`proxyBreakConchLock` onward).
+  - Cross-check with pager/WAL code to see how `xShmLock` modes and `SQLITE_FCNTL_*` ops are consumed.
+  - If auditing for bugs, prioritize lock transition paths (`unixLock/posixUnlock/unixShmLock`), fd reuse (`findReusableFd`), and mmap remap/unmap boundaries.

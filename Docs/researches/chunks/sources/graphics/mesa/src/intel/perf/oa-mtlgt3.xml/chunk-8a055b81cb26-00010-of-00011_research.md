@@ -1,0 +1,32 @@
+### `sources/graphics/mesa/src/intel/perf/oa-mtlgt3.xml` (chunk-8a055b81cb26-00010-of-00011)
+
+- **Purpose in this chunk:** Defines many MTLGT3 OA metric sets (`Ext503` through at least `Ext547`) with per-set counters plus low-level `NOA`/`OA` register programming used to collect those counters.
+- **What this partial region contains:**  
+  - Tail of a previous set’s register config, then full/repeating set blocks.  
+  - Sets for multiple metric families: `ICACHE_*`, `SLM_BYTE_READ_*`, `SLM_BYTE_WRITE_*`, `LOAD_STORE_CACHE_BYTE_READ_*`, `LOAD_STORE_CACHE_BYTE_WRITE_*`.
+- **Core symbols repeated across nearly all sets:**  
+  - `GpuTime`, `GpuCoreClocks`, `AvgGpuCoreFrequency`.  
+  - Equations use `GPU_TIME`, `GPU_CLOCK`, `$GpuTimestampFrequency`, `$GpuMaxFrequency`.
+- **Important counter expression model:**  
+  - Metric equations combine raw mux outputs (`B n READ`, `C n READ`) with `UMUL`/`UADD` to reconstruct byte totals from bucketed/encoded hardware counts.
+- **Availability gating:**  
+  - Many counters are guarded by topology predicates like `$GtSlice0XeCore0` … `$GtSlice1XeCore3`, indicating per-XeCore exposure depends on hardware slice/core presence.
+- **Configuration primitives:**  
+  - `register_config type="NOA"` writes mostly to `0x00009884`/`0x00009888` (mux/select programming) plus `0x00000D04` init.  
+  - `register_config type="OA"` writes OA control registers (`0xD900`..`0xD97C`, `0xDC40`, `0xDD40`, `0x2B2C`), with per-set differences in masks (for example `0xF0800000` vs `0x00800000` in `D904/D914`).
+- **Metadata/integration hooks:**  
+  - Each set has unique `hw_config_guid`, `symbol_name`, `underscore_name`, and `mdapi_supported_apis="VK OGL OCL IO"`.  
+  - Intended for Mesa Intel perf/MDAPI metric-set registration and runtime OA configuration selection.
+- **Dependency notes:**  
+  - Depends on the OA equation interpreter semantics (`READ`, `UMUL`, `UADD`, `UDIV`) and external symbol definitions (`$GpuTimestampFrequency`, `$GpuMaxFrequency`, topology booleans).  
+  - Strongly coupled to MTLGT3 hardware register layout and mux programming contract.
+- **Observed structure pattern:**  
+  - High symmetry across XeCore indices: same formula families repeated with shifted `B/C` lane selections and matching NOA sequences.  
+  - Suggests semi-generated content where per-core variants are expanded mechanically.
+- **Risks / review hotspots:**  
+  - Large volumes of magic register constants are brittle; single-bit mistakes can silently corrupt metrics.  
+  - Copy/paste drift risk across near-duplicate sets (lane swaps, wrong availability tag, wrong GUID).  
+  - Partial-chunk boundary risk: this chunk ends mid-`Ext547` NOA block, so completeness/valid XML cannot be verified from this slice alone.
+- **Study notes:**  
+  - Best way to validate is diffing sibling sets by family (`Ext516/517`, `Ext518/519`, etc.) to confirm only expected lane/core permutations change.  
+  - Track mapping between metric names (“BANK0/BANK1”, “READ/WRITE”, XeCore id) and their `B/C` lane formulas to catch semantic mismatches quickly.

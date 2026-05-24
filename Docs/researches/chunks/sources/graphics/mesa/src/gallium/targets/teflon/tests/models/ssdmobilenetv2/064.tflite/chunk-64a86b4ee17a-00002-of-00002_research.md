@@ -1,0 +1,25 @@
+### `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/064.tflite` (chunk `262144-310240`)
+- **Purpose (from this chunk):** Binary payload of a TensorFlow Lite model fragment; this range is mostly opaque tensor/parameter data with a FlatBuffer metadata tail.
+- **Important observed symbols/configuration:**
+  - `MLIR Converted.` marker indicates the model was produced by the MLIR-based TFLite converter path.
+  - Subgraph/function name: `main`.
+  - Layer/op name strings tied to MobileNetV2 backbone:
+    - `FeatureExtractor/MobilenetV2/expanded_conv_16/project/...`
+    - `.../Conv2D_Fold`
+    - `.../BatchNorm_Fold/bias` and `bias1`
+    - `.../weights_quant/FakeQuantWithMinMaxVars`
+    - `.../depthwise/.../Relu6`, `depthwise_Fold`
+  - `TFLite_Detection_PostProcess` appears in metadata, indicating detection postprocessing op presence.
+- **Dependencies implied by content:**
+  - TensorFlow Lite FlatBuffer runtime/parser.
+  - Support for quantized conv/depthwise conv paths (quantization-related names are present).
+  - Support for `TFLite_Detection_PostProcess` (often handled as a custom/builtin detection postprocess op path depending on runtime build).
+- **Integration role in repo:**
+  - Test-model artifact under Teflon Gallium target test data; likely one indexed model shard/case (`064`) used for delegate/operator validation and regression coverage.
+- **Risks / caveats:**
+  - This is only a partial byte window, so full graph topology, tensor shapes, and exact op options cannot be validated here.
+  - Binary fixture updates can silently change numerical baselines/perf and break determinism in delegate tests.
+  - If postprocess/custom-op support drifts, tests may fail even when core conv paths are correct.
+- **Study notes:**
+  - For deeper analysis, parse full file with TFLite schema tooling (`flatc`/Netron/TFLite interpreter introspection) to enumerate operators, tensors, quant params, and I/O signatures.
+  - Correlate `expanded_conv_16`/`depthwise` strings with delegate partition logs to verify whether this segment is actually offloaded or left on CPU.

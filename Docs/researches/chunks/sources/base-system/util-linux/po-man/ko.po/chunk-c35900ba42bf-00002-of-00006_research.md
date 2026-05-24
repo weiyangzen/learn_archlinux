@@ -1,0 +1,23 @@
+## `sources/base-system/util-linux/po-man/ko.po` (chunk 2/6)
+
+- **Purpose**: Korean gettext catalog for util-linux manpages. This chunk is mostly documentation strings for `libsmartcols`, `libuuid`, `login-utils`, `lsfd`, and `misc-utils`.
+- **Important symbols/config**:
+  - PO structure: `msgid` (source), `msgstr` (translation), source refs `#:` to `*.adoc`, translator flags like `#, fuzzy` and `#, no-wrap`.
+  - Many operational/config tokens are documented here (not executable config in this file), e.g. `CHFN_RESTRICT`, `LOGIN_*`, `ENV_PATH`, `ALWAYS_SET_PATH`, `MOTD_FILE`, `HUSHLOGIN_FILE`.
+  - Option/interface docs for high-impact tools: `login`, `su`, `runuser`, `lsfd`, `blkid`, `findmnt`, `getopt`, etc.
+- **Dependencies**:
+  - Upstream AsciiDoc manpage sources referenced in comments (e.g. `../login-utils/*.adoc`).
+  - Gettext toolchain (`msgfmt`, `msgmerge`, `msgattrib`) for build/merge/validation.
+  - Runtime man localization stack (locale-aware `man` display).
+- **Integration role**:
+  - Central localization layer connecting many util-linux subprojects; one PO file propagates wording into many installed Korean manpages.
+  - Includes cross-tool behavioral guidance (security notes, exit statuses, environment behavior), so translation quality affects operational understanding.
+- **Risks**:
+  - Large number of empty `msgstr ""` and `fuzzy` entries indicates partial/stale translation.
+  - Security-sensitive text can drift if mistranslated: TIOCSTI warnings, auth bypass semantics (`-f`, `login.noauth`), PAM behavior, shell restrictions.
+  - Formatting fragility: regex strings, escapes, placeholders (`%`, `\n`, `_*_*` markup) and command examples must remain exact.
+  - Version-shift risk: option meaning/history notes (e.g., short-option changes across versions) can become inconsistent across translated entries.
+- **Study notes**:
+  - Prioritize review of `fuzzy` and untranslated entries in auth/security/network-facing tools (`login/su/runuser/lsfd/blkid/findmnt`).
+  - Validate placeholder/markup fidelity before semantic edits.
+  - Compare critical option docs with referenced `*.adoc` to avoid stale translations after upstream interface changes.

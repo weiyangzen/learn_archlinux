@@ -1,0 +1,9 @@
+## CHUNK Notes: `sources/gaming/wine/po/sr_RS@cyrillic.po` (bytes 0–262144, part 1/2)
+
+- **Purpose**: Serbian Cyrillic localization catalog for Wine UI/resource strings, mapping English `msgid` values to `msgstr` translations used across many Wine DLL/program resource files.
+- **Important symbols/configuration**: PO header sets `Language: sr_RS@cyrillic`, `charset=UTF-8`, and indicates auto-generated translator metadata. Uses `#:` source references, `#, fuzzy` state markers, and `msgctxt` for disambiguation (for example hotkeys/object-state/units). Many entries remain untranslated (`msgstr ""`) or fuzzy.
+- **Formatting-sensitive content**: Contains printf-style and Windows-format placeholders (`%s`, `%1`, `%1!d!`, `%2!lu!`), accelerator markers (`&`), and escaped newlines in multi-line dialog/help text. These must stay structurally consistent with source strings.
+- **Dependencies**: Depends on gettext PO tooling/validation (`msgfmt`-style checks), Wine resource compilation pipeline, and the referenced `.rc`/`.mc` source strings across modules (`shell32`, `comdlg32`, `cryptui`, `msi`, `kernelbase/winerror.mc`, etc.).
+- **Integration role**: Central locale input consumed by Wine at runtime/build time to localize dialogs, menus, error messages, installers, security/certificate UX, device settings, and browser shell text. Broad cross-module coverage means high blast radius for translation errors.
+- **Observed risks**: High volume of fuzzy/untranslated entries may cause mixed-language UX; outdated fuzzy mappings may be semantically wrong; placeholder or accelerator mismatches can break formatting or keyboard shortcuts; security/installer/error text mistranslation can mislead users.
+- **Study notes**: This chunk is only the first half of the file and already spans core UI plus large error-message blocks (notably `kernelbase/winerror.mc`). Prioritize QA on fuzzy entries and placeholder integrity before stylistic translation improvements.

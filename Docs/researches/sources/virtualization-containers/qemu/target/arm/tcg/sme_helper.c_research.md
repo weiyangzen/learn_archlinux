@@ -1,0 +1,127 @@
+# Research: sources/virtualization-containers/qemu/target/arm/tcg/sme_helper.c
+
+Source group: `group-036690-f2a68c169928`
+
+This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/op_helper.c`
+- **Purpose**: Core ARM TCG runtime helpers for exceptions, privilege/trap routing, CPSR/register banking, coprocessor access checks, hint instructions (`WFI/WFE/YIELD/SEV`), arithmetic/shift edge cases, and selected SIMD/NEON ops.
+- **Important symbols/config**
+  - Exception flow: `exception_target_el`, `raise_exception`, `raise_exception_ra`, `HELPER(exception_with_syndrome*)`.
+  - Trap logic: `check_wfx_trap`, `HELPER(pre_hvc)`, `HELPER(pre_smc)`, `HELPER(access_check_cp_reg)`.
+  - EL/secure controls: `HCR_*`, `SCR_*`, `SCTLR_*`, `HSTR_*`, `HCRX_FGTNXS`.
+  - AArch32 status/banking: `HELPER(cpsr_* )`, `HELPER(get/set_user_reg)`, `HELPER(msr/mrs_banked)`.
+  - Build mode split: extensive `#ifdef CONFIG_USER_ONLY` behavior differences.
+- **Dependencies**
+  - ARM CPU state/feature plumbing (`cpu.h`, `internals.h`, `cpu-features.h`, `cpregs.h`).
+  - TCG execution loop and memory probing (`cpu_loop_exit`, `probe_access`).
+  - Timer/counter helpers for `WFIT`.
+- **Integration role**: Acts as the semantic fallback layer when translated TCG ops need privileged checks, precise architectural corner-case behavior, or host-agnostic exception delivery.
+- **Risks**
+  - Subtle EL-routing precedence bugs (EL1/2/3, secure/non-secure, AArch32/64 mode mix).
+  - MMIO/interrupt timing sensitivity around halt/yield instructions.
+  - Banked register UNPREDICTABLE/UNDEF handling correctness.
+- **Study notes**
+  - Trace `raise_exception*` callers first; many helpers eventually funnel there.
+  - Compare `pre_smc` table comments with code branches; it encodes nuanced policy.
+  - `access_check_cp_reg` is the critical CP trap-priority decision point (accessfn vs HSTR vs FGT).
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/pauth_helper.c`
+- **Purpose**: Implements AArch64 Pointer Authentication (PAC/AUT/XPAC/PACGA) helper semantics, including architected QARMA paths and implementation-defined fallback.
+- **Important symbols/config**
+  - Crypto core: `pauth_computepac_architected` (QARMA-like rounds), `pauth_computepac_impdef` (`xxhash` fallback), `pauth_computepac`.
+  - Pointer handling: `pauth_addpac`, `pauth_auth`, `pauth_strip`, `pauth_original_ptr`.
+  - Trap/fault path: `pauth_check_trap`, `pauth_fail_exception`, `pauth_trap`.
+  - Feature gates: `aa64_pauth_qarma5`, `aa64_pauth_qarma3`, `PauthFeat_*`, `SCTLR_EnI* / EnD*`, `HCR_API`, `SCR_API`.
+- **Dependencies**
+  - ARM VA regime queries (`aa64_va_parameters`, stage1 MMU idx).
+  - CPU feature framework and ESR syndrome creators (`syn_pacfail`, `syn_pactrap`).
+  - `qemu/xxhash.h` for impdef PAC computation.
+- **Integration role**: Backs translated PAUTH instructions with architectural checks and pointer bitfield manipulation tied to VA size/TBI rules.
+- **Risks**
+  - High sensitivity to bitfield boundaries (`bot_bit`, `top_bit`, bit 55 semantics).
+  - Feature-level behavior differences (`EPAC`, `FPAC`, combined fault mode) can silently change auth outcome/trap behavior.
+- **Study notes**
+  - Read `pauth_addpac` and `pauth_auth` together; they are inverse-ish but feature-dependent.
+  - The trap policy is separate from key-enabled checks; both must pass for active behavior.
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/psci.c`
+- **Purpose**: Implements QEMU-side PSCI dispatch for reset/poweroff and SMP CPU on/off/suspend flows.
+- **Important symbols/config**
+  - Conduit gating: `arm_is_psci_call` matches exception type (`HVC`/`SMC`) against configured conduit.
+  - Dispatcher: `arm_handle_psci_call` switch on PSCI function IDs (`QEMU_PSCI_*`).
+  - SMP/power hooks: `arm_set_cpu_on`, `arm_set_cpu_off`, `arm_get_cpu_by_id`.
+  - System controls: `qemu_system_reset_request`, `qemu_system_shutdown_request`.
+- **Dependencies**
+  - ARM CPU/env state and MP affinity helpers.
+  - Main loop/runstate and power control modules.
+- **Integration role**: Firmware-like service layer invoked from SMC/HVC paths in TCG ARM emulation.
+- **Risks**
+  - Return-value and width handling (`32-bit` vs `64-bit` call IDs/ABI).
+  - Asynchronous reset/shutdown semantics vs PSCI “must not return” requirement.
+- **Study notes**
+  - CPU bring-up policy is explicitly “highest enabled non-secure EL provided by QEMU”.
+  - Suspend currently maps to WFI behavior rather than full power-state modeling.
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/sme-fa64.decode`
+- **Purpose**: Decodetree rules defining which Advanced SIMD/A64 encodings are allowed vs forced-fail under SME FA64 constraints.
+- **Important symbols/config**
+  - `OK` and `FAIL` pattern blocks over 32-bit opcode bitmasks.
+  - Comments reference ARM SME supplement table provenance.
+- **Dependencies**
+  - Generated by `scripts/decodetree.py`; consumed by translator decode generation.
+- **Integration role**: Front-end decode filter for legal instruction subsets in SME mode.
+- **Risks**
+  - Pattern overlap/precedence mistakes could incorrectly accept illegal SIMD ops or reject legal ones.
+- **Study notes**
+  - The file intentionally leaves some “illegal table” entries commented because default behavior already covers them.
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/sme.decode`
+- **Purpose**: Large decodetree specification of SME/SME2 instruction encodings (moves, memory, outer products, indexed ops, conversion/zip/uzp/clamp/select, etc.).
+- **Important symbols/config**
+  - Macro fields/aliases (`%...`, `&...`, `@...`) encode reusable operand extraction and derived fields.
+  - Instruction families include `MOVA/MOVAZ`, `LDST*`, `FMOPA/BFMOPA/SMOPA/...`, `FDOT/BFDOT/*DOT`, `ZERO_za`, `LUTI*`, `SEL`, conversion packs.
+- **Dependencies**
+  - `decodetree.py` generation pipeline and downstream translator/helper symbol matching.
+- **Integration role**: Canonical opcode-to-semantics mapping layer for SME execution in TCG.
+- **Risks**
+  - Dense bit patterns + many near-duplicates make regressions easy (wrong `n` grouping, index extraction, offset scaling).
+  - Any rename drift between decode op names and C helper/translator handlers will break build/runtime decode.
+- **Study notes**
+  - Start by grouping by section headers (Move/Memory/Outer Product/SME2 variants) before reviewing per-op encoding deltas.
+  - Pay close attention to helper-derived fields like `%off*_x*`, `%idx*`, `%zd_ax*`.
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/sme_helper.c`
+- **Purpose**: Runtime helper implementation for SME/SME2 execution semantics: ZA tile movement/layout, predicated loads/stores (incl. MTE/watchpoint/page logic), outer-product math, dot products, widening/narrowing/saturation transforms, interleave/deinterleave, clamp/select.
+- **Important symbols/config**
+  - ZA layout primitives: `tile_vslice_index`, `tile_vslice_offset`, vertical/horizontal copy/clear helpers.
+  - Generic load/store engines: `sme_ld1*`, `sme_st1*` with host vs TLB paths, MMIO fallback, MTE gating.
+  - Massive macro-generated helper families (`DO_LD`, `DO_ST`, `SQCVT*`, `SQRSHR*`, `ZIP*`, `UZP*`, etc.).
+  - FP behavior managed via `float_status` variants (`FPST_ZA`, `FPST_ZA_F16`, round-to-odd paths for dot semantics).
+- **Dependencies**
+  - SVE load/store internals and TCG helper-retaddr plumbing.
+  - Softfloat/bfloat/int128 utilities.
+  - ARM vector endian/index macros (`H1/H2/H4/H8`) and decode metadata in `desc`.
+- **Integration role**: Main semantic backend for decoded SME/SME2 instructions; translator emits calls here for complex operations.
+- **Risks**
+  - Alias/overlap correctness when source/destination vectors overlap (explicit scratch logic exists but easy to miss in new helpers).
+  - Vertical tile addressing bugs are non-obvious and can silently corrupt ZA.
+  - MMIO/exception atomicity concerns in predicated multi-element operations.
+  - FP corner cases (NaNs, rounding mode, FZ/FZ16 interplay) are delicate.
+- **Study notes**
+  - Treat this as framework + many generated patterns: first understand shared kernels (`sme_ld1`, `sme_st1`, tile mapping), then per-op wrappers.
+  - Verify any new helper against existing overlap-safe patterns (`vectors_overlap` + scratch copy).
+
+## `sources/virtualization-containers/qemu/target/arm/tcg/stubs32.c`
+- **Purpose**: 32-bit-only stub implementations for AArch64 translation entry points.
+- **Important symbols/config**
+  - `gen_a64_update_pc` and `aarch64_translate_code` hard-fail via `g_assert_not_reached()`.
+  - `a64_translate_init` intentionally no-op with comment indicating call-site issue.
+- **Dependencies**
+  - AArch32 translator build context (`target/arm/tcg/translate.h`), internals.
+- **Integration role**: Link-time/build-time placeholder preventing AArch64 translator initialization in 32-bit TCG configurations.
+- **Risks**
+  - Any accidental runtime path into these stubs is fatal by design.
+- **Study notes**
+  - Useful as a guardrail artifact: confirms build split between 32-bit and AArch64 translator paths.
+

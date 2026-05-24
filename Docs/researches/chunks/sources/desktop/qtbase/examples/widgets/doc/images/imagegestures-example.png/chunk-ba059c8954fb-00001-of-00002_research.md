@@ -1,0 +1,23 @@
+## `sources/desktop/qtbase/examples/widgets/doc/images/imagegestures-example.png` (chunk 1/2)
+
+- **Purpose**: Binary PNG asset for Qt Widgets example documentation (`imagegestures-example`). It is a screenshot/illustration, not executable source.
+- **Important structure/config seen in chunk**:
+  - PNG signature present.
+  - `IHDR` present with **8-bit, truecolor** (`bit depth 8`, `color type 2`).
+  - Color/profile metadata chunks: `sRGB`, `eXIf`, `iTXt` (XMP), `pHYs`.
+  - XMP shows `tiff:Orientation = 1` (normal orientation).
+  - `pHYs` includes `0x0B13` values (typical ~72 DPI metadata).
+  - Large `IDAT` stream dominates content (compressed pixel data).
+- **Dependencies / consumers**:
+  - Intended to be consumed by Qt docs/example publishing flow (image linked from docs), and generic PNG decoders/viewers.
+  - No code-level symbols/functions in this file.
+- **Integration role**:
+  - Lives under `examples/widgets/doc/images/`, so it is part of example documentation assets, likely referenced by qdoc/HTML/doc sources for the image gestures example.
+- **Risks / maintenance concerns**:
+  - Binary blob: hard to review in diffs; corruption is easy to miss without rendering.
+  - Metadata churn (EXIF/XMP/pHYs) can create noisy diffs.
+  - This is chunk `1/2`; end-of-file validation (`IEND`, full CRC integrity) is not visible here.
+- **Study notes**:
+  - Treat as immutable doc asset unless intentional visual change.
+  - If modified, verify by opening/rendering and checking docs references still point to this exact path/name.
+  - For deeper traceability, inspect doc source files that reference `imagegestures-example.png`.

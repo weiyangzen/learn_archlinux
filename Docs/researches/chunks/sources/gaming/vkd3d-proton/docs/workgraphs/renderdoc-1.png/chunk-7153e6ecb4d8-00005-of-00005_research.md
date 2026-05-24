@@ -1,0 +1,21 @@
+### CHUNK Notes — `sources/gaming/vkd3d-proton/docs/workgraphs/renderdoc-1.png` (bytes `1048576-1162624`)
+
+- **Purpose (from path + chunk type):** Binary PNG documentation asset, likely a RenderDoc screenshot used in `docs/workgraphs` to illustrate behavior/UI in the vkd3d-proton workgraphs docs.
+- **What this chunk shows technically:** This appears to be the **tail** of the PNG, containing compressed raster payload (`IDAT` data region) and the PNG end marker (`IEND`), confirming file termination structure.
+- **Important symbols/configuration visible in chunk:**
+  - `IDAT` (image data chunks; compressed pixel stream)
+  - `IEND` (PNG file terminator)
+  - No clear, reliable human-readable metadata/config keys are visible in this partial view.
+- **Dependencies:**
+  - Any PNG-capable renderer/viewer (browser, doc site renderer, image tools).
+  - Documentation pages that reference this file path.
+- **Integration role in repo:**
+  - Non-code asset supporting explanatory docs.
+  - Likely tied to a specific RenderDoc capture/UI state in the workgraphs documentation flow.
+- **Risks / maintenance concerns:**
+  - Binary diffs are opaque in code review.
+  - Screenshot may become stale as RenderDoc/UI/workflow changes.
+  - Large binary assets increase repo size and clone/fetch cost.
+- **Study notes:**
+  - For deeper analysis, inspect the full file (dimensions, color type, metadata, visual content) with image tools; this chunk alone is insufficient for semantic image interpretation.
+  - When updating, keep filename/path stability or update all references in docs accordingly.

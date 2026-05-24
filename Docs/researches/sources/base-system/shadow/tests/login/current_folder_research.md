@@ -1,0 +1,25 @@
+# Folder Research: sources/base-system/shadow/tests/login
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 0
+- Recursive files: 24
+- Direct child folders: 3
+
+## Direct Child Folders
+
+- `sources/base-system/shadow/tests/login/01_login_prompt`
+- `sources/base-system/shadow/tests/login/02_login_user`
+- `sources/base-system/shadow/tests/login/03_login_check_tty`
+
+## Direct File Signals
+
+- No direct files in scope.
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

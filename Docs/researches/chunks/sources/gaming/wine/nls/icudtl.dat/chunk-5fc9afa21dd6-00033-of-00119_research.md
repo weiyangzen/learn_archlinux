@@ -1,0 +1,18 @@
+### `sources/gaming/wine/nls/icudtl.dat` (chunk `8388608-8650752`)
+- **Purpose**: Binary ICU data segment for internationalization/localization. This chunk clearly contains locale resource-bundle payloads focused on **currency metadata** (names, symbols, plural forms, historical variants).
+- **Important symbols/configuration**:
+  - Repeated `ResB` markers indicate ICU resource bundle records.
+  - Locale IDs appear in bundle keys (for example `ff_Latn_CM`, `ff_Latn_GN`, `en_VU`, `en_ZW`).
+  - Many ISO-4217-like currency entries and aliases are present, including legacy/historic forms with year ranges (for example old/new ruble, old/new kwanza, Venezuelan bolívar variants).
+  - Multilingual currency display names are embedded (Arabic-script, Latin-script European languages, etc.), including singular/plural and “unknown currency” style fallback text.
+- **Dependencies**: Consumed by ICU runtime data loaders; binary format must match the exact ICU data schema expected by the linked ICU version. Any tool/library reading this relies on stable bundle structure and offsets.
+- **Integration role**: Acts as a packaged data backend for locale-sensitive formatting/parsing in the Wine NLS path, enabling currency display/selection behavior across many locales without source-level tables.
+- **Risks**:
+  - Manual edits are unsafe (offset/index corruption likely).
+  - Version mismatch between ICU library and this data file can break localization lookups.
+  - Stale CLDR-era currency names/codes may produce outdated UX.
+  - Binary diff/review is low-visibility; regressions are hard to audit.
+- **Study notes**:
+  - Treat as generated/vendor artifact, not hand-maintained source.
+  - For analysis, use ICU tools (`icupkg`, `icuinfo`) or Unicode-aware string extraction (`strings -el`) rather than raw hex scanning.
+  - If updates are needed, regenerate from the corresponding ICU/CLDR pipeline instead of patching bytes directly.

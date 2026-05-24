@@ -1,0 +1,25 @@
+### `sources/base-system/util-linux/po/cs.po` (chunk 2/5)
+
+- **Purpose**: Czech localization catalog for `util-linux`, mapping English `msgid` strings to Czech `msgstr` across many tools (`login-utils`, `misc-utils`, `lsfd-cmd`, `schedutils`, `sys-utils`).
+- **Important symbols/configuration**:
+  - `#, c-format`: format-checked strings with placeholders (`%s`, `%d`, `%<PRId64>`, positional `%1$s`), high correctness sensitivity.
+  - `#, fuzzy`: translations marked potentially outdated and needing review.
+  - Plural blocks: `msgid`/`msgid_plural` with `msgstr[0..2]` (Czech plural handling).
+  - Translator notes like `# TODO: pluralize` and explanatory comments indicate known quality debt.
+- **Dependencies**:
+  - GNU gettext PO workflow (`msgid/msgstr` structure).
+  - Upstream source string IDs from many C files (e.g., `login.c`, `lsblk.c`, `findmnt.c`), so source churn directly impacts this file.
+  - Runtime locale selection (`LC_MESSAGES`/system locale) for CLI output.
+- **Integration role**:
+  - Provides user-facing help, warnings, prompts, and error text for core admin commands (auth/session tools, block-device utilities, scheduling tools, etc.).
+  - Impacts both usability and operational safety (especially destructive tools like `wipefs`, `blkdiscard`).
+- **Risks observed in this chunk**:
+  - Multiple `fuzzy` entries can lead to stale/incorrect wording.
+  - Some entries are untranslated (`msgstr ""`) in this slice (notably newer utilities/options), causing mixed Czech/English UX.
+  - High placeholder density increases risk of format mismatch regressions.
+  - Prompt/newline-sensitive strings (login/password/session flows) can break UX if punctuation/line breaks drift.
+- **Study notes**:
+  - Prioritize review of `fuzzy` + empty `msgstr` entries in security-critical and destructive-command paths.
+  - Run gettext validation (`msgfmt --check-format`) during updates.
+  - Track upstream option churn (`--json`, `--hyperlink`, new commands like `copyfilerange`, `enosys`, `getino`, `blkpr`) to keep translations current.
+  - This is a partial chunk; PO header-level metadata (e.g., `Plural-Forms`) is not visible here and should be verified in another chunk.

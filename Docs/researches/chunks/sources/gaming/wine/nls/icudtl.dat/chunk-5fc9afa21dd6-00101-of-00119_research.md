@@ -1,0 +1,8 @@
+## `sources/gaming/wine/nls/icudtl.dat` (chunk `26214400-26476544`)
+- **Purpose:** This chunk is binary ICU locale data (not source code), primarily unit/measurement localization resources (names, abbreviations, plural/case variants, and formatting patterns) across many locales.
+- **Important symbols/config seen in chunk:** resource-bundle markers like `ResB`, keys such as `units`, `unitsShort`, `unitsNarrow`, `durationUnits`, placeholders like `{0}`/`{1}`, and CLDR-style metadata keys (`%%ALIAS`, `%%Parent`, `Version`). It also contains grammatical categories (`gender`, plural classes, grammatical cases).
+- **Content highlights:** extensive localized unit identifiers and forms (e.g., `kilometer-per-hour`, `mile-per-gallon-imperial`, `newton-meter`, `pixel-per-inch`, `liter-per-100-kilometer`) plus language-specific inflections and abbreviations.
+- **Dependencies:** consumed by ICU runtime data loaders used by Wine’s NLS/internationalization stack; tightly coupled to ICU/CLDR schema and the matching ICU code version.
+- **Integration role:** runtime data backing locale-aware formatting/parsing (especially measurement and duration formatting) for applications running in this Wine-based tree.
+- **Risks:** binary corruption or ICU-version mismatch can cause missing locale data, formatting regressions, or runtime failures; diffs are noisy and hard to review manually; manual edits are impractical and unsafe.
+- **Study notes:** treat as generated artifact; inspect with ICU tools (`icupkg`, ICU data dump utilities) or UTF-16 string extraction for analysis; regenerate from upstream ICU data instead of hand-patching; validate via locale/unit-format tests after updates.

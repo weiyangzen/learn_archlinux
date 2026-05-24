@@ -1,0 +1,76 @@
+# Folder Research: sources/virtualization-containers/moby/daemon/config
+
+This folder-level research note was generated from completed per-file research artifacts.
+
+## Coverage
+
+- Direct files: 9
+- Recursive files: 9
+- Direct child folders: 0
+
+## Direct Child Folders
+
+- None
+
+## Direct File Signals
+
+### `sources/virtualization-containers/moby/daemon/config/builder.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/builder_test.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config_linux.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config_linux_test.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config_test.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config_windows.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/config_windows_test.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+### `sources/virtualization-containers/moby/daemon/config/opts.go`
+
+- Status: `OK`
+- Source group: `group-032412-31023de9ef82`
+- This per-file note was split from the grouped research output. Use the grouped report for neighboring-file context.
+
+
+## Integration Notes
+
+- Folder role is inferred from source-tree position, child folders, and direct per-file research notes.
+- Use child folder reports for deeper subsystem detail when this folder has many descendants.
+- Risk and test signals are inherited from direct file research notes and should be checked at file level for exact evidence.

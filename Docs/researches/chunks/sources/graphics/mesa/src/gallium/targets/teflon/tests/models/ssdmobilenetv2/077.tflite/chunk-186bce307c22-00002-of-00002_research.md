@@ -1,0 +1,31 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/ssdmobilenetv2/077.tflite` (chunk `262144-283344`)
+
+- **Purpose (from visible data):** This chunk is a late-file segment of a TensorFlow Lite FlatBuffer model used in Mesa Gallium `teflon` tests, and appears to contain mostly quantized tensor bytes plus trailing model metadata/operator tables.
+- **Important symbols/configuration observed:**
+  - `MLIR Converted.` marker, indicating export via MLIR-based TFLite conversion pipeline.
+  - Subgraph/function label: `main`.
+  - Detection head names for SSD MobileNetV2-style graph:
+    - `BoxPredictor_2/ClassPredictor/...`
+    - `BoxPredictor_5/ClassPredictor/...`
+    - `FeatureExtractor/MobilenetV2/layer_19_2_Conv2d_2_3x3_s2_512/...`
+  - Quantization-related naming:
+    - `weights_quant/FakeQuantWithMinMaxVars`
+    - folded batchnorm/bias naming (`BatchNorm_Fold`, `Conv2D_Fold`).
+  - Custom postprocess op name:
+    - `TFLite_Detection_PostProcess`
+- **Dependencies implied by this chunk:**
+  - TFLite runtime capable of loading FlatBuffer models.
+  - Support for `TFLite_Detection_PostProcess` (custom op handling/resolver path).
+  - Quantized Conv2D execution support (int8/uint8-like packed weights likely present in high-entropy blocks).
+- **Integration role in repository:**
+  - Binary model fixture for GPU/driver inference validation in `gallium/targets/teflon/tests`.
+  - Likely used to validate end-to-end object-detection flow (feature extractor + box/class predictors + detection postprocess) rather than isolated kernels.
+- **Risks / maintenance concerns:**
+  - Binary-only asset: hard to diff/review semantically in code review.
+  - Runtime fragility if custom postprocess op is missing or differently implemented.
+  - Quantized/folded graph may be sensitive to backend numeric differences.
+  - This is only a partial chunk; full IO tensor specs, shapes, and all op options are not fully recoverable here.
+- **Study notes (next inspection steps):**
+  - Use FlatBuffer/TFLite tooling (`flatc`, Netron, or `tf.lite.Interpreter`) on the full file to extract full op list, tensor shapes, and custom-op options.
+  - Cross-check resolver setup in teflon tests for `TFLite_Detection_PostProcess`.
+  - If debugging regressions, map visible predictor/feature-extractor node names to test logs for per-stage failure localization.

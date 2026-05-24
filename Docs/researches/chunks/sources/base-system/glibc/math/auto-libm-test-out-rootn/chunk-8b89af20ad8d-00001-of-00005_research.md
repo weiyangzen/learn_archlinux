@@ -1,0 +1,27 @@
+### CHUNK `auto-libm-test-out-rootn` (bytes `0-262144`)
+
+- **Purpose**: This is generated expected-output data for glibc `libm` tests of `rootn(x, n)` (nth-root with integer exponent). It encodes per-case expected results, not implementation logic.
+- **Observed structure / symbols**:
+  - Case headers like `rootn <input> <n>`.
+  - Result lines like `= rootn <rounding> <format> <x> <n> : <expected> : <flags>`.
+  - Rounding modes: `downward`, `tonearest`, `towardzero`, `upward`.
+  - FP formats: `binary32`, `binary64`, `intel96`, `m68k96`, `binary128`, `ibm128`.
+  - Status markers: `inexact-ok`, plus selective `underflow-ok` / `errno-erange-ok`.
+- **Configuration/coverage encoded in this chunk**:
+  - Inputs include `0`, `-0`, `min`, `-min`, and very large `n` (`0x7fffffffffffffff`, `0x10000000000001`, etc.).
+  - Positive and negative `n` are covered (e.g., `-1`, `-2`, `-3`, `-4`, `-5`, `-63`, ...).
+  - Sign behavior around `-0` and odd/even `n` is explicitly validated.
+  - Directed-rounding differences are captured by 1-ULP endpoint changes.
+- **Dependencies**:
+  - Consumed by glibc’s libm test harness/parser for auto-generated output baselines.
+  - Coupled to platform FP ABI details (especially `long double` variants like `intel96`/`m68k96`/`ibm128`).
+- **Integration role**:
+  - Acts as a golden reference during regression testing (`make check` style workflows) to verify `rootn` correctness, rounding, and exception/errno expectations across FP formats.
+- **Risks / maintenance concerns**:
+  - Very large, generated, and format-sensitive; manual edits are error-prone.
+  - Architecture-specific outputs can diverge; cross-target updates must be synchronized with generator/test harness.
+  - This chunk ends mid-record (`= rootn downward intel...`), so behavior in later regions (NaN/Inf/domain-error families) is not visible here.
+- **Study notes**:
+  - Treat as data, not source code; understand the line grammar first.
+  - Correlate with the generator/template (likely libm auto-test inputs) before changing expected values.
+  - Review remaining chunks for missing classes: NaNs, infinities, invalid-domain cases, and exception flag patterns beyond underflow/errno shown here.

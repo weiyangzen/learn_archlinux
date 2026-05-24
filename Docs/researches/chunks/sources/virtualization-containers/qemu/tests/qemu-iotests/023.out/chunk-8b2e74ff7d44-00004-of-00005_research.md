@@ -1,0 +1,27 @@
+## CHUNK Notes: `sources/virtualization-containers/qemu/tests/qemu-iotests/023.out` (chunk 4/5)
+
+- **Purpose (from this chunk):** Captured golden output for a long-running qemu-iotests scenario validating image I/O correctness under compressed-image workflows, odd offsets, large offsets near/above 4 GiB, and varied block sizes/patterns.
+- **What is being exercised:** Repeated `write`/`read` sequences with pattern IDs (`0`, `1`, `16`, `17`, `32`, `64`, `136`, `137`, `144`, `145`, `165`, `208`) across many offsets, including:
+  - Small odd offset case (`offset 512`)
+  - 4 GiB boundary and above (`4294967296`, `4294967808`, etc.)
+  - New 8 GiB image creation (`size=8589934592`)
+  - Cluster-focused scenarios (`cluster size: 65536`, “Clusters to be compressed”, “Used clusters”, “Read zeros”)
+- **Important symbols/configuration visible in output:**
+  - `IMGFMT` and `TEST_DIR/t.IMGFMT` placeholders
+  - `Formatting ... size=8589934592`
+  - `No errors were found on the image.` checkpoints
+  - Performance fields intentionally normalized (`X ops`, `XX:XX:XX.X`, `XXX YYY/sec`)
+- **Dependencies implied by format/output:**
+  - QEMU iotests harness and expected-output diff mechanism
+  - QEMU I/O tooling producing canonical lines (`wrote/read N/N bytes at offset ...`)
+  - Image checker path that emits `No errors were found on the image.`
+- **Integration role in test suite:**
+  - Acts as reference output for test `023`; CI compares runtime output against this transcript to detect regressions in offset handling, compression/cluster behavior, and data integrity.
+- **Risks / fragility observed:**
+  - Extremely large, repetitive golden output is hard to review and maintain.
+  - Semantic intent is encoded indirectly via numeric pattern IDs; meaning is not self-describing in `.out`.
+  - Chunk is partial (ends mid-stream), so full phase completion/order cannot be confirmed from this slice alone.
+- **Study notes:**
+  - Focus on phase markers (`Testing compressed image with odd offsets`, `With offset ...`, `Creating another new image`, `test2`, `Testing empty image`) to understand scenario transitions.
+  - Treat throughput/timing tokens as non-semantic noise; correctness signals are byte counts, offsets, phase ordering, and “No errors...” lines.
+  - For deeper understanding, pair this `.out` with test `023` script logic (pattern generation and expected cluster state).

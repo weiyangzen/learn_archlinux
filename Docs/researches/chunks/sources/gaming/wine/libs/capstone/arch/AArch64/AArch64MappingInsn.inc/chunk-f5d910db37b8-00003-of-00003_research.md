@@ -1,0 +1,25 @@
+## `sources/gaming/wine/libs/capstone/arch/AArch64/AArch64MappingInsn.inc` (chunk `f5d910db37b8-00003-of-00003`)
+
+- **Purpose**: This chunk is a generated mapping table that binds many AArch64 opcode variants (`AArch64_*`) to Capstone public instruction IDs (`ARM64_INS_*`), mostly covering late-alphabet instructions (`U*`, `W*`, `X*`, `Z*`) including SVE/SME and NEON forms.
+- **Key symbols/patterns**:
+- `AArch64_<ENCODING_VARIANT>, ARM64_INS_<MNEMONIC>` is the core mapping pair.
+- Variant suffixes (`_ZPmZ_`, `_ZZZ_`, `_PPP_`, `_v8i16`, `_shift`, etc.) distinguish operand shape/ISA form while collapsing to one public mnemonic.
+- `#ifndef CAPSTONE_DIET` gates detail metadata; in diet builds, only minimal mapping survives.
+- Metadata tuple layout here is mostly `{ implicit_reads }, { implicit_writes }, { groups }, flags...`; most entries are zeroed.
+- Non-zero group tags seen: `ARM64_GRP_NEON` (AdvSIMD forms) and `ARM64_GRP_PAC` (`XPAC*` family).
+- Notable explicit register effect: `AArch64_XPACLRI` marks `LR` as both read and written.
+- **Dependencies**:
+- Depends on enum/type definitions from Capstone AArch64 headers (`ARM64_INS_*`, `ARM64_GRP_*`, `ARM64_REG_*`).
+- Depends on upstream-generated AArch64 opcode names (`AArch64_*`) matching decoder/backend outputs.
+- **Integration role**:
+- Sits between decoded internal opcode IDs and user-facing disassembly API output.
+- Supplies instruction grouping/implicit register semantics used by detail mode consumers (analysis tools, emulation helpers, rule engines).
+- **Risks/quality concerns**:
+- Heavy repetition + generated nature means manual edits are fragile; regeneration source is the true authority.
+- Many entries have zeroed metadata; if upstream semantics evolve, detail mode may miss group/implicit-reg annotations.
+- Anonymous generated opcodes (`AArch64_anonymous_*`) mapped to `BFMOPS/FMOPS/BFMOPA/FMOPA` are opaque and can hinder debugging/regression triage.
+- Mixed families (SVE/SME/NEON/scalar/PAC) increase risk of silent misclassification if enum drift occurs.
+- **Study notes**:
+- Verify behavior by tracing one mnemonic across forms (e.g., `UQSHL`, `UZP1`, `ZIP2`) and checking emitted `ARM64_INS_*` + group tags in non-diet mode.
+- For security tooling, prioritize PAC entries (`XPACD`, `XPACI`, `XPACLRI`) and confirm implicit reg effects are complete.
+- For vector analysis, compare SVE-form entries (often no `NEON` tag) vs NEON `v*` entries (`ARM64_GRP_NEON`) to avoid conflating ISA subsets.

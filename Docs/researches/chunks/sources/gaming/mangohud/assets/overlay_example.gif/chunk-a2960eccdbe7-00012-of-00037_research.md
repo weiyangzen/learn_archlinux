@@ -1,0 +1,18 @@
+## CHUNK Notes — `sources/gaming/mangohud/assets/overlay_example.gif` (bytes `2883584-3145728`)
+- **Purpose (inferred):** This chunk is binary payload from an animated GIF asset used to visually demonstrate MangoHud’s overlay behavior (frame pacing/perf HUD style demo), not executable code.
+- **What this chunk contains:** Predominantly compressed GIF frame data plus recurring control/image block markers. It is a partial mid/late-file view, so global metadata (full header/trailer, canvas setup) is not visible here.
+- **Important symbols/configuration signatures observed:**
+  - Repeated `0x21 0xF9 0x04` patterns: GIF Graphic Control Extensions (per-frame control).
+  - Repeated `0x2C`: GIF Image Descriptor (new frame image block).
+  - Frequent `0x00` block terminators between sub-block sequences.
+  - Recurrence pattern suggests many frames and tight timing; several sequences look like `... 05 00 ...` delay fields (likely ~5 cs / 50 ms), but exact frame timing should be confirmed from full-file parse.
+- **Dependencies:** Any consumer must rely on GIF89a-capable decoders/renderers (browser engines, image libraries, Markdown/GitHub renderers, docs site pipeline).
+- **Integration role:** Repository documentation/media asset. Likely referenced by README/docs to show MangoHud overlay output in motion.
+- **Risks:**
+  - Binary corruption is hard to detect in text diffs; a few byte changes can break decode or frame timing.
+  - Large GIF size increases repo/storage/clone overhead.
+  - Animated GIFs are lossy/palette-limited and can be visually noisy for metrics text.
+- **Study notes / next validation steps:**
+  - Parse full file with `gifsicle --info` or `identify -verbose` to confirm frame count, delays, loop count, disposal method, and palette behavior.
+  - Verify references in docs/README to ensure this asset path is live and not stale.
+  - Track checksum against upstream MangoHud asset if this repo mirrors sources.

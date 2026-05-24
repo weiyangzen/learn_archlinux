@@ -1,0 +1,24 @@
+## `sources/base-system/glibc/po/bg.po` (CHUNK `00001/00002`)
+
+- **Purpose**: Bulgarian gettext catalog for glibc (`msgid` → `msgstr`) covering runtime errors, CLI help, diagnostics, and tool output across many glibc components.
+- **Important symbols/configuration**:
+  - PO header metadata: `Project-Id-Version: libc 2.42.9000`, `POT-Creation-Date: 2026-01-19`, `PO-Revision-Date: 2026-01-19`, `Language: bg`.
+  - Plural rule: `Plural-Forms: nplurals=2; plural=(n != 1);`.
+  - Format-safety markers appear throughout: `#, c-format`, `#, sh-format`.
+  - Source mapping (`#:`) spans many subsystems: `argp`, `elf`, `locale/programs`, `nscd`, `nss`, `iconv`, `timezone`, `sunrpc`, `sysdeps/...`.
+- **Dependencies**:
+  - GNU gettext toolchain (`msgfmt`, PO validation).
+  - glibc source strings (line-linked references must stay aligned with upstream msgids).
+  - Runtime consumers include libc error/signal string paths and userland tools (`ldconfig`, `ldd`, `localedef`, `nscd`, etc.).
+- **Integration role**:
+  - Central localization asset for Bulgarian output in both library-originated messages and bundled glibc utilities.
+  - Impacts UX, diagnostics clarity, and script parsing where exact punctuation/placeholders matter.
+- **Risks observed in this chunk**:
+  - **Placeholder/escape correctness risk** (`%s`, `%d`, `%<PRIuMAX>`, `\\n`, shell `$1`) if msgstr diverges from msgid format contract.
+  - **Terminology consistency risk** across many domains (ELF/linker, locale, RPC, signals, SELinux).
+  - **Potential translation defects** visible in excerpt (example: msgid `*standard input*` translated as `*стандартен изход*`).
+  - Multiple in-file `# TODO` markers indicate known unfinished/uncertain translations.
+  - Chunk ends mid-entry (`timezone/zic.c`), so validation must continue in chunk `00002/00002`.
+- **Study notes**:
+  - Run strict PO checks (`msgfmt --check --check-format`) and targeted grep for TODOs and suspicious keyword flips (`input/output`, `enable/disable`, `start/stop`).
+  - Prioritize review of high-impact domains: dynamic linker/ELF errors, `strerror`/signal text, and admin tools (`nscd`, `localedef`, `ldconfig`).

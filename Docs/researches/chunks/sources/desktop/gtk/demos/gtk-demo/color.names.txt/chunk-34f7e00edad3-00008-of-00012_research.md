@@ -1,0 +1,25 @@
+## `sources/desktop/gtk/demos/gtk-demo/color.names.txt` (CHUNK `34f7e00edad3-00008-of-00012`)
+
+- **Purpose:** This chunk is part of a large color knowledge table mapping color names to numeric color representations and related-name metadata, likely for color search/matching in the GTK demo set.
+- **Chunk scope:** Covers roughly IDs `5506` through `6294` (from `mangrove` to `pacify`) and starts/ends mid-record, so it is not independently parseable without adjacent chunks.
+- **Important symbols/structure observed per record:**
+  - Numeric record id + primary name.
+  - Color-space fields: `rgb`, `hex`, `hsv`, `xyz`, `lab`, `lch`, `cmyk`.
+  - A nearest-neighbor list like `name[id][r,g,b](distance)` (colon-separated).
+  - A trailing integer plus colon-separated keywords/tokens.
+- **Data characteristics in this segment:**
+  - Heavy synonym/alias duplication (e.g., `maroon`/`maroon_flush`, `medium_violet`/`medium_violet_red`, `mint_cream`/`mintcream`, `old_lace`/`oldlace`).
+  - Canonical web/X11-style names are mixed with Pantone-like labels (`PMS...`) and colloquial names.
+  - Encoded entities appear (e.g., `robin&#039;s_egg_blue`), so decoding/normalization matters.
+- **Dependencies:** Pure data file; functional dependency is on whichever parser/indexer consumes it. That parser must handle strict token separators, float values, bracketed tuples, and mixed naming conventions.
+- **Integration role (inferred from format/path):** Serves as a source-of-truth dictionary for name lookup, nearest-color suggestions, and potentially fuzzy keyword search in the GTK demo color tooling.
+- **Risks:**
+  - Parsing fragility due to dense single-line schema and chunk boundaries.
+  - Duplicate semantic colors under different names can skew “unique color” counts.
+  - Mixed escaping/formatting (`_`, apostrophe entity, numeric tokens) may break naive tokenizers.
+  - Potential ambiguity of trailing integer field semantics if undocumented.
+- **Study notes:**
+  - Build parser with explicit grammar/state machine, not split-on-space only.
+  - Normalize names (`lowercase`, entity decode, delimiter policy) before indexing.
+  - Keep both **name-level** and **hex/RGB-level** indices to manage aliases cleanly.
+  - Treat this chunk as partial context; validate field meaning against earlier/later chunks or parser code before hard assumptions.

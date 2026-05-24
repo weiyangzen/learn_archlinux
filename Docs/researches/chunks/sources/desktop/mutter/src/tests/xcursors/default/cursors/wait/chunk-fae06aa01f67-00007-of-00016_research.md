@@ -1,0 +1,21 @@
+### CHUNK: `sources/desktop/mutter/src/tests/xcursors/default/cursors/wait` (bytes `1572864-1835008`)
+
+- **Purpose**: This is binary cursor asset data (not source code), likely part of an animated `wait` cursor used by Mutter’s xcursor-related tests.
+- **Important symbols/configuration observed**:
+  - No code symbols/functions in this chunk.
+  - Repeating little-endian integer patterns and repeated frame-like blocks suggest structured image records.
+  - A recurring header-like sequence appears to encode frame metadata (values consistent with `64x64` image size, hotspot near `30,29`, and frame delay-like value around `16`), but this is inferred from raw bytes.
+- **Dependencies**:
+  - Consumed by Xcursor parsing/loading logic in test runtime (via Mutter test stack), not directly compiled as code.
+  - Depends on cursor-file format compatibility (Xcursor format readers/tools).
+- **Integration role**:
+  - Test fixture data for validating cursor theme loading/animation behavior.
+  - Ensures deterministic cursor rendering/animation inputs during tests.
+- **Risks**:
+  - Binary blob is hard to review in diffs; accidental corruption is easy to miss.
+  - Format-level regressions (endianness/metadata/frame timing/hotspot mismatch) can break tests subtly.
+  - Large binary fixtures increase repo weight and slow some tooling.
+- **Study notes**:
+  - Treat this as opaque fixture unless specifically regenerating cursor assets.
+  - For inspection, decode with cursor tooling (`xcursorgen`/`xcur2png`/custom parser) instead of raw text view.
+  - If changed, verify frame count, dimensions, hotspot, and delay consistency against expected `wait` animation behavior.

@@ -1,0 +1,28 @@
+## `sources/desktop/qtbase/src/corelib/text/qunicodetables.cpp` (chunk `6fd0751de862-00005-of-00005`)
+
+- **Purpose (from this chunk):** Final segment of a large static IDNA mapping table plus the exported lookup function `idnaMapping(char32_t)`. This part encodes many compatibility/folding mappings for high Unicode planes and returns mapped UTF-16 sequences as `QStringView`.
+- **Important symbols/configuration:**
+  - `idnaMap[]` entries of form `{ codePoint, size, { ... } }`.
+  - `size` controls decoding path:
+    - `size <= 2`: mapping data stored inline in `ucs`.
+    - `size > 2`: `ucs[0]` is an offset into `idnaMappingData`.
+  - `Q_CORE_EXPORT QStringView QT_FASTCALL idnaMapping(char32_t ucs4) noexcept`: binary-search lookup using `std::lower_bound`.
+- **Observed mapping content in this chunk:**
+  - Extensive folding of styled math letters/digits to plain forms (e.g., many `U+1D4xx..U+1D7xx` to ASCII/Greek).
+  - Arabic Mathematical Alphabetic Symbols (`U+1EE00+`) mapped to base Arabic letters.
+  - Enclosed/circled alphanumerics and symbol-like forms mapped to plain Latin/digits or short sequences.
+  - Large CJK Compatibility Ideographs block (`U+2F800..U+2FA1D`) mapped to unified ideographs, including some non-BMP outputs encoded as UTF-16 surrogate pairs (`size == 2` entries like `{0xD840,0xDD22}`).
+- **Dependencies and coupling:**
+  - Relies on sorted `idnaMap` for binary search correctness.
+  - Relies on `idnaMappingData` external storage for multi-unit mappings (`size > 2` path).
+  - Depends on Qt UTF-16 string model (`QStringView` over `char16_t`-like data layout).
+- **Integration role:**
+  - Core normalization/mapping primitive used by Qt’s Unicode/IDNA handling path; converts input code points into their IDNA-mapped form before higher-level domain processing.
+- **Risks and edge cases:**
+  - Any unsorted/missing table entry breaks lookup behavior silently (returns empty view).
+  - UTF-16 surrogate-pair mappings require downstream consumers to treat returned view as UTF-16 code units, not scalar code points.
+  - Security-sensitive area: compatibility folding can affect confusable handling; correctness depends on Unicode/IDNA version alignment of generated tables.
+- **Study notes:**
+  - Verify where `idnaMap`/`idnaMappingData` are generated and which Unicode/IDNA spec version they target.
+  - Confirm call sites’ behavior on empty result (`{}`) vs identity mapping fallback.
+  - Review tests around non-BMP mappings and multi-code-unit expansions.

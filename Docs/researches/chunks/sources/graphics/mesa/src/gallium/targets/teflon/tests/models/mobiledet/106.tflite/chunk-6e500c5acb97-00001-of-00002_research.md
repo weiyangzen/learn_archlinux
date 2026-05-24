@@ -1,0 +1,19 @@
+## CHUNK Notes: `sources/graphics/mesa/src/gallium/targets/teflon/tests/models/mobiledet/106.tflite` (bytes `0-262144` of ~`277K`)
+- **Purpose**: Binary TFLite model fixture used by TEFLON model tests (not source code). This chunk shows a FlatBuffer model payload, not executable logic.
+- **Important symbols/configuration observed**:
+  - FlatBuffer/TFLite identifier: `TFL3` (matches schema file identifier in [tflite-schema-v2.15.0.fbs](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/tflite-schema-v2.15.0.fbs:31)).
+  - Embedded strings indicate model provenance/features: `TOCO Converted.`, `BoxPredictor_2/...`, `Relu6`, and `TFLite_Detection_PostProcess`.
+  - These names strongly suggest an object-detection-style graph with quantized predictor blocks plus detection postprocessing.
+- **Dependencies**:
+  - Consumed by TEFLON test discovery/runner in [test_teflon.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_teflon.cpp:580) and [test_teflon.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_teflon.cpp:595).
+  - Runtime path relies on TFLite C API interpreter/delegate flow in [test_executor.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_executor.cpp:429).
+- **Integration role**:
+  - One item in the large `tests/models/**` corpus; auto-enumerated into parameterized tests (`mobiledet_106` maps to `models/mobiledet/106.tflite`) via [test_teflon.cpp](/home/sansha/Github/learn_archlinux/sources/graphics/mesa/src/gallium/targets/teflon/test_teflon.cpp:580).
+  - Helps validate delegate/runtime behavior on realistic detection workloads, not just synthetic ops.
+- **Risks**:
+  - Opaque binary fixture: difficult to review in diffs; corruption/version mismatch is hard to spot without execution.
+  - `TFLite_Detection_PostProcess` can be a compatibility hotspot if delegate or runtime lacks expected handling.
+  - Quantized detection heads are sensitive to numeric behavior; regressions may appear as output drift rather than crashes.
+- **Study notes**:
+  - This is a **partial chunk** (first 256 KiB), so full graph metadata is not guaranteed visible here.
+  - For deeper analysis, decode with the local schema (`tflite-schema-v2.15.0`) or inspect in Netron; then cross-check operator support against TEFLON delegate execution paths.

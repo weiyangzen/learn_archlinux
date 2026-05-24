@@ -1,0 +1,10 @@
+## Chunk Notes — `sources/base-system/networkmanager/po/pt.po` (bytes 0–262144)
+
+- **Purpose:** Portuguese (`pt`) gettext catalog for NetworkManager, mapping English `msgid` strings to localized `msgstr` text across daemon, libnm, nmcli/nmtui, policykit prompts, validation errors, and settings help text.
+- **Key structure/symbols:** Standard PO header fields (`Project-Id-Version`, `POT-Creation-Date`, `PO-Revision-Date`, `Language`, `Plural-Forms`), source refs (`#:`), flags (`#, fuzzy`), format markers (`#, c-format`), context keys (`msgctxt`), and long translator comments.
+- **Configuration semantics present in this chunk:** `Plural-Forms: nplurals=2; plural=(n != 1)` controls Portuguese plural handling; many entries are tied to policy authorization messages, connection type names, and property validation errors from `nm-setting-*` and `nm-keyfile`.
+- **Dependencies:** GNU gettext toolchain and NetworkManager build/runtime i18n pipeline; tightly coupled to upstream source strings from modules like `src/core/*`, `src/libnm-core-impl/*`, `src/libnmc-setting/*`, `src/nmcli/*`, and generated settings docs.
+- **Integration role:** User-facing localization layer for operational feedback (errors, prompts, auth dialogs, nmcli interactive help). If untranslated, UI falls back to English; if mistranslated, user guidance can become misleading.
+- **Observed quality/risk signals:** Large number of empty `msgstr` values and many `fuzzy` entries; several fuzzy translations appear semantically wrong (VPN-related text reused for unrelated errors/options). Header dates suggest catalog lag (`POT` 2022 vs `PO-Revision` 2020).
+- **Formatting/safety risks:** `c-format` entries must preserve placeholders (`%s`, `%d`, `%u`, etc.); bad translations here can break message formatting or diagnostics clarity.
+- **Study notes for next pass:** Prioritize review of fuzzy entries with format specifiers, policykit permission strings, security/auth prompts, and high-frequency validation errors; this chunk ends mid-entry, so final quality assessment needs chunk 2.

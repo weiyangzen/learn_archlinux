@@ -1,0 +1,14 @@
+### CHUNK: `efficientdet_tflite_lite0_int8_v1.tflite` (bytes `2883584-3145728`)
+- **Purpose (chunk-level):** This window appears to be **opaque model payload data** (likely tensor/buffer bytes), not human-readable graph metadata.
+- **What is observable:** Extracted ASCII from this range is mostly short, nonspecific fragments (for example `!"39@=`, `UH(g2`, `696V$k`) with no stable op/layer/config names.
+- **Important symbols/configuration:** None reliably recoverable from this chunk alone. No clear FlatBuffer table names, tensor names, or option keys are visible in this byte slice.
+- **Dependencies:** As part of a `.tflite` model under Mesa Gallium `teflon` tests, it depends on the TFLite consumer path in that test stack (model loader + interpreter/backend path), but this chunk itself has no standalone executable semantics.
+- **Integration role:** This region is likely one segment of model weights/quantized constants inside the full EfficientDet-Lite0 INT8 artifact used by teflon inference tests.
+- **Risks:**
+  - Binary corruption in this region would be hard to detect by text review and may surface only as runtime inference failures or accuracy drift.
+  - Because chunk content is non-self-describing, byte-range-only review cannot confirm which layers/tensors are impacted.
+  - Diff/review tooling is weak here; accidental edits are high risk.
+- **Study notes:**
+  - Treat this chunk as **data**, not source logic.
+  - For meaningful analysis, inspect the full `.tflite` with a FlatBuffer/TFLite parser (schema-aware), then map buffer offsets to tensors.
+  - In this repo context, prioritize validating model-load + inference test outputs rather than manual byte inspection for this range.

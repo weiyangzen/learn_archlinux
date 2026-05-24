@@ -1,0 +1,29 @@
+### `sources/base-system/util-linux/po/uk.po` (chunk `1aea8199a4fd-00002-of-00005`)
+
+- **Purpose**: Ukrainian localization catalog for `util-linux`, covering runtime diagnostics and CLI help text across many subsystems.
+- **Observed scope in this chunk**:
+  - `libfdisk` GPT/SGI/Sun disklabel validation, partition editing, geometry warnings.
+  - `libmount` mount/umount error mapping and post-mount failure states.
+  - `login-utils` (`chfn`, `chsh`, `login`, `su`, `sulogin`, `lslogins`, etc.) auth/session/account UX.
+  - `misc-utils` and `lsfd-cmd` large option/help surfaces (`blkid`, `findmnt`, `lsblk`, `kill`, `logger`, `hardlink`, `fincore`, etc.).
+- **Important i18n symbols/configuration**:
+  - `msgid`/`msgstr` pairs with source refs (`file:line`) for traceability.
+  - `#, c-format` entries: strict placeholder compatibility (`%s`, `%d`, `%ju`, `%<PRId64>`, etc.).
+  - Plurals via `msgid_plural` + `msgstr[0..3]` (Ukrainian 4-form plural handling visible here).
+  - Translator directives/comments (e.g., “Don’t translate `e ` classifier”).
+  - At least one `#, fuzzy` entry appears in this chunk (translation quality flag).
+- **Dependencies**:
+  - GNU gettext toolchain and runtime lookup.
+  - Direct dependency on stable English `msgid` strings emitted by referenced C sources.
+  - Formatting behavior depends on libc `printf`-style specifiers and locale plural rules.
+- **Integration role**:
+  - Central user-facing text layer for low-level system tools; affects diagnostics, safety warnings, and command discoverability.
+  - Tightly coupled to option names and semantics (`--json`, `--output`, `--filter`, etc.), so translation accuracy impacts operability.
+- **Risks**:
+  - Placeholder drift or ordering errors can break output or crash paths in formatted messages.
+  - Fuzzy/stale translations may mislead in high-risk operations (partitioning/mounting/auth).
+  - Option-token mistranslation (flags, literals, `LABEL=`, `UUID=`, `always|never|auto`) can cause user error.
+  - Potential encoding/chunk-boundary artifact at chunk start (`� ...`) should be validated against full file UTF-8 integrity.
+- **Study notes**:
+  - This chunk is a cross-cutting “UX surface map” of util-linux: storage, mount, identity/session, proc/sys introspection.
+  - Good follow-up review targets: all `c-format` entries, all plural blocks, and all `fuzzy` entries in `uk.po`.

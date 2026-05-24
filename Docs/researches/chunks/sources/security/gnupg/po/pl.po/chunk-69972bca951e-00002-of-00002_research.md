@@ -1,0 +1,22 @@
+## sources/security/gnupg/po/pl.po (chunk 2/2, bytes 262144-273336)
+
+- **Purpose:** Polish gettext catalog entries for GnuPG user-facing CLI/runtime messages, especially around certificate validation (`OCSP`, `CRL`), Assuan IPC, component management (`gpgconf`), agent connectivity (`gpg-connect-agent`), and smartcard operations.
+- **Important symbols/configuration:**
+  - `msgid`/`msgstr` pairs map upstream English strings to Polish translations.
+  - `#, c-format` marks format-string entries that must preserve placeholders like `%s`, `%d`.
+  - Macro-like tokens `@GPG@`, `@GPGCONF@`, `@GNUPG@` appear in help text and should remain literal for build/runtime substitution.
+  - `#~` entries are obsolete/deprecated translations kept for history; `#, fuzzy` indicates potentially stale/inexact translation.
+- **Dependencies and touchpoints:**
+  - Tied to gettext/i18n toolchain (`.po` -> compiled `.mo`).
+  - Message domains in this chunk imply runtime links to `dirmngr`, `keyboxd`, `scdaemon`, Assuan protocol handlers, and smartcard/YubiKey command flows.
+  - CLI help/usage output for tools such as `gpg-connect-agent`, `gpgconf`, and `gpg-check-pattern` depends on these strings.
+- **Integration role:** Localization layer only; no logic changes, but strongly coupled to program diagnostics and command UX. Correct placeholder/order fidelity is required to avoid malformed output at runtime.
+- **Risks observed in this chunk:**
+  - Format-string safety risk if translator-edited `%` placeholders diverge from source.
+  - Staleness risk from `fuzzy`/`#~` entries and evolving upstream text.
+  - Terminology consistency risk across security-sensitive prompts (card reset/UIF warnings, CRL/OCSP trust messages).
+  - Minor source-text quality issues are visible (e.g., English typo “an too old”), which may propagate unless fixed upstream.
+- **Study notes:**
+  - For behavior tracing, search codebase by exact `msgid` literals to find emitting modules.
+  - Prioritize QA on high-impact strings: certificate-chain validation, agent/socket connection failures, smartcard key replacement confirmations.
+  - When updating, validate with gettext checks (`msgfmt --check-format`) and verify placeholder parity before merge.

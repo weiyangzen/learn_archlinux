@@ -1,0 +1,21 @@
+## `sources/graphics/mesa/src/gallium/targets/teflon/tests/fully_connected.tflite` (chunk `0-262144`)
+- **Purpose**: Binary TensorFlow Lite model artifact used as a test input. Based on path/name, it is intended for Gallium `teflon` target tests around a fully connected network path.
+- **Important symbols/configuration visible in chunk**:
+  - FlatBuffer/TFLite magic appears at start: `TFL3`.
+  - Signature-related strings: `serving_default`, `PartitionedCall:01`, `image_bchw_bgr`.
+  - The large opaque byte regions look like embedded model tensors/weights (likely quantized buffers), not source code.
+- **Dependencies**:
+  - TFLite FlatBuffer loader/interpreter (or compatible runtime in the test stack).
+  - Mesa Gallium `teflon` test harness that feeds tensors matching the model signature.
+  - Likely preprocessing/layout assumptions implied by `image_bchw_bgr` (BCHW + BGR naming).
+- **Integration role**:
+  - Serves as a fixed model fixture for backend validation/regression tests (operator execution, tensor IO plumbing, or inference correctness).
+- **Risks**:
+  - Binary fixture is hard to diff/review; behavioral changes can be opaque.
+  - Tight coupling to tensor naming/layout (`image_bchw_bgr`) can cause silent mismatch if harness format changes.
+  - Regeneration with different exporter/tool versions may change bytes and numerics without obvious review signal.
+  - Partial chunk view prevents confirming full graph/op list and shapes here.
+- **Study notes**:
+  - Decode full file with TFLite/FlatBuffer tooling (`flatc`, Python `tflite` schema, or Netron) to extract exact ops, tensor shapes/types, and quantization params.
+  - Cross-reference signature tensor names with the test code that builds inputs/validates outputs.
+  - Add checksum/version metadata in test docs to make fixture updates auditable.
